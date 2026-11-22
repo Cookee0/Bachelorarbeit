@@ -1,9 +1,13 @@
 # Initializes the DB connections and provides functions for querying the DB.
+import os
 import pathlib
 import sqlite3
 
-ROOT = pathlib.Path("G:/Programmieren/__Projekte/Bachelorarbeit")
-BENCH = pathlib.Path(ROOT / "benchmark/Bachelorarbeit")
+# Project folder: derived from this file's location (src/..), so the repo works
+# wherever it is cloned. Can be overridden with the environment variables
+# BA_ROOT (project folder) and BA_BENCH (benchmark folder).
+ROOT = pathlib.Path(os.environ.get("BA_ROOT", pathlib.Path(__file__).resolve().parents[1]))
+BENCH = pathlib.Path(os.environ.get("BA_BENCH", ROOT / "benchmark/Bachelorarbeit"))
 DBS = {
     "official": ROOT / "data/official.sqlite",
     "extended": ROOT / "data/extended.sqlite",

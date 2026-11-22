@@ -43,13 +43,22 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-**Wichtig:** Der Projektpfad ist in `src/db.py` fest eingetragen:
+### Pfade
 
-```python
-ROOT = pathlib.Path("G:/Programmieren/__Projekte/Bachelorarbeit")
+Der Projektordner wird automatisch aus dem Speicherort des Repositorys bestimmt (`src/db.py`
+für die Skripte in `src/`, `analysis/config.py` für die Auswertung). Nach dem Klonen ist also
+nichts anzupassen. Bei Bedarf lassen sich die Pfade über Umgebungsvariablen überschreiben:
+
+| Variable   | Bedeutung                       | Standard                         |
+|------------|---------------------------------|----------------------------------|
+| `BA_ROOT`  | Projektordner                   | Wurzel des Repositorys           |
+| `BA_BENCH` | Ordner mit den Benchmark-Daten  | `<BA_ROOT>/benchmark/Bachelorarbeit` |
+
+```bash
+set BA_ROOT=D:\anderer\Ordner          # Windows (cmd)
+$env:BA_ROOT = "D:\anderer\Ordner"     # Windows (PowerShell)
+export BA_ROOT=/anderer/Ordner         # Linux/macOS
 ```
-
-Diesen Pfad vor dem ersten Start auf den eigenen Speicherort des Repositorys ändern.
 
 ### Ollama und Modelle
 
