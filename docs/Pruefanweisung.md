@@ -1,6 +1,7 @@
 # Prüfanweisung für den modellerzeugten Kontext
-Version: 1.0 (not to be changed anymore unless necessary (Abschnitt 9 for example))
-Stand 05.11.2026
+Version: 1.1
+Last edit: Removed Zweitprüfung (s. Mail von Dr. Menzel 21.11.26 10:37)
+
 ## 1 Ziel
 
 Diese Prüfanweisung wird verwendet, um die erstellten Artefakte B und C systematisch zu testen.
@@ -134,20 +135,7 @@ Jede Einheit durchläuft die Fragen der Reihe nach. Die erste zutreffende Antwor
 | Artefakt           | Artefakt (`B`, `C`)                                    |
 | Gesamtdauer in min | Zeit in Minuten, die für die Prüfung aufgewendet wurde |
 
-## NOCH OFFEN: 9 Zweitprüfung (Übereinstimmung)
-
-**Mit zweiter Person:**
-
-1. Einarbeitung mit dieser Anweisung und dem Probeartefakt (`context/pilot`).
-2. Stichprobe: je Artefakt 20 % der Einheiten, geschichtet nach `unit_type`, mit festem Startwert gezogen.
-3. Die zweite Person erhält Rohartefakt, Belegquellen (inkl. `official.sqlite`) und die Einheitenliste mit `unit_id`, `unit` und `original`, **ohne** die Spalten `action`, `corrected`, `evidence` und `reason`.
-4. Sie entscheidet je Einheit nach dem Entscheidungsbaum.
-5. **NOCH OFFEN:** Ausgewertet werden prozentuale Übereinstimmung und Cohens Kappa auf der Spalte `action` (Cohen, 1960), gesamt und je Artefakttyp.
-6. Abweichende Entscheidungen werden berichtet und qualitativ eingeordnet. Die geprüften Artefakte bleiben unverändert; maßgeblich ist die Erstprüfung. Das verhindert, dass die Kontexte im Nachhinein angepasst werden.
-
-**Ohne zweite Person (Rückfalloption):** Die prüfende Person prüft dieselbe Stichprobe nach frühestens einer Woche erneut, ohne Einsicht in die eigenen Entscheidungen, und berichtet die Intra-Rater-Übereinstimmung. Das ist schwächer als eine Zweitprüfung und wird als Limitation benannt.
-
-## 10 Kennzahlen aus dem Protokoll
+## 9 Kennzahlen aus dem Protokoll
 
 Je Modell und Artefakt (berechnet mit `src/effort.py`, rein deskriptiv):
 
@@ -158,4 +146,3 @@ Je Modell und Artefakt (berechnet mit `src/effort.py`, rein deskriptiv):
 | Abdeckung B                 | beschriebene Spalten nach der Prüfung / alle Spalten der DDL                    |
 | Abdeckung C                 | Beziehungen nach der Prüfung / Referenzbeziehungen aus der DDL                  |
 | Prüfzeit                    | Minuten je Artefakt                                                             |
-| NOCH OFFEN: Übereinstimmung | Prozent und Cohens Kappa aus Abschnitt 9                                       |
