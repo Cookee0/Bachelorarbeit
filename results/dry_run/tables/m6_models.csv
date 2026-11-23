@@ -1,0 +1,4 @@
+model,tag,digest
+1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0
+4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da
+8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6

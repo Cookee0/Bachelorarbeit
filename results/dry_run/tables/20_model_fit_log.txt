@@ -1,0 +1,41 @@
+H1: default verworfen -> Response is constant
+H1: bobyqa verworfen -> Response is constant
+H1: bglmer (Normal-Prior) – Warnungen: Response is constant
+H1: kein Modell schätzbar – im Probelauf übersprungen
+H2: default verworfen -> unable to evaluate scaled gradient | Model failed to converge: degenerate  Hessian with 3 negative eigenvalues
+  See ?lme4::convergence and ?lme4::troubleshooting.
+H2: bobyqa verworfen -> convergence code 1 from bobyqa: bobyqa -- maximum number of function evaluations exceeded | unable to evaluate scaled gradient |  Hessian is numerically singular: parameters are not uniquely determined
+H2: bglmer (Normal-Prior) – Warnungen: convergence code 3 from bobyqa: bobyqa -- a trust region step failed to reduce q | (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate
+H2: kein Modell schätzbar – im Probelauf übersprungen
+H3: default verworfen -> Response is constant
+H3: bobyqa verworfen -> Response is constant
+H3: bglmer (Normal-Prior) – Warnungen: Response is constant
+H3: kein Modell schätzbar – im Probelauf übersprungen
+
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 10 x64 (build 19045)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=German_Germany.utf8  LC_CTYPE=German_Germany.utf8   
+[3] LC_MONETARY=German_Germany.utf8 LC_NUMERIC=C                   
+[5] LC_TIME=German_Germany.utf8    
+
+time zone: Europe/Berlin
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] emmeans_2.0.4 blme_1.0-8    lme4_2.1-0    Matrix_1.7-6 
+
+loaded via a namespace (and not attached):
+ [1] lattice_0.23-1     estimability_2.0.0 splines_4.6.2      mvtnorm_1.4-2     
+ [5] Rdpack_2.6.6       nloptr_2.2.1       grid_4.6.2         reformulas_0.4.4  
+ [9] compiler_4.6.2     boot_1.3-32        rbibutils_2.4.1    tools_4.6.2       
+[13] nlme_3.1-171       minqa_1.2.8        Rcpp_1.1.2         rlang_1.3.0       
+[17] MASS_7.3-66       

@@ -1,0 +1,14 @@
+model,condition,syntax: dialect (function missing in SQLite),syntax: other,wrong column/table (schema)
+1.7b,A,2,12,144
+1.7b,B,5,6,171
+1.7b,B_ctx8b,5,9,139
+1.7b,C,1,7,145
+1.7b,C_ctx8b,0,10,120
+4b,A,0,2,122
+4b,B,0,0,115
+4b,B_ctx8b,0,0,110
+4b,C,0,0,114
+4b,C_ctx8b,0,0,113
+8b,A,5,0,125
+8b,B,3,6,90
+8b,C,5,0,85

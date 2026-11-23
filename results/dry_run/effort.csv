@@ -1,0 +1,7 @@
+model,artefact,units,syntax_fixes,share_keep,share_correct,share_delete,share_unverifiable,edit_distance,minutes,coverage,covered,reference,relationships_kept,relationships_not_in_reference
+1.7b,B,97,0,0.536,0.155,0.175,0.134,0.176,100,0.923,60,65,,
+1.7b,C,25,0,0.24,0.4,0.28,0.08,0.247,60,0.429,3,7,3.0,0.0
+4b,B,79,0,0.582,0.291,0.063,0.063,0.045,70,0.892,58,65,,
+4b,C,26,2,0.308,0.192,0.308,0.192,0.198,45,0.714,5,7,5.0,0.0
+8b,B,94,0,0.596,0.128,0.085,0.191,0.016,80,0.923,60,65,,
+8b,C,30,2,0.4,0.133,0.233,0.233,0.11,49,0.857,6,7,6.0,0.0

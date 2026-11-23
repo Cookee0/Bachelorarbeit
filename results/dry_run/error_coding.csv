@@ -1,0 +1,44 @@
+model,condition,qid,run,correct_official,correct_extended,sql,error_type,note
+1.7b,A,A3,1,False,False,SELECT COUNT(*) FROM Claim WHERE Company_Claim_Number IS NOT NULL,,
+1.7b,C,A3,1,False,False,SELECT COUNT(*) FROM Claim,,
+1.7b,B_ctx8b,A3,1,False,False,SELECT COUNT(*) FROM Claim,,
+1.7b,C_ctx8b,A3,1,False,False,SELECT COUNT(*) FROM Claim,,
+4b,B_ctx8b,A0,1,False,False,"SELECT 
+    Policy.Policy_Number,
+    AVG(Claim_Amount.Claim_Amount) AS Average_Loss,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Claim ON Claim.Insurable_Object_Identifier = Policy_Amount.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+WHERE 
+    Policy_Amount.Amount_Type_Code IN ('Loss', 'Expense')
+GROUP BY 
+    Policy.Policy_Number",,
+8b,A,A2,1,False,False,"SELECT Policy.Policy_Identifier, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'Policyholder'",,
+8b,A,A3,1,False,False,SELECT COUNT(DISTINCT Claim.Company_Claim_Number) FROM Claim JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier,,
+8b,B,A2,1,False,False,"SELECT Policy.Policy_Identifier, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'PH'",,
+8b,B,A3,1,False,False,"SELECT COUNT(DISTINCT Company_Claim_Number) AS Claim_Count_By_Policy_Number
+FROM Claim",,
+8b,B,A4,1,False,False,"SELECT 
+    Policy.Policy_Number, 
+    AVG(JULIANDAY(Claim.Claim_Close_Date) - JULIANDAY(Claim.Claim_Reported_Date)) AS Average_Settlement_Time_Days
+FROM 
+    Claim
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+GROUP BY 
+    Policy.Policy_Number",,
+8b,C,A3,1,False,False,"SELECT COUNT(DISTINCT Claim.Claim_Identifier) AS Total_Claims_By_Policy_Number
+FROM Claim
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier",,

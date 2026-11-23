@@ -1,0 +1,77 @@
+context,metric,estimate,value,ci_low,ci_high
+own,accuracy,1.7b A,0.0,0.0,0.0
+own,accuracy,1.7b B,0.0,0.0,0.0
+own,accuracy,1.7b C,0.0,0.0,0.0
+own,accuracy,4b A,0.0,0.0,0.0
+own,accuracy,4b B,0.0,0.0,0.0
+own,accuracy,4b C,0.0,0.0,0.0
+own,accuracy,8b A,0.0,0.0,0.0
+own,accuracy,8b B,0.0,0.0,0.0
+own,accuracy,8b C,0.0,0.0,0.0
+own,accuracy,1.7b B-A (pp),0.0,0.0,0.0
+own,accuracy,1.7b C-B (pp),0.0,0.0,0.0
+own,accuracy,1.7b C-A (pp),0.0,0.0,0.0
+own,accuracy,4b B-A (pp),0.0,0.0,0.0
+own,accuracy,4b C-B (pp),0.0,0.0,0.0
+own,accuracy,4b C-A (pp),0.0,0.0,0.0
+own,accuracy,8b B-A (pp),0.0,0.0,0.0
+own,accuracy,8b C-B (pp),0.0,0.0,0.0
+own,accuracy,8b C-A (pp),0.0,0.0,0.0
+own,wrong_rate,1.7b A,0.25,0.0,0.75
+own,wrong_rate,1.7b B,0.0,0.0,0.0
+own,wrong_rate,1.7b C,0.25,0.0,0.75
+own,wrong_rate,4b A,0.0,0.0,0.0
+own,wrong_rate,4b B,0.0,0.0,0.0
+own,wrong_rate,4b C,0.0,0.0,0.0
+own,wrong_rate,8b A,0.4,0.0,0.8
+own,wrong_rate,8b B,0.6,0.2,1.0
+own,wrong_rate,8b C,0.2,0.0,0.6
+own,wrong_rate,1.7b B-A (pp),-25.0,-75.0,0.0
+own,wrong_rate,1.7b C-B (pp),25.0,0.0,75.0
+own,wrong_rate,1.7b C-A (pp),0.0,0.0,0.0
+own,wrong_rate,4b B-A (pp),0.0,0.0,0.0
+own,wrong_rate,4b C-B (pp),0.0,0.0,0.0
+own,wrong_rate,4b C-A (pp),0.0,0.0,0.0
+own,wrong_rate,8b B-A (pp),20.0,0.0,60.0
+own,wrong_rate,8b C-B (pp),-40.0,-80.0,0.0
+own,wrong_rate,8b C-A (pp),-20.0,-60.0,0.0
+shared,accuracy,1.7b A,0.0,0.0,0.0
+shared,accuracy,1.7b B,0.0,0.0,0.0
+shared,accuracy,1.7b C,0.0,0.0,0.0
+shared,accuracy,4b A,0.0,0.0,0.0
+shared,accuracy,4b B,0.0,0.0,0.0
+shared,accuracy,4b C,0.0,0.0,0.0
+shared,accuracy,8b A,0.0,0.0,0.0
+shared,accuracy,8b B,0.0,0.0,0.0
+shared,accuracy,8b C,0.0,0.0,0.0
+shared,accuracy,1.7b B-A (pp),0.0,0.0,0.0
+shared,accuracy,1.7b C-B (pp),0.0,0.0,0.0
+shared,accuracy,1.7b C-A (pp),0.0,0.0,0.0
+shared,accuracy,4b B-A (pp),0.0,0.0,0.0
+shared,accuracy,4b C-B (pp),0.0,0.0,0.0
+shared,accuracy,4b C-A (pp),0.0,0.0,0.0
+shared,accuracy,8b B-A (pp),0.0,0.0,0.0
+shared,accuracy,8b C-B (pp),0.0,0.0,0.0
+shared,accuracy,8b C-A (pp),0.0,0.0,0.0
+shared,accuracy,gain(8b) - gain(1.7b) (pp),0.0,0.0,0.0
+shared,accuracy,gain(8b) - gain(4b) (pp),0.0,0.0,0.0
+shared,wrong_rate,1.7b A,0.25,0.0,0.75
+shared,wrong_rate,1.7b B,0.25,0.0,0.75
+shared,wrong_rate,1.7b C,0.25,0.0,0.75
+shared,wrong_rate,4b A,0.0,0.0,0.0
+shared,wrong_rate,4b B,0.5,0.0,1.0
+shared,wrong_rate,4b C,0.0,0.0,0.0
+shared,wrong_rate,8b A,0.4,0.0,0.8
+shared,wrong_rate,8b B,0.6,0.2,1.0
+shared,wrong_rate,8b C,0.2,0.0,0.6
+shared,wrong_rate,1.7b B-A (pp),0.0,0.0,0.0
+shared,wrong_rate,1.7b C-B (pp),0.0,0.0,0.0
+shared,wrong_rate,1.7b C-A (pp),0.0,0.0,0.0
+shared,wrong_rate,4b B-A (pp),50.0,0.0,100.0
+shared,wrong_rate,4b C-B (pp),-50.0,-100.0,0.0
+shared,wrong_rate,4b C-A (pp),0.0,0.0,0.0
+shared,wrong_rate,8b B-A (pp),20.0,0.0,60.0
+shared,wrong_rate,8b C-B (pp),-40.0,-80.0,0.0
+shared,wrong_rate,8b C-A (pp),-20.0,-60.0,0.0
+shared,wrong_rate,gain(8b) - gain(1.7b) (pp),-20.0,-60.0,0.0
+shared,wrong_rate,gain(8b) - gain(4b) (pp),-20.0,-60.0,0.0

@@ -1,0 +1,14 @@
+model,condition,accuracy_all,accuracy_without_single_value,n_questions_without_single_value
+1.7b,A,0.0,0.0,5
+1.7b,B,0.0,0.0,5
+1.7b,B_ctx8b,0.0,0.0,5
+1.7b,C,0.0,0.0,5
+1.7b,C_ctx8b,0.0,0.0,5
+4b,A,0.0,0.0,5
+4b,B,0.0,0.0,5
+4b,B_ctx8b,0.0,0.0,5
+4b,C,0.0,0.0,5
+4b,C_ctx8b,0.0,0.0,5
+8b,A,0.0,0.0,5
+8b,B,0.0,0.0,5
+8b,C,0.0,0.0,5

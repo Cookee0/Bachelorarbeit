@@ -1,0 +1,15 @@
+table,official,extended,generated_rows
+Agreement_Party_Role,4,604,600
+Catastrophe,4,12,8
+Claim,2,320,318
+Claim_Amount,8,1096,1088
+Claim_Coverage,2,320,318
+Expense_Payment,2,187,185
+Expense_Reserve,2,218,216
+Loss_Payment,2,371,369
+Loss_Reserve,2,320,318
+Policy,2,302,300
+Policy_Amount,12,1114,1102
+Policy_Coverage_Detail,6,557,551
+Premium,6,557,551
+Summe,54,5978,5924

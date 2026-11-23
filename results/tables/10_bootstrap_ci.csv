@@ -1,0 +1,77 @@
+context,metric,estimate,value,ci_low,ci_high
+own,accuracy,1.7b A,0.068,0.0,0.159
+own,accuracy,1.7b B,0.05,0.0,0.118
+own,accuracy,1.7b C,0.091,0.023,0.182
+own,accuracy,4b A,0.109,0.023,0.205
+own,accuracy,4b B,0.114,0.023,0.205
+own,accuracy,4b C,0.091,0.023,0.182
+own,accuracy,8b A,0.132,0.045,0.241
+own,accuracy,8b B,0.136,0.045,0.241
+own,accuracy,8b C,0.155,0.064,0.268
+own,accuracy,1.7b B-A (pp),-1.818,-6.818,1.364
+own,accuracy,1.7b C-B (pp),4.091,0.0,10.455
+own,accuracy,1.7b C-A (pp),2.273,0.0,6.818
+own,accuracy,4b B-A (pp),0.455,0.0,1.364
+own,accuracy,4b C-B (pp),-2.273,-6.818,0.0
+own,accuracy,4b C-A (pp),-1.818,-6.818,1.364
+own,accuracy,8b B-A (pp),0.455,-7.727,8.182
+own,accuracy,8b C-B (pp),1.818,-1.818,6.364
+own,accuracy,8b C-A (pp),2.273,-6.364,11.818
+own,wrong_rate,1.7b A,0.156,0.061,0.265
+own,wrong_rate,1.7b B,0.134,0.051,0.229
+own,wrong_rate,1.7b C,0.164,0.067,0.275
+own,wrong_rate,4b A,0.075,0.013,0.158
+own,wrong_rate,4b B,0.2,0.094,0.322
+own,wrong_rate,4b C,0.26,0.142,0.386
+own,wrong_rate,8b A,0.373,0.245,0.505
+own,wrong_rate,8b B,0.414,0.282,0.55
+own,wrong_rate,8b C,0.486,0.35,0.623
+own,wrong_rate,1.7b B-A (pp),-2.214,-11.508,7.024
+own,wrong_rate,1.7b C-B (pp),3.061,-6.876,13.014
+own,wrong_rate,1.7b C-A (pp),0.847,-10.366,12.133
+own,wrong_rate,4b B-A (pp),12.5,3.403,22.618
+own,wrong_rate,4b C-B (pp),5.967,-7.209,19.557
+own,wrong_rate,4b C-A (pp),18.467,4.919,32.4
+own,wrong_rate,8b B-A (pp),4.091,-10.909,18.636
+own,wrong_rate,8b C-B (pp),7.273,-4.545,19.091
+own,wrong_rate,8b C-A (pp),11.364,-6.818,29.545
+shared,accuracy,1.7b A,0.068,0.0,0.159
+shared,accuracy,1.7b B,0.05,0.0,0.118
+shared,accuracy,1.7b C,0.073,0.005,0.159
+shared,accuracy,4b A,0.109,0.023,0.205
+shared,accuracy,4b B,0.136,0.045,0.25
+shared,accuracy,4b C,0.082,0.014,0.168
+shared,accuracy,8b A,0.132,0.045,0.241
+shared,accuracy,8b B,0.136,0.045,0.245
+shared,accuracy,8b C,0.155,0.064,0.268
+shared,accuracy,1.7b B-A (pp),-1.818,-5.455,0.0
+shared,accuracy,1.7b C-B (pp),2.273,0.0,6.364
+shared,accuracy,1.7b C-A (pp),0.455,0.0,1.364
+shared,accuracy,4b B-A (pp),2.727,0.0,7.727
+shared,accuracy,4b C-B (pp),-5.455,-12.727,0.0
+shared,accuracy,4b C-A (pp),-2.727,-7.273,0.0
+shared,accuracy,8b B-A (pp),0.455,-7.727,8.182
+shared,accuracy,8b C-B (pp),1.818,-1.818,6.364
+shared,accuracy,8b C-A (pp),2.273,-6.364,11.364
+shared,accuracy,gain(8b) - gain(1.7b) (pp),1.818,-7.273,11.364
+shared,accuracy,gain(8b) - gain(4b) (pp),5.0,-4.545,15.0
+shared,wrong_rate,1.7b A,0.156,0.06,0.268
+shared,wrong_rate,1.7b B,0.243,0.126,0.371
+shared,wrong_rate,1.7b C,0.263,0.146,0.383
+shared,wrong_rate,4b A,0.075,0.013,0.156
+shared,wrong_rate,4b B,0.263,0.142,0.395
+shared,wrong_rate,4b C,0.264,0.145,0.399
+shared,wrong_rate,8b A,0.373,0.245,0.505
+shared,wrong_rate,8b B,0.414,0.282,0.545
+shared,wrong_rate,8b C,0.486,0.35,0.618
+shared,wrong_rate,1.7b B-A (pp),8.721,-0.26,18.42
+shared,wrong_rate,1.7b C-B (pp),1.964,-8.826,12.653
+shared,wrong_rate,1.7b C-A (pp),10.685,0.497,21.456
+shared,wrong_rate,4b B-A (pp),18.816,7.866,30.774
+shared,wrong_rate,4b C-B (pp),0.089,-11.888,12.273
+shared,wrong_rate,4b C-A (pp),18.904,8.532,30.802
+shared,wrong_rate,8b B-A (pp),4.091,-10.455,18.636
+shared,wrong_rate,8b C-B (pp),7.273,-4.545,19.545
+shared,wrong_rate,8b C-A (pp),11.364,-6.83,29.091
+shared,wrong_rate,gain(8b) - gain(1.7b) (pp),0.679,-17.157,18.067
+shared,wrong_rate,gain(8b) - gain(4b) (pp),-7.541,-32.546,15.423

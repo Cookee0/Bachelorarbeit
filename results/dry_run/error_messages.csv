@@ -1,0 +1,643 @@
+model,condition,qid,run,error_type,function,error_message,sql
+1.7b,A,A0,1,wrong column/table (schema),,OperationalError: no such table: Policy_Payment,"SELECT 
+    P.Policy_Number,
+    COUNT(*) AS Number_of_Claims,
+    SUM(LP.Claim_Amount + LR.Claim_Amount + EP.Claim_Amount + ER.Claim_Amount) AS Total_Loss
+FROM Policy_Payment LP
+JOIN Loss_Payment LP ON LP.Claim_Amount_Identifier = LP.Claim_Amount_Identifier
+JOIN Loss_Reserve LR ON LP.Claim_Amount_Identifier = LR.Claim_Amount_Identifier
+JOIN Expense_Payment EP ON LP.Claim_Amount_Identifier = EP.Claim_Amount_Identifier
+JOIN Expense_Reserve ER ON LP.Claim_Amount_Identifier = ER.Claim_Amount_Identifier
+JOIN Policy P ON LP.Claim_Amount_Identifier = P.Policy_Amount_Identifier
+GROUP BY P.Policy_Number"
+1.7b,A,A1,1,wrong column/table (schema),,OperationalError: no such column: c.Catastrophe_Identifier,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Identifier,
+    SUM(LP.Claim_Amount) AS Total_Loss_Payment,
+    SUM(ER.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(EPP.Claim_Amount) AS Total_Expense_Payment,
+    SUM(ERP.Claim_Amount) AS Total_Expense_Reserve
+FROM 
+    Claim_Coverage c
+JOIN 
+    Policy p ON c.Policy_Coverage_Detail_Identifier = p.Policy_Coverage_Detail_Identifier
+JOIN 
+    Loss_Payment LP ON c.Claim_Identifier = LP.Claim_Identifier
+JOIN 
+    Expense_Payment EPP ON c.Claim_Identifier = EPP.Claim_Identifier
+JOIN 
+    Loss_Reserve ER ON c.Claim_Identifier = ER.Claim_Identifier
+JOIN 
+    Expense_Reserve ERP ON c.Claim_Identifier = ERP.Claim_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier, p.Policy_Identifier"
+1.7b,A,A2,1,wrong column/table (schema),,OperationalError: no such column: Party.Party_Identifier,"SELECT Policy.Policy_Identifier, Party.Party_Identifier, Policy.Policy_Number, Policy.Status_Code, Policy.Geographic_Location_Identifier, Policy_Coverage_Detail.Coverage_Description 
+FROM Policy 
+JOIN Policy_Coverage_Detail ON Policy.Policy_Identifier = Policy_Coverage_Detail.Policy_Identifier"
+1.7b,B,A0,1,wrong column/table (schema),,OperationalError: no such table: Claim_ON_Claim_Coverage,"SELECT 
+    Policy_Number,
+    COUNT(*) AS Number_of_Claims,
+    AVG(COALESCE(Loss_Payment.Claim_Amount, 0) + COALESCE(Loss_Reserve.Claim_Amount, 0) + COALESCE(Expense_Payment.Claim_Amount, 0) + COALESCE(Expense_Reserve.Claim_Amount, 0)) AS Average_Loss
+FROM Policy 
+JOIN Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN Claim_Coverage ON Claim_Coverage.Claim_Identifier = Policy_Policy_Amount.Claim_Identifier
+JOIN Claim_ON_Claim_Coverage ON Claim_Coverage.Claim_Identifier = Claim_ON_Claim_Coverage.Claim_Identifier
+JOIN Loss_Payment ON Loss_Payment.Claim_Amount_Identifier = Claim_ON_Claim_Coverage.Loss_Payment_Identifier
+JOIN Loss_Reserve ON Loss_Reserve.Claim_Amount_Identifier = Claim_ON_Claim_Coverage.Loss_Reserve_Identifier
+JOIN Expense_Payment ON Expense_Payment.Claim_Amount_Identifier = Claim_ON_Claim_Coverage.Expense_Payment_Identifier
+JOIN Expense_Reserve ON Expense_Reserve.Claim_Amount_Identifier = Claim_ON_Claim_Coverage.Expense_Reserve_Identifier
+WHERE Policy.Policy_Number IS NOT NULL
+GROUP BY Policy.Number"
+1.7b,B,A1,1,wrong column/table (schema),,OperationalError: no such column: c.Catastrophe_Identifier,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(LP.Claim_Amount) AS Total_Loss_Payment,
+    SUM(LR.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(EP.Claim_Amount) AS Total_Expense_Payment,
+    SUM(Er.Claim_Amount) AS Total_Expense_Reserve
+FROM 
+    Claim_Coverage cc
+JOIN 
+    Loss_Payment LP ON cc.Policy_Coverage_Detail_Identifier = LP.Policy_Coverage_Detail_Identifier
+JOIN 
+    Loss_Reserve LR ON cc.Policy_Coverage_Detail_Identifier = LR.Policy_Coverage_Detail_Identifier
+JOIN 
+    Expense_Payment EP ON cc.Policy_Coverage_Detail_Identifier = EP.Policy_Coverage_Detail_Identifier
+JOIN 
+    Expense_Reserve Er ON cc.Policy_Coverage_Detail_Identifier = Er.Policy_Coverage_Detail_Identifier
+JOIN 
+    Policy p ON cc.Policy_Coverage_Detail_Identifier = p.Policy_Number
+WHERE 
+    cc.Catastrophe_Identifier = p.Catastrophe_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier,
+    p.Policy_Number"
+1.7b,B,A2,1,wrong column/table (schema),,OperationalError: no such table: Party,"SELECT Policy.Policy_Identifier, Party_Party_Identifier, Party.Party_Identifier 
+FROM Policy 
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier 
+JOIN Party ON Agreement_Party_Role.Party_Identifier = Party.Party_Identifier"
+1.7b,B,A3,1,wrong column/table (schema),,OperationalError: no such column: Policy_Identifier,"SELECT COUNT(*) 
+FROM Claim 
+WHERE Policy_Identifier = (SELECT Policy_Identifier FROM Policy WHERE Policy_Number = 'XXX')"
+1.7b,B,A4,1,syntax: dialect (function missing in SQLite),DATEDIFF,OperationalError: no such function: DATEDIFF,"SELECT AVG(DATEDIFF(Claim_Close_Date, Claim_Open_Date)) AS Average_Time_To_Settle
+FROM Claim"
+1.7b,C,A0,1,wrong column/table (schema),,OperationalError: no such table: Claim_ON_Claim_Coverage,"SELECT 
+    Policy.Number AS Policy_Number,
+    COUNT(*) AS Number_of_Claims,
+    SUM(Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS Total_Loss
+FROM Policy
+JOIN Claim_Coverage ON Policy.Policy_Identifier = Claim_Coverage.Policy_Identifier
+JOIN Claim_ON_Claim_Coverage ON Claim_Coverage.Claims_Made_Date = Claim_ON_Claim_Coverage.Claims_Made_Date
+JOIN Loss_Payment ON Claim_ON_Claim_Coverage.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN Loss_Reserve ON Claim_ON_Claim_Coverage.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN Expense_Payment ON Claim_ON_Claim_Coverage.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN Expense_Reserve ON Claim_ON_Claim_Coverage.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+WHERE Policy.Number IS NOT NULL
+GROUP BY Policy.Number"
+1.7b,C,A1,1,wrong column/table (schema),,OperationalError: no such column: Expense_Reserve.Claim_Amount,"SELECT SUM(Loss_Payment.Claim_Amount) + SUM(Loss_Reserve.Claim_Amount) + SUM(Expense_Payment.Claim_Amount) + SUM(Expense_Reserve.Claim_Amount) AS Total_Loss
+FROM Loss_Payment
+JOIN Loss_Reserve ON Loss_Payment.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN Expense_Payment ON Expense_Payment.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN Expense_Reserve ON Expense_Reserve.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier"
+1.7b,C,A2,1,wrong column/table (schema),,OperationalError: no such table: Party,"SELECT Policy.Policy_Identifier, Party.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+JOIN Party ON Agreement_Party_Role.Parties_Identifier = Party.Party_Identifier"
+1.7b,B_ctx8b,A0,1,wrong column/table (schema),,OperationalError: no such table: Policy_Payment,"SELECT 
+    P.Policy_Number,
+    COUNT(*) AS Number_of_Claims,
+    AVG(LP.Claim_Amount) AS Average_Loss
+FROM Policy_Payment LP
+JOIN Claim_Coverage CC ON LP.Claim_Amount_Identifier = CC.Claim_Identifier
+JOIN Policy P ON CC.Policy_Coverage_Detail_Identifier = P.Policy_Coverage_Detail_Identifier
+GROUP BY P.Policy_Number"
+1.7b,B_ctx8b,A1,1,wrong column/table (schema),,OperationalError: no such column: LP.Claim_Amount,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(LP.Claim_Amount) AS Total_Loss_Payment,
+    SUM(LR.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(EP.Claim_Amount) AS Total_Expense_Payment,
+    SUM(Er.Claim_Amount) AS Total_Expense_Reserve
+FROM 
+    Claim_Coverage cc
+JOIN 
+    Loss_Payment LP ON cc.Policy_Coverage_Detail_Identifier = LP.Policy_Coverage_Detail_Identifier
+JOIN 
+    Loss_Reserve LR ON cc.Policy_Coverage_Detail_Identifier = LR.Policy_Coverage_Detail_Identifier
+JOIN 
+    Expense_Payment EP ON cc.Policy_Coverage_Detail_Identifier = EP.Policy_Coverage_Detail_Identifier
+JOIN 
+    Expense_Reserve Er ON cc.Policy_Coverage_Detail_Identifier = Er.Policy_Coverage_Detail_Identifier
+JOIN 
+    Claim ON cc.Claim_Identifier = Claim.Claim_Identifier
+JOIN 
+    Catastrophe c ON Claim.Catastrophe_Identifier = c.Catastrophe_Identifier
+JOIN 
+    Policy p ON Claim.Policy_Identifier = p.Policy_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier, p.Policy_Number"
+1.7b,B_ctx8b,A2,1,wrong column/table (schema),,OperationalError: no such table: Party,"SELECT Policy.Policy_Identifier, Party.Party_Identifier, Policy.Policy_Number, Policy.Effective_Date, Policy.Expiration_Date, Policy.Status_Code 
+FROM Policy 
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier 
+JOIN Party ON Agreement_Party_Role.Party_Identifier = Party.Party_Identifier"
+1.7b,C_ctx8b,A0,1,wrong column/table (schema),,OperationalError: no such column: Loss_Payment.Claim_Amount_Identifier,"SELECT 
+    Policy.Policy_Number AS PolicyNumber,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS NumberOfClaims,
+    AVG(Claim_Amount.Claim_Amount) AS AverageLoss
+FROM 
+    Policy
+JOIN 
+    Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+WHERE 
+    (Claim_Amount.Claim_Amount + Loss_Payment.Claim_Amount_Identifier + Loss_Reserve.Claim_Amount_Identifier + Expense_Payment.Claim_Amount_Identifier + Expense_Reserve.Claim_Amount_Identifier) > 0
+GROUP BY 
+    Policy.Policy_Number"
+1.7b,C_ctx8b,A1,1,wrong column/table (schema),,OperationalError: no such column: p.Policy_Identifier,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Identifier,
+    SUM(LP.Claim_Amount) AS Total_Loss_Payment,
+    SUM( LR.Claim_Amount ) AS Total_Loss_Reserve,
+    SUM(EP.Claim_Amount) AS Total_Expense_Payment,
+    SUM( ER.Claim_Amount ) AS Total_Expense_Reserve
+FROM Claim c
+JOIN Claim_Amount LA ON c.Catastrophe_Identifier = LA.Catastrophe_Identifier
+JOIN Loss_Payment LP ON LA.Claim_Amount_Identifier = LP.Claim_Amount_Identifier
+JOIN Loss_Reserve LR ON LA.Claim_Amount_Identifier = LR.Claim_Amount_Identifier
+JOIN Expense_Payment EP ON LA.Claim_Amount_Identifier = EP.Claim_Amount_Identifier
+JOIN Expense_Reserve ER ON LA.Claim_Amount_Identifier = ER.Claim_Amount_Identifier
+GROUP BY c.Catastrophe_Identifier, p.Policy_Identifier"
+1.7b,C_ctx8b,A2,1,wrong column/table (schema),,OperationalError: no such column: Agreement_Party_Role.Parties_Identifier,"SELECT Policy.Policy_Identifier, Agreement_Party_Role.Parties_Identifier AS Policy_Holder_ID 
+FROM Policy 
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Policy_Identifier"
+4b,A,A0,1,wrong column/table (schema),,OperationalError: no such column: Loss_Payment.Claim_Amount,"SELECT Policy_Policy_Number, AVG(Loss) AS Average_Loss, COUNT(Claim_Identifier) AS Number_of_Claims
+FROM (
+    SELECT 
+        Policy.Policy_Number AS Policy_Policy_Number,
+        SUM(Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS Loss,
+        Claim.Claim_Identifier
+    FROM Policy
+    JOIN Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier
+    LEFT JOIN Loss_Payment ON Claim.Claim_Identifier = Loss_Payment.Claim_Amount_Identifier
+    LEFT JOIN Loss_Reserve ON Claim.Claim_Identifier = Loss_Reserve.Claim_Amount_Identifier
+    LEFT JOIN Expense_Payment ON Claim.Claim_Identifier = Expense_Payment.Claim_Amount_Identifier
+    LEFT JOIN Expense_Reserve ON Claim.Claim_Identifier = Expense_Reserve.Claim_Amount_Identifier
+    GROUP BY Policy.Policy_Number, Claim.Claim_Identifier
+) AS Subquery
+GROUP BY Policy_Policy_Number"
+4b,A,A1,1,wrong column/table (schema),,OperationalError: no such column: Loss_Payment.Claim_Amount,"SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number,
+    SUM(Loss_Payment.Claim_Amount) AS Total_LossPayment,
+    SUM(Loss_Reserve.Claim_Amount) AS Total_LossReserve,
+    SUM(Expense_Payment.Claim_Amount) AS Total_ExpensePayment,
+    SUM(Expense_Reserve.Claim_Amount) AS Total_ExpenseReserve
+FROM 
+    Claim
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+JOIN 
+    Loss_Payment ON Loss_Payment.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Loss_Reserve.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Expense_Payment.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Expense_Reserve.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+GROUP BY 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number"
+4b,A,A2,1,wrong column/table (schema),,OperationalError: no such table: Party,"SELECT Policy.Policy_Identifier, Party.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+JOIN Party ON Agreement_Party_Role.Party_Identifier = Party.Party_Identifier"
+4b,A,A3,1,wrong column/table (schema),,OperationalError: no such column: Policy.Insurable_Object_Identifier,"SELECT COUNT(*) AS Number_of_Claims
+FROM Claim
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier"
+4b,B,A0,1,wrong column/table (schema),,OperationalError: no such column: Loss_Payment.Claim_Amount,"SELECT 
+    Policy.Policy_Number,
+    AVG(
+        (Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount)
+    ) AS Average_Loss,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Claim ON Policy_Amount.Claim_Identifier = Claim.Claim_Identifier
+JOIN 
+    Loss_Payment ON Policy_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Policy_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Policy_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Policy_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number"
+4b,B,A1,1,wrong column/table (schema),,OperationalError: no such column: Expense_Reserve.Claim_Amount,"SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number,
+    SUM(Case When table_name = 'Loss_Payment' Then Claim_Amount.Claim_Amount Else 0 End) AS Loss_Payment,
+    SUM(Case When table_name = 'Loss_Reserve' Then Claim_Amount.Claim_Amount Else 0 End) AS Loss_Reserve,
+    SUM(Case When table_name = 'Expense_Payment' Then Claim_Amount.Claim_Amount Else 0 End) AS Expense_Payment,
+    SUM(Case When table_name = 'Expense_Reserve' Then Claim_Amount.Claim_Amount Else 0 End) AS Expense_Reserve
+FROM 
+    (SELECT 
+         'Loss_Payment' as table_name, 
+         Loss_Payment.Claim_Amount_Identifier, 
+         Loss_Payment.Claim_Amount
+     FROM 
+         Loss_Payment
+     UNION ALL
+     SELECT 
+         'Loss_Reserve' as table_name, 
+         Loss_Reserve.Claim_Amount_Identifier, 
+         Loss_Reserve.Claim_Amount
+     FROM 
+         Loss_Reserve
+     UNION ALL
+     SELECT 
+         'Expense_Payment' as table_name, 
+         Expense_Payment.Claim_Amount_Identifier, 
+         Expense_Payment.Claim_Amount
+     FROM 
+         Expense_Payment
+     UNION ALL
+     SELECT 
+         'Expense_Reserve' as table_name, 
+         Expense_Reserve.Claim_Amount_Identifier, 
+         Expense_Reserve.Claim_Amount
+     FROM 
+         Expense_Reserve) AS Claim_Amount
+JOIN 
+    Claim ON Claim_Amount.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+JOIN 
+    Policy ON Claim.Claim_Identifier = Policy.Policy_Identifier
+GROUP BY 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number"
+4b,B,A2,1,wrong column/table (schema),,OperationalError: no such table: Party,"SELECT p.Policy_Identifier, pp.Party_Identifier
+FROM Policy p
+JOIN Agreement_Party_Role apr ON p.Policy_Identifier = apr.Agreement_Identifier
+JOIN Party pp ON apr.Party_Identifier = pp.Party_Identifier"
+4b,C,A0,1,wrong column/table (schema),,OperationalError: no such column: Expense_Reserve.Claim_Amount,"SELECT 
+    Policy.Policy_Number,
+    COUNT(Claim.Claim_Identifier) AS Number_of_Claims,
+    (SELECT SUM(Loss_Payment.Claim_Amount) + SUM(Loss_Reserve.Claim_Amount) + SUM(Expense_Payment.Claim_Amount) + SUM(Expense_Reserve.Claim_Amount)
+     FROM Loss_Payment
+     JOIN Claim ON Loss_Payment.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+     JOIN Policy ON Claim.Catastrophe_Identifier = Policy.Policy_Identifier
+     WHERE Policy.Policy_Number = Policy.Policy_Number) AS Average_Loss
+FROM 
+    Claim
+JOIN 
+    Policy ON Claim.Catastrophe_Identifier = Policy.Policy_Identifier
+GROUP BY 
+    Policy.Policy_Number"
+4b,C,A1,1,wrong column/table (schema),,OperationalError: no such column: Loss_Payment.Claim_Amount,"SELECT 
+  Catastrophe.Catastrophe_Identifier,
+  Policy.Policy_Number,
+  SUM(Loss_Payment.Claim_Amount) AS Total_Loss_Payment,
+  SUM(Loss_Reserve.Claim_Amount) AS Total_Loss_Reserve,
+  SUM(Expense_Payment.Claim_Amount) AS Total_Expense_Payment,
+  SUM(Expense_Reserve.Claim_Amount) AS Total_Expense_Reserve
+FROM 
+  Claim
+JOIN 
+  Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+JOIN 
+  Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+LEFT JOIN 
+  Loss_Payment ON Claim.Claim_Identifier = (SELECT Claim_Amount_Identifier FROM Claim_Amount WHERE Claim_Identifier = Claim.Claim_Identifier AND Amount_Type_Code = 'Payment')
+LEFT JOIN 
+  Loss_Reserve ON Claim.Claim_Identifier = (SELECT Claim_Amount_Identifier FROM Claim_Amount WHERE Claim_Identifier = Claim.Claim_Identifier AND Amount_Type_Code = 'Reserve')
+LEFT JOIN 
+  Expense_Payment ON Claim.Claim_Identifier = (SELECT Claim_Amount_Identifier FROM Claim_Amount WHERE Claim_Identifier = Claim.Claim_Identifier AND Amount_Type_Code = 'Expense Payment')
+LEFT JOIN 
+  Expense_Reserve ON Claim.Claim_Identifier = (SELECT Claim_Amount_Identifier FROM Claim_Amount WHERE Claim_Identifier = Claim.Claim_Identifier AND Amount_Type_Code = 'Expense Reserve')
+GROUP BY 
+  Catastrophe.Catastrophe_Identifier,
+  Policy.Policy_Number"
+4b,B_ctx8b,A1,1,wrong column/table (schema),,OperationalError: no such column: Loss_Payment.Claim_Amount,"SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number,
+    SUM(Loss_Payment.Claim_Amount) AS Total_Loss_Payment,
+    SUM(Loss_Reserve.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(Expense_Payment.Claim_Amount) AS Total_Expense_Payment,
+    SUM(Expense_Reserve.Claim_Amount) AS Total_Expense_Reserve
+FROM 
+    Loss_Payment
+JOIN 
+    Claim ON Loss_Payment.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+UNION ALL
+SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number,
+    SUM(Loss_Payment.Claim_Amount) AS Total_Loss_Payment,
+    SUM(Loss_Reserve.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(Expense_Payment.Claim_Amount) AS Total_Expense_Payment,
+    SUM(Expense_Reserve.Claim_Amount) AS Total_Expense_Reserve
+FROM 
+    Loss_Reserve
+JOIN 
+    Claim ON Loss_Reserve.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+UNION ALL
+SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number,
+    SUM(Loss_Payment.Claim_Amount) AS Total_Loss_Payment,
+    SUM(Loss_Reserve.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(Expense_Payment.Claim_Amount) AS Total_Expense_Payment,
+    SUM(Expense_Reserve.Claim_Amount) AS Total_Expense_Reserve
+FROM 
+    Expense_Payment
+JOIN 
+    Claim ON Expense_Payment.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+UNION ALL
+SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number,
+    SUM(Loss_Payment.Claim_Amount) AS Total_Loss_Payment,
+    SUM(Loss_Reserve.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(Expense_Payment.Claim_Amount) AS Total_Expense_Payment,
+    SUM(Expense_Reserve.Claim_Amount) AS Total_Expense_Reserve
+FROM 
+    Expense_Reserve
+JOIN 
+    Claim ON Expense_Reserve.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier"
+4b,C_ctx8b,A0,1,wrong column/table (schema),,OperationalError: no such column: total_loss,"SELECT 
+    Policy.Policy_Number,
+    AVG(total_loss) AS average_loss,
+    COUNT(Claim.Claim_Identifier) AS number_of_claims
+FROM 
+    Policy
+JOIN 
+    Claim ON Policy.Policy_Identifier = Claim.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number"
+4b,C_ctx8b,A1,1,wrong column/table (schema),,OperationalError: no such column: ep.Claim_AAmount_Identifier,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(CASE WHEN lp.Claim_Amount_Identifier IS NOT NULL THEN la.Claim_Amount END) AS Total_Loss_Payment,
+    SUM(CASE WHEN lr.Claim_Amount_Identifier IS NOT NULL THEN la.Claim_Amount END) AS Total_Loss_Reserve,
+    SUM(CASE WHEN ep.Claim_AAmount_Identifier IS NOT NULL THEN la.Claim_Amount END) AS Total_Expense_Payment,
+    SUM(CASE WHEN er.Claim_Amount_Identifier IS NOT NULL THEN la.Claim_Amount END) AS Total_Expense_Reserve
+FROM 
+    Claim c
+JOIN 
+    Catastrophe ca ON c.Catastrophe_Identifier = ca.Catastrophe_Identifier
+JOIN 
+    Policy p ON c.Insurable_Object_Identifier = p.Policy_Identifier
+LEFT JOIN 
+    Loss_Payment lp ON lp.Claim_Amount_Identifier = (SELECT Claim_Amount_Identifier FROM Claim_Amount WHERE Claim_Identifier = c.Claim_Identifier)
+LEFT JOIN 
+    Loss_Reserve lr ON lr.Claim_Amount_Identifier = (SELECT Claim_Amount_Identifier FROM Claim_Amount WHERE Claim_Identifier = c.Claim_Identifier)
+LEFT JOIN 
+    Expense_Payment ep ON ep.Claim_AAmount_Identifier = (SELECT Claim_Amount_Identifier FROM Claim_Amount WHERE Claim_Identifier = c.Claim_Identifier)
+LEFT JOIN 
+    Expense_Reserve er ON er.Claim_Amount_Identifier = (SELECT Claim_Amount_Identifier FROM Claim_Amount WHERE Claim_Identifier = c.Claim_Identifier)
+LEFT JOIN 
+    Claim_Amount la ON la.Claim_Identifier = c.Claim_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier,
+    p.Policy_Number"
+8b,A,A0,1,wrong column/table (schema),,OperationalError: no such column: Loss_Payment.Claim_Amount,"SELECT 
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    AVG(Total_Loss) AS Average_Loss
+FROM (
+    SELECT 
+        Claim_Identifier,
+        (Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS Total_Loss
+    FROM Claim_Amount
+    JOIN Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+    JOIN Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+    JOIN Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+    JOIN Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+) AS Total_Losses
+JOIN Claim ON Total_Losses.Claim_Identifier = Claim.Claim_Identifier
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+GROUP BY Policy.Policy_Number"
+8b,A,A1,1,wrong column/table (schema),,OperationalError: no such table: Insurable_Object,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(la.Claim_Amount) AS Total_Loss
+FROM Claim_Amount la
+JOIN Loss_Payment lp ON la.Claim_Amount_Identifier = lp.Claim_Amount_Identifier
+JOIN Claim cl ON la.Claim_Identifier = cl.Claim_Identifier
+JOIN Insurable_Object io ON cl.Insurable_Object_Identifier = io.Insurable_Object_Identifier
+JOIN Policy p ON io.Policy_Identifier = p.Policy_Identifier
+JOIN Catastrophe c ON cl.Catastrophe_Identifier = c.Catastrophe_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier, 
+    p.Policy_Number"
+8b,A,A4,1,wrong column/table (schema),,OperationalError: no such table: Insurable_Object,"SELECT 
+    Policy.Policy_Number, 
+    AVG(JULIANDAY(Claim.Close_Date) - JULIANDAY(Claim.Claim_Reported_Date)) AS Average_Settlement_Time_Days
+FROM 
+    Claim
+JOIN 
+    Insurable_Object ON Claim.Insurable_Object_Identifier = Insurable_Object.Insurable_Object_Identifier
+JOIN 
+    Policy_Coverage_Detail ON Insurable_Object.Insurable_Object_Identifier = Policy_Coverage_Detail.Insurable_Object_Identifier
+JOIN 
+    Policy ON Policy_Coverage_Detail.Policy_Identifier = Policy.Policy_Identifier
+GROUP BY 
+    Policy.Policy_Number"
+8b,B,A0,1,wrong column/table (schema),,OperationalError: no such column: Loss_Payment.Claim_Amount,"SELECT 
+    Policy.Policy_Number,
+    AVG(Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS Average_Loss,
+    COUNT(Claim.Claim_Identifier) AS Number_of_Claims
+FROM 
+    Claim
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+LEFT JOIN 
+    Loss_Payment ON Claim.Claim_Identifier = Loss_Payment.Claim_Amount_Identifier
+LEFT JOIN 
+    Loss_Reserve ON Claim.Claim_Identifier = Loss_Reserve.Claim_Amount_Identifier
+LEFT JOIN 
+    Expense_Payment ON Claim.Claim_Identifier = Expense_Payment.Claim_Amount_Identifier
+LEFT JOIN 
+    Expense_Reserve ON Claim.Claim_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number"
+8b,B,A1,1,wrong column/table (schema),,OperationalError: no such column: cl.Catastrophe,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(cla.Claim_Amount) AS Total_Loss
+FROM Claim_Amount cla
+JOIN Loss_Payment lp ON cla.Claim_Amount_Identifier = lp.Claim_Amount_Identifier
+JOIN Claim cl ON cla.Claim_Identifier = cl.Claim_Identifier
+JOIN Policy p ON cl.Insurable_Object_Identifier = p.Policy_Identifier
+JOIN Catastrophe c ON cl.Catastrophe_Identifier = c.Catastrophe_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier,
+    p.Policy_Number
+UNION ALL
+SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(cla.Claim_Amount) AS Total_Loss
+FROM Claim_Amount cla
+JOIN Loss_Reserve lr ON cla.Claim_Amount_Identifier = lr.Claim_Amount_Identifier
+JOIN Claim cl ON cla.Claim_Identifier = cl.Claim_Identifier
+JOIN Policy p ON cl.Insurable_Object_Identifier = p.Policy_Identifier
+JOIN Catastrophe c ON cl.Catastrophe_Identifier = c.Catastrophe_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier,
+    p.Policy_Number
+UNION ALL
+SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(cla.Claim_Amount) AS Total_Loss
+FROM Claim_Amount cla
+JOIN Expense_Payment ep ON cla.Claim_Amount_Identifier = ep.Claim_Amount_Identifier
+JOIN Claim cl ON cla.Claim_Identifier = cl.Claim_Identifier
+JOIN Policy p ON cl.Insurable_Object_Identifier = p.Policy_Identifier
+JOIN Catastrophe c ON cl.Catastrophe_Identifier = c.Catastrophe_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier,
+    p.Policy_Number
+UNION ALL
+SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(cla.Claim_Amount) AS Total_Loss
+FROM Claim_Amount cla
+JOIN Expense_Reserve er ON cla.Claim_Amount_Identifier = er.Claim_Amount_Identifier
+JOIN Claim cl ON cla.Claim_Identifier = cl.Claim_Identifier
+JOIN Policy p ON cl.Insurable_Object_Identifier = p.Policy_Identifier
+JOIN Catastrophe c ON cl.Catastrophe-Identifier = c.Catastrophe_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier,
+    p.Policy_Number"
+8b,C,A0,1,runs now (check manually),,,"SELECT 
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    AVG(total_loss_payments.total_loss_payments_amount + total_expense_payments.total_expense_payments_amount + total_loss_reserves.total_loss_reserves_amount + total_expense_reserves.total_expense_reserves_amount) AS Average_Loss
+FROM 
+    Policy
+LEFT JOIN 
+    Claim ON Policy.Policy_Identifier = (SELECT DISTINCT Policy_Identifier FROM Claim_Coverage WHERE Claim_Coverage.Claim_Identifier = Claim.Claim_Identifier)
+LEFT JOIN 
+    (
+        SELECT 
+            Claim_Amount.Claim_Identifier,
+            SUM(Claim_Amount.Claim_Amount) AS total_loss_payments_amount
+        FROM 
+            Loss_Payment
+        INNER JOIN 
+            Claim_Amount ON Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+        GROUP BY 
+            Claim_Amount.Claim_Identifier
+    ) AS total_loss_payments ON Policy.Policy_Identifier = (SELECT DISTINCT Policy_Identifier FROM Claim_Coverage WHERE Claim_Coverage.Claim_Identifier = total_loss_payments.Claim_Identifier)
+LEFT JOIN 
+    (
+        SELECT 
+            Claim_Amount.Claim_Identifier,
+            SUM(Claim_Amount.Claim_Amount) AS total_expense_payments_amount
+        FROM 
+            Expense_Payment
+        INNER JOIN 
+            Claim_Amount ON Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+        GROUP BY 
+            Claim_Amount.Claim_Identifier
+    ) AS total_expense_payments ON Policy.Policy_Identifier = (SELECT DISTINCT Policy_Identifier FROM Claim_Coverage WHERE Claim_Coverage.Claim_Identifier = total_expense_payments.Claim_Identifier)
+LEFT JOIN 
+    (
+        SELECT 
+            Claim_Amount.Claim_Identifier,
+            SUM(Claim_Amount.Claim_Amount) AS total_loss_reserves_amount
+        FROM 
+            Loss_Reserve
+        INNER JOIN 
+            Claim_Amount ON Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+        GROUP BY 
+            Claim_Amount.Claim_Identifier
+    ) AS total_loss_reserves ON Policy.Policy_Identifier = (SELECT DISTINCT Policy_Identifier FROM Claim_Coverage WHERE Claim_Coverage.Claim_Identifier = total_loss_reserves.Claim_Identifier)
+LEFT JOIN 
+    (
+        SELECT 
+            Claim_Amount.Claim_Identifier,
+            SUM(Claim_Amount.Claim_Amount) AS total_expense_reserves_amount
+        FROM 
+            Expense_Reserve
+        INNER JOIN 
+            Claim_Amount ON Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+        GROUP BY 
+            Claim_Amount.Claim_Identifier
+    ) AS total_expense_reserves ON Policy.Policy_Identifier = (SELECT DISTINCT Policy_Identifier FROM Claim_Coverage WHERE Claim_Coverage.Claim_Identifier = total_expense_reserves.Claim_Identifier)
+GROUP BY 
+    Policy.Policy_Number"
+8b,C,A1,1,wrong column/table (schema),,OperationalError: no such column: lp.Claim_Amount,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(lp.Claim_Amount) AS Total_Loss_Payment,
+    SUM(lr.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(ep.Claim_Amount) AS Total_Expense_Payment,
+    SUM(er.Claim_Amount) AS Total_Expense_Reserve
+FROM 
+    Claim c
+JOIN 
+    Policy p ON c.Insurable_Object_Identifier = p.Policy_Identifier
+LEFT JOIN 
+    Loss_Payment lp ON lp.Claim_Amount_Identifier = la.Claim_Amount_Identifier
+LEFT JOIN 
+    Loss_Reserve lr ON lr.Claim_Amount_Identifier = la.Claim_Amount_Identifier
+LEFT JOIN 
+    Expense_Payment ep ON ep.Claim_Amount_Identifier = la.Claim_Amount_Identifier
+LEFT JOIN 
+    Expense_Reserve er ON er.Claim_Amount_Identifier = la.Claim_Amount_Identifier
+JOIN 
+    Claim_Amount la ON c.Claim_Identifier = la.Claim_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier, p.Policy_Number"
+8b,C,A2,1,wrong column/table (schema),,OperationalError: no such column: Agreement_Party_Role.Policy_Identifier,"SELECT Policy.Policy_Identifier, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Policy_Identifier"
+8b,C,A4,1,wrong column/table (schema),,OperationalError: no such column: Claim.Open_Date,"SELECT 
+    Policy.Policy_Number,
+    AVG(JULIANDAY(Claim.Close_Date) - JULIANDAY(Claim.Open_Date)) AS Average_Settlement_Time_Days
+FROM 
+    Claim
+JOIN 
+    Policy ON Claim.Claim_Identifier = (SELECT DISTINCT Claim_Coverage.Claim_Identifier FROM Claim_Coverage JOIN Policy_Coverage_Detail ON Claim_Coverage.Policy_Coverage_Detail_Identifier = Policy_Coverage_Detail.Policy_Coverage_Detail_Identifier WHERE Policy_Coverage_Detail.Policy_Identifier = Policy.Policy_Identifier)
+WHERE 
+    Claim.Claim_Status_Code = 'Closed'
+GROUP BY 
+    Policy.Policy_Number"

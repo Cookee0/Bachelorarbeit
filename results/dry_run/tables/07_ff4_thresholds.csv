@@ -1,0 +1,14 @@
+model,condition,accuracy,wrong_rate,latency_median_s,acc_ok,wrong_ok,latency_ok,suitable
+1.7b,A,0.0,0.25,0.493,False,False,True,False
+1.7b,B,0.0,0.0,0.551,False,True,True,False
+1.7b,B_ctx8b,0.0,0.25,0.694,False,False,True,False
+1.7b,C,0.0,0.25,0.525,False,False,True,False
+1.7b,C_ctx8b,0.0,0.25,0.452,False,False,True,False
+4b,A,0.0,0.0,0.735,False,True,True,False
+4b,B,0.0,0.0,0.706,False,True,True,False
+4b,B_ctx8b,0.0,0.5,0.107,False,False,True,False
+4b,C,0.0,0.0,0.115,False,True,True,False
+4b,C_ctx8b,0.0,0.0,0.116,False,True,True,False
+8b,A,0.0,0.4,2.559,False,False,True,False
+8b,B,0.0,0.6,1.463,False,False,True,False
+8b,C,0.0,0.2,2.59,False,False,True,False

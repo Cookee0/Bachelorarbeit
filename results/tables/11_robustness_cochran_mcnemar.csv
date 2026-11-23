@@ -1,0 +1,25 @@
+context,model,test,statistic,df,p,acc_majority_A,acc_majority_B,acc_majority_C,only_first_correct,only_second_correct,p_holm
+own,1.7b,"Cochran Q (A,B,C)",3.0,2.0,0.2231,0.0682,0.0455,0.0909,,,
+own,4b,"Cochran Q (A,B,C)",2.0,2.0,0.3679,0.1136,0.1136,0.0909,,,
+own,8b,"Cochran Q (A,B,C)",0.4,2.0,0.8187,0.1364,0.1364,0.1591,,,
+own,1.7b,McNemar A vs B,0.0,,1.0,,,,1.0,0.0,1.0
+own,1.7b,McNemar B vs C,0.0,,0.5,,,,0.0,2.0,1.0
+own,1.7b,McNemar A vs C,0.0,,1.0,,,,0.0,1.0,1.0
+own,4b,McNemar A vs B,0.0,,1.0,,,,0.0,0.0,1.0
+own,4b,McNemar B vs C,0.0,,1.0,,,,1.0,0.0,1.0
+own,4b,McNemar A vs C,0.0,,1.0,,,,1.0,0.0,1.0
+own,8b,McNemar A vs B,2.0,,1.0,,,,2.0,2.0,1.0
+own,8b,McNemar B vs C,0.0,,1.0,,,,0.0,1.0,1.0
+own,8b,McNemar A vs C,2.0,,1.0,,,,2.0,3.0,1.0
+shared,1.7b,"Cochran Q (A,B,C)",2.0,2.0,0.3679,0.0682,0.0455,0.0682,,,
+shared,4b,"Cochran Q (A,B,C)",3.0,2.0,0.2231,0.1136,0.1364,0.0909,,,
+shared,8b,"Cochran Q (A,B,C)",0.4,2.0,0.8187,0.1364,0.1364,0.1591,,,
+shared,1.7b,McNemar A vs B,0.0,,1.0,,,,1.0,0.0,1.0
+shared,1.7b,McNemar B vs C,0.0,,1.0,,,,0.0,1.0,1.0
+shared,1.7b,McNemar A vs C,0.0,,1.0,,,,0.0,0.0,1.0
+shared,4b,McNemar A vs B,0.0,,1.0,,,,0.0,1.0,1.0
+shared,4b,McNemar B vs C,0.0,,0.5,,,,2.0,0.0,1.0
+shared,4b,McNemar A vs C,0.0,,1.0,,,,1.0,0.0,1.0
+shared,8b,McNemar A vs B,2.0,,1.0,,,,2.0,2.0,1.0
+shared,8b,McNemar B vs C,0.0,,1.0,,,,0.0,1.0,1.0
+shared,8b,McNemar A vs C,2.0,,1.0,,,,2.0,3.0,1.0
