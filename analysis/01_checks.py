@@ -1,9 +1,9 @@
 """Schritt 1: Ist runs.csv vollständig und sauber? Erst wenn hier alles OK ist, weiterrechnen."""
+
 import sys
 
-import pandas as pd
-
 import config as C
+import pandas as pd
 from common import load_runs
 
 d = load_runs()
@@ -20,8 +20,10 @@ if dup:
     problems.append("Doppelte Zeilen (Pilotzeilen oder Neustart?)")
 
 cnt = d.groupby(["model", "condition"], observed=True).size().unstack()
-log(f"\nAntworten je Modell × Bedingung (erwartet je {C.N_QUESTIONS * C.N_RUNS} = {C.N_QUESTIONS} Fragen × "
-    f"{C.N_RUNS} Läufe; 8B hat keine *_ctx8b-Zeilen, seine B/C zählen als gemeinsamer Kontext):")
+log(
+    f"\nAntworten je Modell × Bedingung (erwartet je {C.N_QUESTIONS * C.N_RUNS} = {C.N_QUESTIONS} Fragen × "
+    f"{C.N_RUNS} Läufe; 8B hat keine *_ctx8b-Zeilen, seine B/C zählen als gemeinsamer Kontext):"
+)
 log(cnt.to_string())
 exp = C.N_QUESTIONS * C.N_RUNS
 for (m, c), n in cnt.stack().dropna().items():
@@ -34,7 +36,12 @@ if bad_cat:
     problems.append("unbekannte Kategorien")
 
 no_hit = d["answerable_q"].isna()
-mis = no_hit.sum() + (~no_hit & d["answerable"].ne(pd.to_numeric(d["answerable_q"], errors="coerce"))).sum()
+mis = (
+    no_hit.sum()
+    + (
+        ~no_hit & d["answerable"].ne(pd.to_numeric(d["answerable_q"], errors="coerce"))
+    ).sum()
+)
 log(f"Zeilen ohne Treffer in questions.csv oder mit abweichendem 'answerable': {mis}")
 if mis:
     problems.append("runs.csv passt nicht zu questions.csv")
@@ -62,9 +69,16 @@ if "timestamp" in d:
     log(f"Zeitraum: {d.timestamp.min()} bis {d.timestamp.max()}")
 
 log("\nKategorien je Modell × Bedingung (alle 58 Fragen):")
-log(d.groupby(["model", "condition"], observed=True)["category"].value_counts().unstack(fill_value=0).to_string())
+log(
+    d.groupby(["model", "condition"], observed=True)["category"]
+    .value_counts()
+    .unstack(fill_value=0)
+    .to_string()
+)
 
 C.TABLES.mkdir(parents=True, exist_ok=True)
-(C.TABLES / "00_checks.txt").write_text("\n".join(lines + ["", "PROBLEME:"] + (problems or ["keine"])), encoding="utf-8")
+(C.TABLES / "00_checks.txt").write_text(
+    "\n".join(lines + ["", "PROBLEME:"] + (problems or ["keine"])), encoding="utf-8"
+)
 print("\nPROBLEME:", *(problems or ["keine"]), sep="\n  ")
 sys.exit(1 if problems else 0)

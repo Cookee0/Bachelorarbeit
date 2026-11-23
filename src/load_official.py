@@ -3,7 +3,7 @@
 import csv
 import sqlite3
 
-from db import BENCH, DBS, ROOT, columns, tables
+from db import BENCH, DBS, columns, tables
 
 CSV_DIR = BENCH / "data"
 DDL = (BENCH / "DDL/ACME_small.ddl").read_text(encoding="utf-8")

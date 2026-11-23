@@ -37,7 +37,7 @@ OPTIONS = {
     "min_p": 0,
     "repeat_penalty": 1.0,
     "num_ctx": NUM_CTX,
-    "num_predict": NUM_PREDICT
+    "num_predict": NUM_PREDICT,
 }
 REFUSAL = "CANNOT_ANSWER"
 OUT = f"{ROOT}/results/runs.csv"

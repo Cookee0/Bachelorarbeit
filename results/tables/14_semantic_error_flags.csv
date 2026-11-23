@@ -1,0 +1,14 @@
+model,condition,missing_code_filter,missing_table,wrong_aggregation,wrong_filter_value,wrong_join,wrong_projection,wrong_select_column
+1.7b,A,7,21,10,0,6,10,22
+1.7b,B,10,20,13,0,2,18,23
+1.7b,B_ctx8b,15,41,17,0,8,34,32
+1.7b,C,12,29,18,0,11,20,20
+1.7b,C_ctx8b,7,33,30,0,7,17,32
+4b,A,0,12,1,0,0,4,12
+4b,B,12,21,13,0,7,22,27
+4b,B_ctx8b,14,47,26,0,9,36,42
+4b,C,12,42,35,0,14,24,47
+4b,C_ctx8b,14,44,18,0,8,28,44
+8b,A,19,65,32,19,26,28,57
+8b,B,10,58,35,0,19,19,44
+8b,C,11,60,72,0,39,18,72

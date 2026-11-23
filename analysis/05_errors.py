@@ -1,20 +1,48 @@
-"""Schritt 5: Fehlertypen (Kapitel 6.5).
-a) error-Zeilen: SQL erneut ausführen, SQLite-Meldung speichern und automatisch grob einordnen.
-b) wrong-Zeilen: Codierbogen für die manuelle Fehlertypisierung (Liu et al., 2025) anlegen."""
-import re
+"""Schritt 5: Fehlertypen, automatisch.
+
+a) error-Zeilen: SQL auf official.sqlite erneut ausführen, SQLite-Meldung speichern und
+   einordnen (Syntax/Dialekt, halluzinierte Tabelle/Spalte, Spalte an falscher Tabelle, ...).
+b) wrong-Zeilen (beantwortbar): Vergleich mit dem Gold-SQL (falscher Join, fehlende Tabelle,
+   fehlender Code-Filter, falscher Filterwert, falsche Aggregation, falsche Ausgabespalten).
+c) Für jede Zeile mit SQL: Anzahl halluzinierter Tabellen/Spalten (statisch, alle statt nur
+   der ersten, die SQLite meldet).
+
+Ergebnisse werden als zusätzliche Spalten an runs.csv angehängt (vorher einmalig Sicherung
+results/runs_backup_before_errors.csv). Erneutes Ausführen ersetzt nur diese Spalten.
+Manuelle Codes in error_coding.csv (Spalte error_type) haben Vorrang vor den automatischen.
+Taxonomie und Regeln: error_taxonomy.py
+"""
+
+import shutil
 import sqlite3
 import time
 
-import pandas as pd
-
 import config as C
-from common import load_runs, save
+import pandas as pd
+from common import save
+from error_taxonomy import (
+    CLASS,
+    Schema,
+    classify_error,
+    classify_wrong,
+    parse,
+    unknown_identifiers,
+)
 
-OFFICIAL = C.ROOT / "data/official.sqlite"
+NEW_COLS = [
+    "error_class",
+    "error_type",
+    "n_unknown_tables",
+    "n_unknown_columns",
+]
+# In runs.csv landen nur diese Spalten; Meldungen/Details stehen in error_messages.csv,
+# Flags in error_coding.csv.
+RUNS_COLS = ["error_class", "error_type", "n_unknown_tables", "n_unknown_columns"]
+KEY = ["model", "condition", "qid", "sql"]
 
 
 def run_sql(sql, timeout_s=30):
-    con = sqlite3.connect(OFFICIAL.as_uri() + "?mode=ro", uri=True)
+    con = sqlite3.connect(C.OFFICIAL_DB.as_uri() + "?mode=ro", uri=True)
     deadline = time.monotonic() + timeout_s
     con.set_progress_handler(lambda: time.monotonic() > deadline, 10_000)
     try:
@@ -26,66 +54,153 @@ def run_sql(sql, timeout_s=30):
         con.close()
 
 
-RULES = [  # (Muster in der Meldung, Fehlertyp)
-    (r"no such function", "syntax: dialect (function missing in SQLite)"),
-    (r"no such column|no such table|ambiguous column", "wrong column/table (schema)"),
-    (r"interrupted", "timeout"),
-    (r"one statement at a time", "several statements"),
-    (r"syntax error|incomplete input|unrecognized token|near \"", "syntax: other"),
-]
+# Rohdaten als Text lesen, damit beim Zurückschreiben nichts umformatiert wird
+raw = pd.read_csv(C.RUNS_CSV, dtype=str, keep_default_na=False)
+raw = raw.drop(columns=[c for c in NEW_COLS if c in raw.columns])
+q = pd.read_csv(C.QUESTIONS_CSV, dtype=str, keep_default_na=False)
+gold = dict(zip(q["ID"], q["gold_sql"]))
+schema = Schema(
+    C.OFFICIAL_DB,
+    C.ROOT / "context/reference_relationships.csv",
+    [g for g in gold.values() if g.strip()],
+)
 
+msg_cache, rows = {}, []
+for _, r in raw.iterrows():
+    sql, cat = r["sql"], r["category"].strip().lower()
+    out = dict.fromkeys(NEW_COLS, "")
+    tree = parse(sql) if sql.strip() else None
+    if tree is not None:
+        ut, uc, wt = unknown_identifiers(tree, schema)
+        out["n_unknown_tables"], out["n_unknown_columns"] = len(ut), len(uc) + len(wt)
+    if cat == "error":
+        if sql.strip() and sql not in msg_cache:
+            msg_cache[sql] = run_sql(sql)
+        msg = msg_cache.get(sql, "")
+        out["error_type"], out["error_detail"] = classify_error(sql, msg, schema)
+        out["error_message"] = msg
+    elif cat == "wrong" and r["answerable"] == "1":
+        t, flags, detail = classify_wrong(sql, gold.get(r["qid"], ""), schema)
+        out["error_type"], out["error_flags"], out["error_detail"] = (
+            t,
+            "|".join(flags),
+            detail,
+        )
+    elif cat == "wrong":
+        out["error_type"] = "unanswerable_answered"
+    if out["error_type"]:
+        out["error_type_source"] = "auto"
+    rows.append(out)
+auto = pd.DataFrame(rows, index=raw.index)
 
-# Funktionen/Syntax anderer Dialekte. Wird VOR der Meldung geprüft, weil SQLite z. B. bei
-# DATEDIFF(day, a, b) zuerst "no such column: day" meldet und nicht "no such function".
-DIALECT_SQL = re.compile(r"\b(DATEDIFF|DATEADD|DATE_PART|DATE_TRUNC|EXTRACT|YEAR|MONTH|GETDATE|NOW|ILIKE|"
-                         r"TO_DATE|TO_CHAR|NVL|ISNULL|LEN)\s*\(|\bTOP\s+\d|::\s*\w+|\bINTERVAL\s+'", re.I)
-
-
-def classify(sql, msg):
-    if not str(sql).strip():
-        return "no SQL extracted"
-    if msg and DIALECT_SQL.search(sql):
-        return "syntax: dialect (function missing in SQLite)"
-    if not msg:
-        return "runs now (check manually)"
-    for pat, typ in RULES:
-        if re.search(pat, msg, re.I):
-            return typ
-    return "other"
-
-
-def dialect_function(sql, msg):
-    m = re.search(r"no such function: (\w+)", msg, re.I) or DIALECT_SQL.search(sql)
-    return re.sub(r"\W", "", m.group(1) if m.lastindex else m.group(0)).upper() if m else None
-
-
-d = load_runs()
-err = d[d.is_error].copy()
-err["sql"] = err["sql"].fillna("")
-err["error_message"] = [run_sql(s) if s.strip() else "" for s in err["sql"]]
-err["error_type"] = [classify(s, m) for s, m in zip(err["sql"], err["error_message"])]
-err["function"] = [dialect_function(q, m) if t.startswith("syntax: dialect") else None
-                   for q, m, t in zip(err.sql, err.error_message, err.error_type)]
-C.TABLES.mkdir(parents=True, exist_ok=True)
-err[["model", "condition", "qid", "run", "error_type", "function", "error_message", "sql"]].to_csv(
-    C.OUT / "error_messages.csv", index=False, encoding="utf-8")
-print(f"  -> {C.OUT.relative_to(C.ROOT).as_posix()}/error_messages.csv")
-
-summary = (err.groupby(["model", "condition", "error_type"], observed=True).size()
-           .unstack("error_type", fill_value=0).reset_index())
-save(summary, "12_error_types_auto")
-save(err.function.value_counts().rename_axis("missing_function").reset_index(name="n"), "13_dialect_functions")
-
-# Codierbogen für falsche Antworten auf beantwortbare Fragen (manuell ausfüllen).
-# Wird nie überschrieben, damit bereits codierte Zeilen nicht verloren gehen.
+# Codierbogen: automatische Vorschläge eintragen, manuelle Spalten nie überschreiben
 sheet = C.OUT / "error_coding.csv"
+wrong_mask = (raw.category.str.lower() == "wrong") & (raw.answerable == "1")
+proposal = pd.concat(
+    [
+        raw.loc[
+            wrong_mask,
+            [
+                "model",
+                "condition",
+                "qid",
+                "run",
+                "correct_official",
+                "correct_extended",
+                "sql",
+            ],
+        ],
+        auto.loc[wrong_mask, ["error_type", "error_flags", "error_detail"]].add_suffix(
+            "_auto"
+        ),
+    ],
+    axis=1,
+).drop_duplicates(KEY)
 if sheet.exists():
-    print(f"  {sheet.name} existiert schon, wird nicht überschrieben")
+    old = pd.read_csv(sheet, dtype=str, keep_default_na=False)
+    manual = old[[c for c in KEY + ["error_type", "note"] if c in old.columns]]
+    proposal = proposal.merge(manual, on=KEY, how="left").fillna("")
 else:
-    wrong = d[d.is_wrong & (d.answerable == 1)]
-    wrong = wrong.drop_duplicates(["model", "condition", "qid", "sql"])  # gleiche SQL nur einmal codieren
-    wrong.assign(error_type="", note="")[
-        ["model", "condition", "qid", "run", "correct_official", "correct_extended", "sql", "error_type", "note"]
-    ].to_csv(sheet, index=False, encoding="utf-8")
-    print(f"  -> {sheet.relative_to(C.ROOT).as_posix()} ({len(wrong)} verschiedene falsche SQL-Antworten); "
-          "error_type: wrong_column_value | missing_code_filter | wrong_join | wrong_aggregation | other")
+    proposal["error_type"], proposal["note"] = "", ""
+proposal.to_csv(sheet, index=False, encoding="utf-8")
+
+# Manuelle Codes übernehmen
+man = proposal[proposal.error_type.str.strip() != ""].set_index(KEY)["error_type"]
+if len(man):
+    keys = pd.MultiIndex.from_frame(raw[KEY])
+    hit = keys.isin(man.index)
+    auto.loc[hit, "error_type"] = man.reindex(keys[hit]).values
+    auto.loc[hit, "error_type_source"] = "manual"
+auto["error_class"] = (
+    auto["error_type"]
+    .map(CLASS)
+    .fillna(auto["error_type"].where(auto.error_type == "", "andere"))
+)
+
+# runs.csv erweitern (einmalige Sicherung des Originals)
+backup = C.OUT / "runs_backup_before_errors.csv"
+if not backup.exists():
+    shutil.copy2(C.RUNS_CSV, backup)
+pd.concat([raw, auto[RUNS_COLS]], axis=1).to_csv(
+    C.RUNS_CSV, index=False, encoding="utf-8", lineterminator="\r\n"
+)
+print(
+    f"  -> {C.RUNS_CSV.name}: Spalten {', '.join(RUNS_COLS)} ergänzt "
+    f"({(auto.error_type != '').sum()} Zeilen typisiert, davon {(auto.error_type_source == 'manual').sum()} manuell)"
+)
+
+# Ausgabetabellen
+full = pd.concat(
+    [raw[["model", "condition", "qid", "run", "category", "answerable", "sql"]], auto],
+    axis=1,
+)
+err = full[full.category.str.lower() == "error"]
+err[
+    [
+        "model",
+        "condition",
+        "qid",
+        "run",
+        "error_class",
+        "error_type",
+        "error_detail",
+        "error_message",
+        "sql",
+    ]
+].to_csv(C.OUT / "error_messages.csv", index=False, encoding="utf-8")
+
+typed = full[full.error_type != ""]
+save(
+    typed.groupby(["model", "condition", "error_type"])
+    .size()
+    .unstack("error_type", fill_value=0)
+    .reset_index(),
+    "12_error_types_auto",
+)
+save(
+    err[err.error_type == "syntax_dialect"]
+    .error_detail.value_counts()
+    .rename_axis("missing_function")
+    .reset_index(name="n"),
+    "13_dialect_functions",
+)
+w = full[full.error_flags != ""]
+flags = w.assign(flag=w.error_flags.str.split("|")).explode("flag")
+save(
+    flags.groupby(["model", "condition", "flag"])
+    .size()
+    .unstack("flag", fill_value=0)
+    .reset_index(),
+    "14_semantic_error_flags",
+)
+withsql = full[full.sql.str.strip() != ""].copy()
+withsql["halluc"] = (
+    pd.to_numeric(withsql.n_unknown_tables, errors="coerce").fillna(0)
+    + pd.to_numeric(withsql.n_unknown_columns, errors="coerce").fillna(0)
+) > 0
+save(
+    withsql.groupby(["model", "condition"])
+    .agg(n_sql=("sql", "size"), share_hallucinated=("halluc", "mean"))
+    .reset_index(),
+    "15_hallucination_rate",
+)
