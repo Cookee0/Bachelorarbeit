@@ -1,0 +1,73 @@
+"""Schritt 7: Abbildungen für Kapitel 6 (PNG, 300 dpi, für Word).
+Braucht results/tables/10_bootstrap_ci.csv aus 03_bootstrap.py."""
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+
+import config as C
+from common import load_runs, own, shared
+
+INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#ffffff"
+SERIES = {"1.7b": "#2a78d6", "4b": "#eb6834", "8b": "#1baf7a"}           # feste Reihenfolge, nicht zyklisch
+OUTCOME = {"correct": "#2a78d6", "wrong": "#eb6834", "error": "#1baf7a", "refusal": "#eda100"}
+OUT_LABEL = {"correct": "korrekt", "wrong": "falsch", "error": "Fehler", "refusal": "Verweigerung"}
+MARKERS = {"1.7b": "o", "4b": "s", "8b": "D"}                            # zweite Kodierung neben der Farbe
+
+plt.rcParams.update({"font.family": "Arial", "font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK2,
+                     "xtick.color": INK2, "ytick.color": INK2, "text.color": INK,
+                     "axes.spines.top": False, "axes.spines.right": False})
+C.FIGURES.mkdir(parents=True, exist_ok=True)
+
+# --- Abbildung 1: Test-Suite-Genauigkeit mit 95-%-KI, eigener vs. gemeinsamer Kontext ---
+b = pd.read_csv(C.TABLES / "10_bootstrap_ci.csv")
+b = b[(b.metric == "accuracy") & ~b.estimate.str.contains("pp")].copy()
+b[["model", "level"]] = b.estimate.str.split(" ", expand=True)
+fig, axes = plt.subplots(1, 2, figsize=(16 / 2.54, 7.5 / 2.54), sharey=True)
+for ax, ctx, title in zip(axes, ["own", "shared"], ["Eigener Kontext", "Gemeinsamer 8B-Kontext"]):
+    for i, m in enumerate(C.MODELS):
+        s = b[(b.context == ctx) & (b.model == m)].set_index("level").loc[["A", "B", "C"]]
+        x = [j + (i - 1) * 0.08 for j in range(3)]                       # leicht versetzt, damit KIs nicht überlappen
+        ax.errorbar(x, s.value * 100, yerr=[(s.value - s.ci_low) * 100, (s.ci_high - s.value) * 100],
+                    color=SERIES[m], marker=MARKERS[m], markersize=6, linewidth=2, capsize=0,
+                    elinewidth=1.2, label=C.MODEL_LABEL[m])
+    ax.axhline(C.THRESH_ACC * 100, color=INK2, linewidth=1, linestyle=(0, (4, 3)))
+    ax.set_xticks(range(3), ["A", "B", "C"])
+    ax.set_xlabel("Bedingung", fontsize=9)
+    ax.set_title(title, fontsize=10, loc="left", color=INK)
+    ax.set_ylim(0, 100)
+    ax.yaxis.grid(True, color=GRID, linewidth=0.8); ax.set_axisbelow(True)
+axes[0].set_ylabel("Test-Suite-Genauigkeit (%)")
+axes[1].text(2.25, C.THRESH_ACC * 100 + 1.5, "Schwelle 80 %", ha="right", fontsize=8, color=INK2)
+axes[0].legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0, 0.74))   # unter der 80-%-Linie
+fig.tight_layout()
+fig.savefig(C.FIGURES / "abb_genauigkeit.png", dpi=300)
+print(f"  -> {C.FIGURES.relative_to(C.ROOT).as_posix()}/abb_genauigkeit.png")
+
+# --- Abbildung 2: Zusammensetzung der Antworten (beantwortbare Fragen), eigener Kontext ---
+d = load_runs()
+a = own(d)
+a = a[a.answerable == 1]
+share = (a.groupby(["model", "condition"], observed=True)["category"].value_counts(normalize=True)
+         .unstack(fill_value=0).reindex(columns=list(OUTCOME), fill_value=0) * 100)
+fig, ax = plt.subplots(figsize=(16 / 2.54, 7.5 / 2.54))
+labels, ypos, y = [], [], 0
+for m in C.MODELS:
+    for cond in C.OWN:
+        left = 0
+        for cat, col in OUTCOME.items():
+            v = share.loc[(m, cond), cat]
+            ax.barh(y, v, left=left, height=0.7, color=col, edgecolor=SURFACE, linewidth=1.5,
+                    label=OUT_LABEL[cat] if y == 0 else None)
+            if v >= 8:
+                ax.text(left + v / 2, y, f"{v:.0f}", ha="center", va="center", fontsize=7,
+                        color=SURFACE if cat in ("correct", "wrong") else INK)   # Kontrast auf hellen Flächen
+            left += v
+        labels.append(f"{C.MODEL_LABEL[m]} · {cond}"); ypos.append(y); y += 1
+    y += 0.5
+ax.set_yticks(ypos, labels, fontsize=8); ax.invert_yaxis()
+ax.set_xlim(0, 100); ax.set_xlabel("Anteil der Antworten auf beantwortbare Fragen (%)")
+ax.legend(frameon=False, ncol=4, fontsize=8, loc="lower center", bbox_to_anchor=(0.45, 1.0))
+fig.tight_layout()
+fig.savefig(C.FIGURES / "abb_antwortkategorien.png", dpi=300)
+print(f"  -> {C.FIGURES.relative_to(C.ROOT).as_posix()}/abb_antwortkategorien.png")
