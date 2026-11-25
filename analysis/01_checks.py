@@ -68,7 +68,7 @@ for col in ["tag", "digest"]:
 if "timestamp" in d:
     log(f"Zeitraum: {d.timestamp.min()} bis {d.timestamp.max()}")
 
-log("\nKategorien je Modell × Bedingung (alle 58 Fragen):")
+log("\nKategorien je Modell × Bedingung (alle 60 Fragen):")
 log(
     d.groupby(["model", "condition"], observed=True)["category"]
     .value_counts()

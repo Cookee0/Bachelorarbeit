@@ -1,0 +1,7 @@
+condition,n_correct_runs,n_correct_distinct_sql,false_positive_runs,false_positive_rate,n_wrong_sampled,false_negative,false_negative_rate
+A,68,10,0,0.0,12,0,0.0
+B,66,13,0,0.0,16,2,0.125
+C,74,14,0,0.0,19,1,0.0526
+B_ctx8b,41,9,0,0.0,10,3,0.3
+C_ctx8b,34,7,0,0.0,10,0,0.0
+gesamt,283,30,0,0.0,67,6,0.0896

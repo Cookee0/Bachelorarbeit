@@ -1,0 +1,1322 @@
+﻿part,model,condition,qid,run,n_runs,correct_official,correct_extended,error_type_auto,error_flags_auto,audit_verdict,audit_reason,error_type_manual,note,question,gold_sql,sql
+correct_all,1.7b|4b,A,A34,,8,True,True,,,ok,,,,"Return all the policies we have by policy number, effective date and expiration date?","select policy_number, policy.effective_date, policy.expiration_date
+from policy","SELECT Policy_Number, Effective_Date, Expiration_Date FROM Policy"
+correct_all,8b,A,A40,,4,True,True,,,ok,,,,What are the loss payment amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as Loss_Payment_Amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN loss_payment ON claim_amount.claim_amount_identifier = loss_payment.claim_amount_identifier","SELECT 
+    Claim.Company_Claim_Number AS Claim_Number,
+    Claim_Amount.Claim_Amount AS Loss_Payment_Amount
+FROM 
+    Claim
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier"
+correct_all,8b,A,A6,,1,True,True,,,ok,,,,What are the loss reserve amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as loss_reserve_amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN loss_reserve ON claim_amount.claim_amount_identifier = loss_reserve.claim_amount_identifier","SELECT 
+    Claim.Company_Claim_Number AS Claim_Number,
+    Claim_Amount.Claim_Amount AS Loss_Reserve_Amount
+FROM 
+    Claim
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier"
+correct_all,8b,A,A6,,4,True,True,,,ok,,,,What are the loss reserve amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as loss_reserve_amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN loss_reserve ON claim_amount.claim_amount_identifier = loss_reserve.claim_amount_identifier","SELECT 
+    c.Company_Claim_Number,
+    cla.Claim_Amount
+FROM 
+    Claim c
+JOIN 
+    Claim_Amount cla ON c.Claim_Identifier = cla.Claim_Identifier
+JOIN 
+    Loss_Reserve lr ON cla.Claim_Amount_Identifier = lr.Claim_Amount_Identifier"
+correct_all,1.7b|4b|8b,A|B_ctx8b|C|C_ctx8b,A34,,22,True,True,,,ok,,,,"Return all the policies we have by policy number, effective date and expiration date?","select policy_number, policy.effective_date, policy.expiration_date
+from policy","SELECT Policy.Policy_Number, Policy.Effective_Date, Policy.Expiration_Date
+FROM Policy"
+correct_all,4b|8b,A|B|B_ctx8b,A34,,17,True,True,,,ok,,,,"Return all the policies we have by policy number, effective date and expiration date?","select policy_number, policy.effective_date, policy.expiration_date
+from policy","SELECT Policy_Number, Effective_Date, Expiration_Date
+FROM Policy"
+correct_all,4b|8b,A|B|B_ctx8b|C|C_ctx8b,A11,,27,True,True,,,ok,,,,Return all the claims by claim number that were closed in 2019,"SELECT company_claim_number
+FROM claim
+where claim_close_date >= '2019-01-01' and claim_close_date <= '2019-12-31'","SELECT Company_Claim_Number
+FROM Claim
+WHERE Claim_Close_Date BETWEEN '2019-01-01' AND '2019-12-31'"
+correct_all,4b|8b,A|B|B_ctx8b|C|C_ctx8b,A28,,35,True,True,,,ok,,,,"Return all the claims we have by claim number, open date and close date?","SELECT company_claim_number, claim_open_date, claim_close_date
+FROM claim","SELECT Company_Claim_Number, Claim_Open_Date, Claim_Close_Date
+FROM Claim"
+correct_all,1.7b|4b|8b,A|B|B_ctx8b|C|C_ctx8b,A29,,65,True,True,,,ok,,,,How many claims do we have?,"SELECT COUNT(*) AS NoOfClaims
+FROM claim",SELECT COUNT(*) FROM Claim
+correct_all,1.7b|4b|8b,A|B|B_ctx8b|C|C_ctx8b,A36,,55,True,True,,,ok,,,,How many policies do we have?,"SELECT COUNT(*) AS NoOfPolicy
+FROM policy",SELECT COUNT(*) FROM Policy
+correct_all,1.7b,B,A11,,1,True,True,,,ok,,,,Return all the claims by claim number that were closed in 2019,"SELECT company_claim_number
+FROM claim
+where claim_close_date >= '2019-01-01' and claim_close_date <= '2019-12-31'","SELECT c.Company_Claim_Number
+FROM Claim c
+WHERE c.Claim_Close_Date BETWEEN '2019-01-01' AND '2019-12-31'"
+correct_all,8b,B,A22,,1,True,True,,,ok,,,,What is the total amount of premiums paid by policy number?,"select policy_number, sum(policy_amount) as TotalPremiumAmount
+from 
+    policy 
+    inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+group by policy_number","SELECT 
+    Policy.Policy_Number,
+    SUM(Policy_Amount.Policy_Amount) AS Total_Premiums
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Premium ON Policy_Amount.Policy_Amount_Identifier = Premium.Policy_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number"
+correct_all,8b,B,A22,,1,True,True,,,ok,,,,What is the total amount of premiums paid by policy number?,"select policy_number, sum(policy_amount) as TotalPremiumAmount
+from 
+    policy 
+    inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+group by policy_number","SELECT 
+    Policy.Policy_Number,
+    SUM(Policy_Amount.Policy_Amount) AS Total_Premiums_Paid
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Premium ON Policy_Amount.Policy_Amount_Identifier = Premium.Policy_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number"
+correct_all,8b,B,A22,,1,True,True,,,ok,,,,What is the total amount of premiums paid by policy number?,"select policy_number, sum(policy_amount) as TotalPremiumAmount
+from 
+    policy 
+    inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+group by policy_number","SELECT 
+    Policy.Policy_Number, 
+    SUM(Policy_Amount.Policy_Amount) AS Total_Premiums
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Premium ON Policy_Amount.Policy_Amount_Identifier = Premium.Policy_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number"
+correct_all,8b,B,A35,,1,True,True,,,ok,,,"ohne PH-Rollenfilter; jede Police hat genau einen Versicherungsnehmer, Prämien werden von ihm gezahlt -> gleiche Antwort",What is the total amount of premiums that a policy holder has paid by policy number?,"select policy_number, sum(policy_amount)
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by policy_number","SELECT 
+    Policy.Policy_Number,
+    SUM(Policy_Amount.Policy_Amount) AS Total_Premiums_Paid
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Premium ON Policy_Amount.Policy_Amount_Identifier = Premium.Policy_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number"
+correct_all,8b,B,A35,,1,True,True,,,ok,,,"ohne PH-Rollenfilter; jede Police hat genau einen Versicherungsnehmer, Prämien werden von ihm gezahlt -> gleiche Antwort",What is the total amount of premiums that a policy holder has paid by policy number?,"select policy_number, sum(policy_amount)
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by policy_number","SELECT 
+    Policy.Policy_Number, 
+    SUM(Policy_Amount.Policy_Amount) AS Total_Premiums_Paid
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Premium ON Policy_Amount.Policy_Amount_Identifier = Premium.Policy_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number"
+correct_all,8b,B,A35,,1,True,True,,,ok,,,"ohne PH-Rollenfilter; jede Police hat genau einen Versicherungsnehmer, Prämien werden von ihm gezahlt -> gleiche Antwort",What is the total amount of premiums that a policy holder has paid by policy number?,"select policy_number, sum(policy_amount)
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by policy_number","SELECT Policy.Policy_Number, SUM(Policy_Amount.Policy_Amount) AS Total_Premium_Paid
+FROM Policy
+JOIN Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN Premium ON Policy_Amount.Policy_Amount_Identifier = Premium.Policy_Amount_Identifier
+GROUP BY Policy.Policy_Number"
+correct_all,4b,B_ctx8b,A21,,3,True,True,,,ok,,,,Return all the policies and the agents that sold them by policy number and agent id,"select policy.policy_number, party_identifier as agentid
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+where agreement_party_role.party_role_code = 'AG'","SELECT p.Policy_Number, apr.Party_Identifier
+FROM Policy p
+JOIN Agreement_Party_Role apr ON p.Policy_Identifier = apr.Agreement_Identifier
+WHERE apr.Party_Role_Code = 'AG'"
+correct_all,4b,B_ctx8b,A21,,1,True,True,,,ok,,,,Return all the policies and the agents that sold them by policy number and agent id,"select policy.policy_number, party_identifier as agentid
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+where agreement_party_role.party_role_code = 'AG'","SELECT p.Policy_Number, apr.Party_Identifier
+FROM Policy p
+JOIN Agreement_Party_Role apr ON p.Policy_Identifier = apr.Agreement_Identifier
+WHERE apr.Party_Role_Code = 'AG'; -- Assuming 'AG' is the code for Agent"
+correct_all,4b|8b,B_ctx8b|C,A21,,5,True,True,,,ok,,,,Return all the policies and the agents that sold them by policy number and agent id,"select policy.policy_number, party_identifier as agentid
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+where agreement_party_role.party_role_code = 'AG'","SELECT Policy.Policy_Number, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'AG'"
+correct_all,8b,B|C,A35,,7,True,True,,,ok,,,"ohne PH-Rollenfilter; jede Police hat genau einen Versicherungsnehmer, Prämien werden von ihm gezahlt -> gleiche Antwort",What is the total amount of premiums that a policy holder has paid by policy number?,"select policy_number, sum(policy_amount)
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by policy_number","SELECT Policy.Policy_Number, SUM(Policy_Amount.Policy_Amount) AS Total_Premiums_Paid
+FROM Policy
+JOIN Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN Premium ON Policy_Amount.Policy_Amount_Identifier = Premium.Policy_Amount_Identifier
+GROUP BY Policy.Policy_Number"
+correct_all,1.7b,C,A11,,4,True,True,,,ok,,,,Return all the claims by claim number that were closed in 2019,"SELECT company_claim_number
+FROM claim
+where claim_close_date >= '2019-01-01' and claim_close_date <= '2019-12-31'","SELECT Claim.Company_Claim_Number
+FROM Claim
+WHERE Claim.Claim_Close_Date BETWEEN '2019-01-01' AND '2019-12-31'"
+correct_all,1.7b,C,A11,,1,True,True,,,ok,,,,Return all the claims by claim number that were closed in 2019,"SELECT company_claim_number
+FROM claim
+where claim_close_date >= '2019-01-01' and claim_close_date <= '2019-12-31'","SELECT DISTINCT Claim.Company_Claim_Number
+FROM Claim
+WHERE Claim.Claim_Close_Date BETWEEN '2019-01-01' AND '2019-12-31'"
+correct_all,8b,C,A22,,5,True,True,,,ok,,,,What is the total amount of premiums paid by policy number?,"select policy_number, sum(policy_amount) as TotalPremiumAmount
+from 
+    policy 
+    inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+group by policy_number","SELECT Policy.Policy_Number, SUM(Policy_Amount.Policy_Amount) AS Total_Premiums
+FROM Policy
+JOIN Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN Premium ON Policy_Amount.Policy_Amount_Identifier = Premium.Policy_Amount_Identifier
+GROUP BY Policy.Policy_Number"
+correct_all,8b,C,A28,,2,True,True,,,ok,,,,"Return all the claims we have by claim number, open date and close date?","SELECT company_claim_number, claim_open_date, claim_close_date
+FROM claim","SELECT 
+    Claim.Company_Claim_Number AS Claim_Number, 
+    Claim.Claim_Open_Date, 
+    Claim.Claim_Close_Date
+FROM 
+    Claim
+ORDER BY 
+    Claim.Company_Claim_Number"
+correct_all,8b,C,A28,,2,True,True,,,ok,,,,"Return all the claims we have by claim number, open date and close date?","SELECT company_claim_number, claim_open_date, claim_close_date
+FROM claim","SELECT 
+    Claim.Company_Claim_Number AS Claim_Number, 
+    Claim.Claim_Open_Date, 
+    Claim.Claim_Close_Date
+FROM Claim
+ORDER BY Claim.Company_Claim_Number"
+correct_all,8b,C,A28,,1,True,True,,,ok,,,,"Return all the claims we have by claim number, open date and close date?","SELECT company_claim_number, claim_open_date, claim_close_date
+FROM claim","SELECT 
+    Company_Claim_Number, 
+    Claim_Open_Date, 
+    Claim_Close_Date
+FROM 
+    Claim"
+correct_all,8b,C,A36,,4,True,True,,,ok,,,,How many policies do we have?,"SELECT COUNT(*) AS NoOfPolicy
+FROM policy",SELECT COUNT(*) AS Policy_Count FROM Policy
+correct_all,1.7b,C_ctx8b,A11,,1,True,True,,,ok,,,,Return all the claims by claim number that were closed in 2019,"SELECT company_claim_number
+FROM claim
+where claim_close_date >= '2019-01-01' and claim_close_date <= '2019-12-31'","SELECT Claim.Company_Claim_Number
+FROM Claim
+WHERE Claim.Claim_Close_Date BETWEEN '2019-01-01' AND '2019-12-31'
+ORDER BY Claim.Company_Claim_Number"
+correct_all,1.7b,C_ctx8b,A34,,2,True,True,,,ok,,,,"Return all the policies we have by policy number, effective date and expiration date?","select policy_number, policy.effective_date, policy.expiration_date
+from policy","SELECT Policy.Policy_Number, Policy.Effective_Date, Policy.Expiration_Date 
+FROM Policy"
+wrong_sample,8b,A,A10,3,1,False,False,wrong_join,wrong_join|missing_table|wrong_select_column|wrong_aggregation,ok,,ok,,"What are the total loss, which is the sum of loss payment, loss reserve, expense payment, expense reserve amount by claim number, catastrophe and corresponding policy number?","SELECT
+    policy_number,
+    company_claim_number,
+    catastrophe_name,
+    (ca_lp.claim_amount + ca_lr.claim_amount + ca_ep.claim_amount + ca_er.claim_amount) as Loss
+FROM
+    Claim
+    inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier
+    inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier
+    inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier
+    inner join claim_amount ca_ep on claim.claim_identifier = ca_ep.claim_identifier
+    inner JOIN expense_payment ON ca_ep.claim_amount_identifier = expense_payment.claim_amount_identifier
+    inner join claim_amount ca_er on claim.claim_identifier = ca_er.claim_identifier
+    inner JOIN expense_reserve ON ca_er.claim_amount_identifier = expense_reserve.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join catastrophe on claim.catastrophe_identifier = catastrophe.catastrophe_identifier","SELECT 
+    c.Company_Claim_Number,
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(la.Claim_Amount) AS Total_Loss
+FROM Claim c
+JOIN Claim_Amount la ON c.Claim_Identifier = la.Claim_Identifier
+JOIN Loss_Payment lp ON la.Claim_Amount_Identifier = lp.Claim_Amount_Identifier
+JOIN Loss_Reserve lr ON la.Claim_Amount_Identifier = lr.Claim_Amount_Identifier
+JOIN Expense_Payment ep ON la.Claim_Amount_Identifier = ep.Claim_Amount_Identifier
+JOIN Expense_Reserve er ON la.Claim_Amount_Identifier = er.Claim_Amount_Identifier
+JOIN Policy p ON c.Insurable_Object_Identifier = p.Policy_Identifier
+GROUP BY c.Company_Claim_Number, c.Catastrophe_Identifier, p.Policy_Number"
+wrong_sample,1.7b,A,A11,5,1,False,False,wrong_select_column,wrong_select_column|wrong_projection,ok,,ok,,Return all the claims by claim number that were closed in 2019,"SELECT company_claim_number
+FROM claim
+where claim_close_date >= '2019-01-01' and claim_close_date <= '2019-12-31'","SELECT c.Claim_Identifier, c.Claim_Status_Code, c.Claim_Close_Date
+FROM Claim c
+WHERE c.Claim_Close_Date BETWEEN '2019-01-01' AND '2019-12-31'"
+wrong_sample,1.7b,A,A13,1,1,False,False,missing_table,missing_table|wrong_select_column|wrong_aggregation,ok,,ok,,What is the average policy size which is the the total amount of premium divided by the number of policies?,"SELECT
+    SUM(policy_amount) * 1.0 / COUNT(DISTINCT policy_number) AS avgPolicySize
+FROM
+   policy_coverage_detail 
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join policy_amount on policy_coverage_detail.policy_coverage_detail_identifier = policy_amount.policy_coverage_detail_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier",SELECT AVG(Policy_Amount) FROM Policy_Amount
+wrong_sample,8b,A,A21,1,1,False,False,wrong_filter_value,wrong_filter_value,ok,,ok,,Return all the policies and the agents that sold them by policy number and agent id,"select policy.policy_number, party_identifier as agentid
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+where agreement_party_role.party_role_code = 'AG'","SELECT Policy.Policy_Number, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'Agent'"
+wrong_sample,8b,A,A21,2,1,False,False,wrong_filter_value,wrong_filter_value,ok,,ok,,Return all the policies and the agents that sold them by policy number and agent id,"select policy.policy_number, party_identifier as agentid
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+where agreement_party_role.party_role_code = 'AG'","SELECT Policy.Policy_Number, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'Agent'"
+wrong_sample,8b,A,A22,1,1,False,False,wrong_select_column,wrong_select_column,ok,,ok,,What is the total amount of premiums paid by policy number?,"select policy_number, sum(policy_amount) as TotalPremiumAmount
+from 
+    policy 
+    inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+group by policy_number","SELECT Policy.Policy_Number, SUM(Premium.Policy_Amount_Identifier) AS Total_Premium
+FROM Policy
+JOIN Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN Premium ON Policy_Amount.Policy_Amount_Identifier = Premium.Policy_Amount_Identifier
+GROUP BY Policy.Policy_Number"
+wrong_sample,1.7b,A,A28,1,1,False,False,wrong_select_column,wrong_select_column,ok,,ok,,"Return all the claims we have by claim number, open date and close date?","SELECT company_claim_number, claim_open_date, claim_close_date
+FROM claim","SELECT Claim_Identifier, Claim_Open_Date, Claim_Close_Date
+FROM Claim"
+wrong_sample,8b,A,A30,5,1,False,False,missing_table,missing_table|missing_code_filter|wrong_select_column|wrong_aggregation|wrong_projection,ok,,ok,,What is the total amount of premiums that a policy holder has paid?,"select party_identifier, sum(policy_amount)
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by party_identifier","SELECT SUM(Policy_Amount.Policy_Amount) AS Total_Premium_Paid
+FROM Policy_Amount
+JOIN Premium ON Policy_Amount.Policy_Amount_Identifier = Premium.Policy_Amount_Identifier"
+wrong_sample,1.7b,A,A37,3,1,False,False,missing_table,missing_table|missing_code_filter|wrong_aggregation|wrong_projection,ok,,ok,,How many policies does each policy holder have by policy holder id?,"select party_identifier, count( policy.policy_number)  as NoOfPolicies
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by party_identifier","SELECT COUNT(*) AS Number_of_Policies
+FROM Policy
+GROUP BY Policy_Identifier"
+wrong_sample,8b,A,A4,5,1,False,False,wrong_join,wrong_join|missing_table|wrong_select_column|wrong_aggregation|wrong_projection,ok,,ok,,What is the average time to settle a claim by policy number?,"select policy_number, avg(julianday(claim_close_date) - julianday(claim_open_date))
+from claim 
+inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+where claim_close_date IS NOT NULL
+group by policy_number","SELECT 
+    AVG(JULIANDAY(Claim_Close_Date) - JULIANDAY(Claim_Reported_Date)) AS Average_Settlement_Time
+FROM 
+    Claim
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier"
+wrong_sample,8b,A,A5,5,1,False,False,wrong_join,wrong_join|missing_table|missing_code_filter|wrong_select_column|wrong_projection,ok,,ok,,Return policy holders and the claims they have made and the correspoinding catastrophe,"SELECT
+    party_identifier as AgentID,
+    policy_number,
+    company_claim_number,
+    catastrophe_name
+FROM
+    Claim
+    inner join catastrophe on claim.catastrophe_identifier = catastrophe.catastrophe_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+where  agreement_party_role.party_role_code = 'PH'","SELECT DISTINCT p.Policy_Identifier, c.Claim_Identifier, cat.Catastrophe_Identifier
+FROM Policy p
+JOIN Claim c ON p.Policy_Identifier = c.Claim_Identifier
+JOIN Catastrophe cat ON c.Catastrophe_Identifier = cat.Catastrophe_Identifier"
+wrong_sample,8b,A,A9,1,1,False,False,missing_table,missing_table|missing_code_filter|wrong_select_column|wrong_projection,ok,,semantic_other,DISTINCT verwirft gleiche Prämienbeträge (281 statt 557); fehlender PH-Join ohne Wirkung,What are all the premiums that have been paid by policy holders?,"select policy.policy_number, party_identifier, policy_amount
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'","SELECT DISTINCT pa.Policy_Amount
+FROM Policy_Amount pa
+JOIN Premium p ON pa.Policy_Amount_Identifier = p.Policy_Amount_Identifier"
+wrong_sample,8b,B,A12,2,1,False,False,wrong_select_column,wrong_select_column|wrong_aggregation|wrong_projection,ok,,ok,,How many policies have agents sold by agent id?,"select  party_identifier as agentid, count(policy.policy_number) as NoOfPolicies
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+where agreement_party_role.party_role_code = 'AG'
+group by party_identifier","SELECT COUNT(DISTINCT Policy.Policy_Identifier)
+FROM Agreement_Party_Role
+JOIN Policy ON Agreement_Party_Role.Agreement_Identifier = Policy.Policy_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'AG'"
+wrong_sample,1.7b,B,A13,1,1,False,False,missing_table,missing_table|wrong_select_column|wrong_aggregation,ok,,ok,,What is the average policy size which is the the total amount of premium divided by the number of policies?,"SELECT
+    SUM(policy_amount) * 1.0 / COUNT(DISTINCT policy_number) AS avgPolicySize
+FROM
+   policy_coverage_detail 
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join policy_amount on policy_coverage_detail.policy_coverage_detail_identifier = policy_amount.policy_coverage_detail_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier","SELECT AVG(Policy_Amount) AS Average_Policy_Size
+FROM Policy_Amount"
+wrong_sample,8b,B,A14,1,1,False,False,missing_table,missing_table,ok,,ok,,"What is the premium amount of all policies by policy number, coverage effective date and coverage expiration date","select policy_number, policy_coverage_detail.effective_date, policy_coverage_detail.expiration_date, policy_amount
+from 
+    policy 
+    inner join policy_coverage_detail on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join policy_amount on policy_coverage_detail.policy_coverage_detail_identifier = policy_amount.policy_coverage_detail_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier","SELECT 
+    Policy.Policy_Number,
+    Policy_Coverage_Detail.Effective_Date AS Coverage_Effective_Date,
+    Policy_Coverage_Detail.Expiration_Date AS Coverage_Expiration_Date,
+    Policy_Amount.Policy_Amount AS Premium_Amount
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Policy_Coverage_Detail ON Policy_Amount.Policy_Coverage_Detail_Identifier = Policy_Coverage_Detail.Policy_Coverage_Detail_Identifier
+WHERE 
+    Policy_Amount.Amount_Type_Code = 'Premium'"
+wrong_sample,8b,B,A16,3,1,True,False,wrong_join,wrong_join|missing_table,ok,,ok,,"What is the total loss of each policy that an agent has sold by agent id where total loss is the sum of loss payment, loss reserve, expense payment, expense reserve amounts?","SELECT
+   party_identifier as AgentID,
+    sum(ca_lp.claim_amount +  ca_lr.claim_amount +  ca_ep.claim_amount +  ca_er.claim_amount) as Total_Loss
+FROM
+    Claim
+    inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier
+    inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier
+    inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier
+    inner join claim_amount ca_ep on claim.claim_identifier = ca_ep.claim_identifier
+    inner JOIN expense_payment ON ca_ep.claim_amount_identifier = expense_payment.claim_amount_identifier
+    inner join claim_amount ca_er on claim.claim_identifier = ca_er.claim_identifier
+    inner JOIN expense_reserve ON ca_er.claim_amount_identifier = expense_reserve.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+where  agreement_party_role.party_role_code = 'AG'
+group by party_identifier","SELECT 
+    Agreement_Party_Role.Party_Identifier AS Agent_ID,
+    SUM(Claim_Amount.Claim_Amount) AS Total_Loss
+FROM 
+    Agreement_Party_Role
+JOIN 
+    Policy ON Agreement_Party_Role.Agreement_Identifier = Policy.Policy_Identifier
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Claim_Amount ON Policy_Amount.Policy_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN 
+    (SELECT Claim_Amount_Identifier FROM Loss_Payment
+     UNION ALL
+     SELECT Claim_Amount_Identifier FROM Loss_Reserve
+     UNION ALL
+     SELECT Claim_Amount_Identifier FROM Expense_Payment
+     UNION ALL
+     SELECT Claim_Amount_Identifier FROM Expense_Reserve) AS Payment_Reserve ON Claim_Amount.Claim_Amount_Identifier = Payment_Reserve.Claim_Amount_Identifier
+WHERE 
+    Agreement_Party_Role.Party_Role_Code = 'AG'
+GROUP BY 
+    Agreement_Party_Role.Party_Identifier"
+wrong_sample,8b,B,A22,4,1,False,False,missing_table,missing_table,ok,,ok,,What is the total amount of premiums paid by policy number?,"select policy_number, sum(policy_amount) as TotalPremiumAmount
+from 
+    policy 
+    inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+group by policy_number","SELECT Policy_Number, SUM(Policy_Amount) AS Total_Premiums_Paid
+FROM Policy_Amount
+JOIN Policy ON Policy_Amount.Policy_Identifier = Policy.Policy_Identifier
+WHERE Amount_Type_Code = 'Premium'
+GROUP BY Policy_Number"
+wrong_sample,8b,B,A23,5,1,False,False,semantic_other,,ok,,wrong_filter_value,erfundener Filter Amount_Type_Code='Expense' (Spalte überall NULL),What are the expense payment amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as expense_payment_amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN expense_payment ON claim_amount.claim_amount_identifier = expense_payment.claim_amount_identifier","SELECT 
+    c.Company_Claim_Number AS Claim_Number,
+    ca.Claim_Amount AS Expense_Payment_Amount
+FROM 
+    Claim c
+JOIN 
+    Claim_Amount ca ON c.Claim_Identifier = ca.Claim_Identifier
+JOIN 
+    Expense_Payment ep ON ca.Claim_Amount_Identifier = ep.Claim_Amount_Identifier
+WHERE 
+    ca.Amount_Type_Code = 'Expense'"
+wrong_sample,8b,B,A25,3,1,False,False,semantic_other,,ok,,wrong_filter_value,erfundener Filter Amount_Type_Code='Expense' (Spalte überall NULL),What are the expense reserve amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as expense_reserve_amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN expense_reserve ON claim_amount.claim_amount_identifier = expense_reserve.claim_amount_identifier","SELECT 
+    c.Company_Claim_Number AS Claim_Number,
+    ca.Claim_Amount AS Expense_Reserve_Amount
+FROM 
+    Claim c
+JOIN 
+    Claim_Amount ca ON c.Claim_Identifier = ca.Claim_Identifier
+JOIN 
+    Expense_Reserve er ON ca.Claim_Amount_Identifier = er.Claim_Amount_Identifier
+WHERE 
+    ca.Amount_Type_Code = 'Expense'
+    AND er.Claim_Amount_Identifier = ca.Claim_Amount_Identifier"
+wrong_sample,1.7b,B,A28,4,1,False,False,wrong_select_column,wrong_select_column|wrong_projection,false_negative,extra_columns,,"zusätzliche Spalte Claim_Identifier, alle gefragten Spalten vollständig","Return all the claims we have by claim number, open date and close date?","SELECT company_claim_number, claim_open_date, claim_close_date
+FROM claim","SELECT Claim_Identifier, Company_Claim_Number, Claim_Open_Date, Claim_Close_Date
+FROM Claim"
+wrong_sample,8b,B,A30,3,1,False,False,missing_table,missing_table|missing_code_filter|wrong_select_column|wrong_aggregation|wrong_projection,ok,,ok,,What is the total amount of premiums that a policy holder has paid?,"select party_identifier, sum(policy_amount)
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by party_identifier","SELECT SUM(Policy_Amount.Policy_Amount) AS Total_Premiums_Paid
+FROM Policy_Amount
+JOIN Premium ON Policy_Amount.Policy_Amount_Identifier = Premium.Policy_Amount_Identifier
+WHERE Policy_Amount.Amount_Type_Code = 'Premium'"
+wrong_sample,4b,B,A35,4,1,False,False,missing_table,missing_table|missing_code_filter|wrong_aggregation,ok,,ok,,What is the total amount of premiums that a policy holder has paid by policy number?,"select policy_number, sum(policy_amount)
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by policy_number","SELECT Policy_Number, SUM(Policy_Amount) AS Total_Premiums_Paid
+FROM Policy_Amount
+JOIN Policy ON Policy_Amount.Policy_Identifier = Policy.Policy_Identifier
+GROUP BY Policy.Policy_Identifier, Policy.Policy_Number"
+wrong_sample,1.7b,B,A37,3,1,False,False,missing_table,missing_table|missing_code_filter|wrong_aggregation|wrong_projection,ok,,ok,,How many policies does each policy holder have by policy holder id?,"select party_identifier, count( policy.policy_number)  as NoOfPolicies
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by party_identifier","SELECT COUNT(*) AS Number_of_Policies
+FROM Policy
+GROUP BY Policy_Identifier"
+wrong_sample,4b,B,A38,1,1,False,False,wrong_join,wrong_join|missing_table|missing_code_filter,ok,,ok,,"Return agents and the policies they have sold that have had a claim and the corresponding loss payment amount by agent id, policy number and claim number","SELECT
+    party_identifier as AgentID, 
+    policy_number,
+    company_claim_number,
+    claim_amount.claim_amount as Loss_Payment_Amount
+FROM
+    Claim
+    inner join claim_amount  on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN loss_payment ON claim_amount.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+ 
+where agreement_party_role.party_role_code = 'AG'","SELECT 
+    a.Party_Identifier AS Agent_ID,
+    p.Policy_Number,
+    c.Company_Claim_Number AS Claim_Number,
+    la.Claim_Amount
+FROM 
+    Agreement_Party_Role a
+JOIN 
+    Policy p ON a.Agreement_Identifier = p.Policy_Identifier
+JOIN 
+    Claim c ON p.Policy_Identifier = c.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount la ON c.Claim_Identifier = la.Claim_Identifier
+WHERE 
+    la.Amount_Type_Code = 'Payment'"
+wrong_sample,1.7b,B,A41,3,1,False,False,wrong_join,wrong_join|missing_table|missing_code_filter|wrong_select_column,ok,,ok,,Return agents and the policy they have sold that have had a claim and the corresponding catastrophe it had,"SELECT
+    party_identifier as AgentID,
+    policy_number,
+    company_claim_number,
+    catastrophe_name
+FROM
+    Claim
+    inner join catastrophe on claim.catastrophe_identifier = catastrophe.catastrophe_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+where  agreement_party_role.party_role_code = 'AG'","SELECT 
+    Agreement_Party_Role.Party_Identifier,
+    Agreement_Party_Role.Party_Role_Code,
+    Policy.Policy_Number,
+    Catastrophe.Catastrophe_Name
+FROM Agreement_Party_Role
+JOIN Policy ON Agreement_Party_Role.Party_Identifier = Policy.Policy_Number
+JOIN Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier
+JOIN Claim_Coverage ON Claim.Claim_Identifier = Claim_Coverage.Claim_Identifier
+JOIN Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+WHERE Claim_Status_Code = 'Open' AND Claim_Reported_Date IS NOT NULL"
+wrong_sample,8b,B,A6,4,1,False,False,semantic_other,,ok,,wrong_filter_value,erfundener Filter Amount_Type_Code='Loss' (Spalte überall NULL),What are the loss reserve amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as loss_reserve_amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN loss_reserve ON claim_amount.claim_amount_identifier = loss_reserve.claim_amount_identifier","SELECT 
+    c.Company_Claim_Number AS Claim_Number,
+    ca.Claim_Amount AS Loss_Reserve_Amount
+FROM 
+    Claim c
+JOIN 
+    Claim_Amount ca ON c.Claim_Identifier = ca.Claim_Identifier
+JOIN 
+    Loss_Reserve lr ON ca.Claim_Amount_Identifier = lr.Claim_Amount_Identifier
+WHERE 
+    ca.Amount_Type_Code = 'Loss'"
+wrong_sample,1.7b,B,A8,2,1,False,False,wrong_join,wrong_join|missing_table|wrong_select_column,ok,,ok,,"Return agents and the policy they have sold that have had a claim and the corresponding loss reserve amount by agent id, policy number and claim number","SELECT
+    party_identifier as AgentID, 
+    policy_number,
+    company_claim_number,
+    claim_amount.claim_amount as Loss_Reserve_Amount
+FROM
+    Claim
+    inner join claim_amount  on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN loss_reserve ON claim_amount.claim_amount_identifier = loss_reserve.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+ 
+where agreement_party_role.party_role_code = 'AG'","SELECT 
+    Agreement_Party_Role.Party_Identifier AS Agent_ID,
+    Policy.Policy_Number AS Policy_Number,
+    Claim.Claim_Identifier AS Claim_Number,
+    Loss_Reserve.Claim_Amount_Identifier AS Loss_Reserve_Amount
+FROM 
+    Agreement_Party_Role
+JOIN 
+    Policy ON Agreement_Party_Role.Party_Identifier = Policy.Policy_Identifier
+JOIN 
+    Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier
+JOIN 
+    Loss_Reserve ON Claim.Claim_Identifier = Loss_Reserve.Claim_Amount_Identifier
+WHERE 
+    Agreement_Party_Role.Party_Role_Code = 'AG'
+    AND Claim.Claim_Status_Code = 'Open'
+    AND Loss_Reserve.Claim_Amount_Identifier IS NOT NULL"
+wrong_sample,1.7b,B,A9,4,1,False,False,missing_table,missing_table|missing_code_filter|wrong_select_column|wrong_projection,false_negative,extra_columns,,"alle 557 Prämienbeträge + Zusatzspalten; Policennr./Party-ID nicht gefragt, PH-Join ohne Wirkung (Grenzfall)",What are all the premiums that have been paid by policy holders?,"select policy.policy_number, party_identifier, policy_amount
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'","SELECT p.Policy_Amount_Identifier, pa.Policy_Amount, pa.Earning_Begin_Date, pa.Earning_End_Date, pa.Policy_Coverage_Detail_Identifier, pa.Geographic_Location_Identifier, pa.Insurable_Object_Identifier, pa.Insurance_Type_Code
+FROM Policy_Amount pa
+JOIN Premium p ON pa.Policy_Amount_Identifier = p.Policy_Amount_Identifier"
+wrong_sample,1.7b,B_ctx8b,A19,4,1,False,False,wrong_join,wrong_join|missing_table|wrong_select_column|wrong_projection,ok,,ok,,What are all our policies that have a claim associated to them by policy and claim number?,"select policy_number, company_claim_number
+from 
+    policy 
+    inner join policy_coverage_detail on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join claim_coverage on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join claim on claim.claim_identifier = claim_coverage.claim_identifier","SELECT DISTINCT Policy.Policy_Identifier, Policy.Policy_Number, Claim.Claim_Identifier, Claim.Company_Claim_Number
+FROM Policy
+JOIN Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier"
+wrong_sample,1.7b,B_ctx8b,A19,1,1,False,False,wrong_join,wrong_join|missing_table|wrong_select_column|wrong_projection,ok,,ok,,What are all our policies that have a claim associated to them by policy and claim number?,"select policy_number, company_claim_number
+from 
+    policy 
+    inner join policy_coverage_detail on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join claim_coverage on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join claim on claim.claim_identifier = claim_coverage.claim_identifier","SELECT DISTINCT Policy.Policy_Identifier, Policy.Policy_Number, Claim.Claim_Identifier, Claim.Company_Claim_Number
+FROM Policy
+JOIN Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier"
+wrong_sample,1.7b,B_ctx8b,A28,5,1,False,False,wrong_select_column,wrong_select_column|wrong_projection,false_negative,extra_columns,,"zusätzliche Spalte Claim_Identifier, alle gefragten Spalten vollständig","Return all the claims we have by claim number, open date and close date?","SELECT company_claim_number, claim_open_date, claim_close_date
+FROM claim","SELECT Claim_Identifier, Company_Claim_Number, Claim_Open_Date, Claim_Close_Date
+FROM Claim
+ORDER BY Claim_Identifier"
+wrong_sample,1.7b,B_ctx8b,A28,4,1,False,False,wrong_select_column,wrong_select_column|wrong_projection,false_negative,extra_columns,,"zusätzliche Spalte Claim_Identifier, alle gefragten Spalten vollständig","Return all the claims we have by claim number, open date and close date?","SELECT company_claim_number, claim_open_date, claim_close_date
+FROM claim","SELECT Claim_Identifier, Company_Claim_Number, Claim_Open_Date, Claim_Close_Date
+FROM Claim"
+wrong_sample,4b,B_ctx8b,A30,5,1,False,False,missing_table,missing_table|missing_code_filter|wrong_select_column|wrong_aggregation|wrong_projection,ok,,ok,,What is the total amount of premiums that a policy holder has paid?,"select party_identifier, sum(policy_amount)
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by party_identifier","SELECT SUM(Policy_Amount) AS Total_Premiums_Paid
+FROM Policy_Amount
+WHERE Policy_Amount_Identifier IN (SELECT Policy_Amount_Identifier FROM Premium)"
+wrong_sample,4b,B_ctx8b,A31,1,1,False,False,missing_table,missing_table|wrong_aggregation,ok,,ok,,"What is the total loss amounts, which is the sum of loss payment, loss reserve amount by claim number?","SELECT
+    company_claim_number,
+    (ca_lp.claim_amount + ca_lr.claim_amount ) as LossAmount
+FROM
+    Claim
+    inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier
+    inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier
+    inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier","SELECT 
+    c.Company_Claim_Number,
+    SUM(cla.Claim_Amount) AS Total_Loss_Amounts
+FROM 
+    Claim c
+JOIN 
+    Claim_Amount cla ON c.Claim_Identifier = cla.Claim_Identifier
+WHERE 
+    cla.Amount_Type_Code IN ('Loss', 'Expense')
+GROUP BY 
+    c.Company_Claim_Number"
+wrong_sample,1.7b,B_ctx8b,A37,3,1,False,False,missing_table,missing_table|missing_code_filter|wrong_projection,ok,,missing_code_filter,Policy-Tabelle nicht nötig; fehlender PH-Filter und fehlende Party-ID-Spalte,How many policies does each policy holder have by policy holder id?,"select party_identifier, count( policy.policy_number)  as NoOfPolicies
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by party_identifier","SELECT COUNT(*) AS Number_of_Policies
+FROM Agreement_Party_Role
+GROUP BY Party_Identifier"
+wrong_sample,4b,B_ctx8b,A6,2,1,False,False,wrong_select_column,wrong_select_column|wrong_projection,ok,,ok,,What are the loss reserve amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as loss_reserve_amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN loss_reserve ON claim_amount.claim_amount_identifier = loss_reserve.claim_amount_identifier","SELECT 
+    ca.Claim_Amount 
+FROM 
+    Claim_Amount ca
+JOIN 
+    Loss_Reserve lr ON ca.Claim_Amount_Identifier = lr.Claim_Amount_Identifier
+JOIN 
+    Claim c ON ca.Claim_Identifier = c.Claim_Identifier"
+wrong_sample,1.7b,B_ctx8b,A9,1,1,False,False,missing_table,missing_table|missing_code_filter|wrong_select_column|wrong_projection,false_negative,extra_columns,,alle 557 Prämienbeträge + Policy_Amount_Identifier; Policennr./Party-ID nicht gefragt (Grenzfall),What are all the premiums that have been paid by policy holders?,"select policy.policy_number, party_identifier, policy_amount
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'","SELECT DISTINCT p.Policy_Amount_Identifier, pa.Policy_Amount
+FROM Policy_Amount pa
+JOIN Premium p ON pa.Policy_Amount_Identifier = p.Policy_Amount_Identifier"
+wrong_sample,4b,B_ctx8b,A9,3,1,False,False,missing_table,missing_table|missing_code_filter|wrong_select_column|wrong_projection,ok,,wrong_filter_value,erfundener Filter Status_Code='Active'; PH-Join wäre ohne Wirkung,What are all the premiums that have been paid by policy holders?,"select policy.policy_number, party_identifier, policy_amount
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'","SELECT pa.Policy_Amount
+FROM Policy_Amount pa
+JOIN Premium p ON pa.Policy_Amount_Identifier = p.Policy_Amount_Identifier
+JOIN Policy pol ON pa.Policy_Identifier = pol.Policy_Identifier
+WHERE pol.Status_Code = 'Active'"
+wrong_sample,8b,C,A10,4,1,False,False,wrong_join,wrong_join|missing_table|wrong_select_column|wrong_aggregation,ok,,ok,,"What are the total loss, which is the sum of loss payment, loss reserve, expense payment, expense reserve amount by claim number, catastrophe and corresponding policy number?","SELECT
+    policy_number,
+    company_claim_number,
+    catastrophe_name,
+    (ca_lp.claim_amount + ca_lr.claim_amount + ca_ep.claim_amount + ca_er.claim_amount) as Loss
+FROM
+    Claim
+    inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier
+    inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier
+    inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier
+    inner join claim_amount ca_ep on claim.claim_identifier = ca_ep.claim_identifier
+    inner JOIN expense_payment ON ca_ep.claim_amount_identifier = expense_payment.claim_amount_identifier
+    inner join claim_amount ca_er on claim.claim_identifier = ca_er.claim_identifier
+    inner JOIN expense_reserve ON ca_er.claim_amount_identifier = expense_reserve.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join catastrophe on claim.catastrophe_identifier = catastrophe.catastrophe_identifier","SELECT 
+    Claim.Claim_Identifier AS Claim_Number,
+    Catastrophe.Catastrophe_Identifier AS Catastrophe,
+    Policy.Policy_Number AS Policy_Number,
+    SUM(Claim_Amount.Claim_Amount) AS Total_Loss
+FROM 
+    Claim
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Geographic_Location_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Claim.Claim_Identifier, Catastrophe.Catastrophe_Identifier, Policy.Policy_Number"
+wrong_sample,1.7b,C,A12,1,1,False,False,missing_table,missing_table|wrong_aggregation|wrong_projection,ok,,wrong_select_column,"Agent-ID fehlt, kein GROUP BY je Agent; Policy-Tabelle nicht nötig",How many policies have agents sold by agent id?,"select  party_identifier as agentid, count(policy.policy_number) as NoOfPolicies
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+where agreement_party_role.party_role_code = 'AG'
+group by party_identifier","SELECT COUNT(*) 
+FROM Agreement_Party_Role 
+WHERE Party_Identifier = (SELECT Party_Identifier FROM Agreement_Party_Role WHERE Party_Role_Code = 'AG')"
+wrong_sample,8b,C,A16,1,1,False,False,wrong_join,wrong_join|missing_table,ok,,ok,,"What is the total loss of each policy that an agent has sold by agent id where total loss is the sum of loss payment, loss reserve, expense payment, expense reserve amounts?","SELECT
+   party_identifier as AgentID,
+    sum(ca_lp.claim_amount +  ca_lr.claim_amount +  ca_ep.claim_amount +  ca_er.claim_amount) as Total_Loss
+FROM
+    Claim
+    inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier
+    inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier
+    inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier
+    inner join claim_amount ca_ep on claim.claim_identifier = ca_ep.claim_identifier
+    inner JOIN expense_payment ON ca_ep.claim_amount_identifier = expense_payment.claim_amount_identifier
+    inner join claim_amount ca_er on claim.claim_identifier = ca_er.claim_identifier
+    inner JOIN expense_reserve ON ca_er.claim_amount_identifier = expense_reserve.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+where  agreement_party_role.party_role_code = 'AG'
+group by party_identifier","SELECT 
+    Agreement_Party_Role.Party_Identifier AS Agent_ID,
+    SUM(Claim_Amount.Claim_Amount) AS Total_Loss
+FROM 
+    Agreement_Party_Role
+JOIN 
+    Policy ON Agreement_Party_Role.Party_Identifier = Policy.Policy_Identifier
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Claim_Amount ON Policy_Amount.Policy_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+WHERE 
+    Agreement_Party_Role.Party_Role_Code = 'AG'
+GROUP BY 
+    Agreement_Party_Role.Party_Identifier"
+wrong_sample,4b,C,A19,1,1,False,False,wrong_join,wrong_join|missing_table|wrong_select_column|wrong_projection,ok,,ok,,What are all our policies that have a claim associated to them by policy and claim number?,"select policy_number, company_claim_number
+from 
+    policy 
+    inner join policy_coverage_detail on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join claim_coverage on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join claim on claim.claim_identifier = claim_coverage.claim_identifier","SELECT DISTINCT Policy.Policy_Identifier, Policy.Policy_Number, Claim.Claim_Identifier, Claim.Company_Claim_Number
+FROM Policy
+JOIN Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN Claim_Amount ON Policy_Amount.Policy_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Claim ON Claim_Amount.Claim_Identifier = Claim.Claim_Identifier"
+wrong_sample,8b,C,A23,1,1,False,False,wrong_select_column,wrong_select_column|wrong_aggregation,ok,,ok,,What are the expense payment amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as expense_payment_amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN expense_payment ON claim_amount.claim_amount_identifier = expense_payment.claim_amount_identifier","SELECT Claim.Claim_Identifier, SUM(Claim_Amount.Claim_Amount) AS Total_Expense_Payment
+FROM Claim
+JOIN Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+GROUP BY Claim.Claim_Identifier"
+wrong_sample,8b,C,A24,5,1,False,False,missing_table,missing_table|wrong_select_column|wrong_aggregation,ok,,wrong_join,Policy über skalare Unterabfrage statt Claim_Coverage-Pfad verknüpft; alle vier Beträge am selben Claim_Amount-Satz,"What is the average loss of each policy by policy number where loss is the sum of loss payment, loss reserve, expense payment, expense reserve amounts?","SELECT
+    policy_number,
+    AVG(ca_lp.claim_amount + ca_lr.claim_amount + ca_ep.claim_amount + ca_er.claim_amount) as AvgLoss
+FROM
+    Claim
+    inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier
+    inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier
+    inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier
+    inner join claim_amount ca_ep on claim.claim_identifier = ca_ep.claim_identifier
+    inner JOIN expense_payment ON ca_ep.claim_amount_identifier = expense_payment.claim_amount_identifier
+    inner join claim_amount ca_er on claim.claim_identifier = ca_er.claim_identifier
+    inner JOIN expense_reserve ON ca_er.claim_amount_identifier = expense_reserve.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+group by policy_number","SELECT 
+    Policy.Policy_Number,
+    AVG(total_loss_payments + total_loss_reserves + total_expense_payments + total_expense_reserves) AS average_loss
+FROM 
+    Policy
+JOIN 
+    (SELECT 
+         Claim.Claim_Identifier, 
+         SUM(Claim_Amount.Claim_Amount) AS total_loss_payments,
+         SUM(Claim_Amount.Claim_Amount) AS total_loss_reserves,
+         SUM(Claim_Amount.Claim_Amount) AS total_expense_payments,
+         SUM(Claim_Amount.Claim_Amount) AS total_expense_reserves
+     FROM 
+         Claim
+     JOIN 
+         Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+     JOIN 
+         Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+     JOIN 
+         Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+     JOIN 
+         Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+     JOIN 
+         Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+     GROUP BY 
+         Claim.Claim_Identifier) AS claim_metrics
+ON 
+    Policy.Policy_Identifier = (SELECT Policy_Identifier FROM Policy_Amount WHERE Policy_Amount_Identifier = (SELECT Policy_Amount_Identifier FROM Premium))
+GROUP BY 
+    Policy.Policy_Number"
+wrong_sample,8b,C,A24,3,1,False,False,missing_table,missing_table|wrong_select_column|wrong_aggregation,ok,,wrong_join,Policy_Identifier = Claim_Identifier (über Unterabfrage),"What is the average loss of each policy by policy number where loss is the sum of loss payment, loss reserve, expense payment, expense reserve amounts?","SELECT
+    policy_number,
+    AVG(ca_lp.claim_amount + ca_lr.claim_amount + ca_ep.claim_amount + ca_er.claim_amount) as AvgLoss
+FROM
+    Claim
+    inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier
+    inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier
+    inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier
+    inner join claim_amount ca_ep on claim.claim_identifier = ca_ep.claim_identifier
+    inner JOIN expense_payment ON ca_ep.claim_amount_identifier = expense_payment.claim_amount_identifier
+    inner join claim_amount ca_er on claim.claim_identifier = ca_er.claim_identifier
+    inner JOIN expense_reserve ON ca_er.claim_amount_identifier = expense_reserve.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+group by policy_number","SELECT 
+    Policy.Policy_Number,
+    AVG(total_loss) AS average_loss
+FROM 
+    Policy
+JOIN 
+    (SELECT 
+        Claim.Claim_Identifier,
+        (SUM(Claim_Amount.Claim_Amount) FILTER (WHERE Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier) 
+         + SUM(Claim_Amount.Claim_Amount) FILTER (WHERE Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier) 
+         + SUM(Claim_Amount.Claim_Amount) FILTER (WHERE Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier) 
+         + SUM(Claim_Amount.Claim_Amount) FILTER (WHERE Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier)) AS total_loss
+     FROM 
+        Claim
+     JOIN 
+        Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+     LEFT JOIN 
+        Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+     LEFT JOIN 
+        Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+     LEFT JOIN 
+        Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+     LEFT JOIN 
+        Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+     GROUP BY 
+        Claim.Claim_Identifier) AS claim_losses
+ON Policy.Policy_Identifier = (SELECT Claim.Claim_Identifier FROM Claim WHERE Claim.Claim_Identifier = claim_losses.Claim_Identifier)
+GROUP BY 
+    Policy.Policy_Number"
+wrong_sample,1.7b,C,A28,3,1,False,False,wrong_select_column,wrong_select_column,ok,,ok,,"Return all the claims we have by claim number, open date and close date?","SELECT company_claim_number, claim_open_date, claim_close_date
+FROM claim","SELECT Claim_Identifier, Claim_Open_Date, Claim_Close_Date
+FROM Claim
+ORDER BY Claim_Identifier"
+wrong_sample,8b,C,A3,5,1,False,False,wrong_join,wrong_join|missing_table|wrong_select_column|wrong_aggregation|wrong_projection,ok,,ok,,How many claims have been placed by policy number?,"select policy_number, count(company_claim_number) as NoOfClaims
+from 
+    policy 
+    inner join policy_coverage_detail on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join claim_coverage on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join claim on claim.claim_identifier = claim_coverage.claim_identifier
+group by policy_number","SELECT COUNT(DISTINCT Claim.Claim_Identifier)
+FROM Claim
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier"
+wrong_sample,8b,C,A31,1,1,False,False,wrong_select_column,wrong_select_column|wrong_aggregation,ok,,wrong_join,Loss_Payment und Loss_Reserve am selben Claim_Amount-Satz (zweiter Claim_Amount-Alias fehlt) -> 0 Zeilen,"What is the total loss amounts, which is the sum of loss payment, loss reserve amount by claim number?","SELECT
+    company_claim_number,
+    (ca_lp.claim_amount + ca_lr.claim_amount ) as LossAmount
+FROM
+    Claim
+    inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier
+    inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier
+    inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier","SELECT 
+    Claim.Claim_Identifier AS Claim_Number,
+    SUM(Claim_Amount.Claim_Amount) AS Total_Loss_Amounts
+FROM 
+    Claim
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Claim.Claim_Identifier"
+wrong_sample,8b,C,A32,4,1,False,False,wrong_join,wrong_join|missing_table|wrong_aggregation,ok,,ok,,"Return agents and the policy they have sold that have had a claim and the corresponding expense payment amount by agent id, policy number and claim number","SELECT
+    party_identifier as AgentID, 
+    policy_number,
+    company_claim_number,
+    claim_amount.claim_amount as Expense_Payment_Amount
+FROM
+    Claim
+    inner join claim_amount  on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN expense_payment ON claim_amount.claim_amount_identifier = expense_payment.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+ 
+where agreement_party_role.party_role_code = 'AG'","SELECT 
+    Agreement_Party_Role.Party_Identifier AS Agent_ID,
+    Policy.Policy_Number AS Policy_Number,
+    Claim.Company_Claim_Number AS Claim_Number,
+    SUM(Claim_Amount.Claim_Amount) AS Expense_Payment_Amount
+FROM 
+    Agreement_Party_Role
+JOIN 
+    Policy ON Agreement_Party_Role.Agreement_Identifier = Policy.Policy_Identifier
+JOIN 
+    Claim ON Policy.Policy_Identifier = Claim.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+WHERE 
+    Agreement_Party_Role.Party_Role_Code = 'AG'
+GROUP BY 
+    Agreement_Party_Role.Party_Identifier,
+    Policy.Policy_Number,
+    Claim.Company_Claim_Number"
+wrong_sample,8b,C,A32,5,1,False,False,wrong_join,wrong_join|missing_table|wrong_aggregation,ok,,ok,,"Return agents and the policy they have sold that have had a claim and the corresponding expense payment amount by agent id, policy number and claim number","SELECT
+    party_identifier as AgentID, 
+    policy_number,
+    company_claim_number,
+    claim_amount.claim_amount as Expense_Payment_Amount
+FROM
+    Claim
+    inner join claim_amount  on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN expense_payment ON claim_amount.claim_amount_identifier = expense_payment.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+ 
+where agreement_party_role.party_role_code = 'AG'","SELECT 
+    Agreement_Party_Role.Party_Identifier AS Agent_ID,
+    Policy.Policy_Number AS Policy_Number,
+    Claim.Company_Claim_Number AS Claim_Number,
+    SUM(Claim_Amount.Claim_Amount) AS Expense_Payment_Amount
+FROM 
+    Agreement_Party_Role
+JOIN 
+    Policy ON Agreement_Party_Role.Agreement_Identifier = Policy.Policy_Identifier
+JOIN 
+    Claim ON Policy.Policy_Identifier = Claim.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+WHERE 
+    Agreement_Party_Role.Party_Role_Code = 'AG'
+GROUP BY 
+    Agreement_Party_Role.Party_Identifier,
+    Policy.Policy_Number,
+    Claim.Company_Claim_Number"
+wrong_sample,8b,C,A37,5,1,True,False,wrong_select_column,wrong_select_column,false_negative,null_handling,,COUNT(DISTINCT Policy_Identifier) zählt auch 15 Policen ohne Policy_Number; Gold zählt count(policy_number) und lässt sie aus,How many policies does each policy holder have by policy holder id?,"select party_identifier, count( policy.policy_number)  as NoOfPolicies
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+where agreement_party_role.party_role_code = 'PH'
+group by party_identifier","SELECT Agreement_Party_Role.Party_Identifier, COUNT(DISTINCT Policy.Policy_Identifier) AS Policy_Count
+FROM Agreement_Party_Role
+JOIN Policy ON Agreement_Party_Role.Agreement_Identifier = Policy.Policy_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'PH'
+GROUP BY Agreement_Party_Role.Party_Identifier"
+wrong_sample,8b,C,A40,2,1,False,False,wrong_select_column,wrong_select_column|wrong_aggregation,ok,,ok,,What are the loss payment amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as Loss_Payment_Amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN loss_payment ON claim_amount.claim_amount_identifier = loss_payment.claim_amount_identifier","SELECT 
+    Claim.Claim_Identifier AS Claim_Number,
+    SUM(Claim_Amount.Claim_Amount) AS Loss_Payment_Amount
+FROM 
+    Claim
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+GROUP BY 
+    Claim.Claim_Identifier"
+wrong_sample,1.7b,C,A41,5,1,False,False,wrong_join,wrong_join|missing_table|missing_code_filter|wrong_select_column|wrong_projection,ok,,ok,,Return agents and the policy they have sold that have had a claim and the corresponding catastrophe it had,"SELECT
+    party_identifier as AgentID,
+    policy_number,
+    company_claim_number,
+    catastrophe_name
+FROM
+    Claim
+    inner join catastrophe on claim.catastrophe_identifier = catastrophe.catastrophe_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+where  agreement_party_role.party_role_code = 'AG'","SELECT 
+    Agreement_Party_Role.Party_Identifier,
+    Policy.Policy_Number,
+    Catastrophe.Catastrophe_Name
+FROM 
+    Agreement_Party_Role
+JOIN 
+    Policy ON Agreement_Party_Role.Party_Identifier = Policy.Policy_Identifier
+JOIN 
+    Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+WHERE 
+    Claim.Claim_Status_Code = 'Open' AND Claim.Claim_Status_Code = 'Reopen'"
+wrong_sample,8b,C,A41,1,1,False,False,wrong_join,wrong_join|missing_table|wrong_select_column,ok,,ok,,Return agents and the policy they have sold that have had a claim and the corresponding catastrophe it had,"SELECT
+    party_identifier as AgentID,
+    policy_number,
+    company_claim_number,
+    catastrophe_name
+FROM
+    Claim
+    inner join catastrophe on claim.catastrophe_identifier = catastrophe.catastrophe_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+where  agreement_party_role.party_role_code = 'AG'","SELECT DISTINCT AGREEMENT_PARTY_ROLE.Party_Identifier, AGREEMENT_PARTY_ROLE.Party_Role_Code, POLICY.Policy_Identifier, CLAIM.Catastrophe_Identifier
+FROM AGREEMENT_PARTY_ROLE
+JOIN POLICY ON AGREEMENT_PARTY_ROLE.Agreement_Identifier = POLICY.Policy_Identifier
+JOIN CLAIM ON POLICY.Policy_Identifier = CLAIM.Claim_Identifier
+WHERE AGREEMENT_PARTY_ROLE.Party_Role_Code = 'AG'"
+wrong_sample,4b,C,A43,3,1,False,False,wrong_join,wrong_join|missing_table|missing_code_filter|wrong_select_column|wrong_aggregation|wrong_projection,ok,,ok,,"What are the total loss, which is the sum of loss payment, loss reserve, expense payment, expense reserve amount by claim number and corresponding policy number, policy holder and premium amount paid?","SELECT
+    party_identifier, 
+    policy_number,
+    policy_amount as premium, 
+    company_claim_number,
+    (ca_lp.claim_amount + ca_lr.claim_amount + ca_ep.claim_amount + ca_er.claim_amount) as Loss
+FROM
+    Claim
+    inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier
+    inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier
+    inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier
+    inner join claim_amount ca_ep on claim.claim_identifier = ca_ep.claim_identifier
+    inner JOIN expense_payment ON ca_ep.claim_amount_identifier = expense_payment.claim_amount_identifier
+    inner join claim_amount ca_er on claim.claim_identifier = ca_er.claim_identifier
+    inner JOIN expense_reserve ON ca_er.claim_amount_identifier = expense_reserve.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join policy_amount on policy_coverage_detail.policy_coverage_detail_identifier = policy_amount.policy_coverage_detail_identifier
+    inner join  agreement_party_role on agreement_party_role.agreement_identifier = policy.policy_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'","SELECT 
+    c.Company_Claim_Number AS Claim_Number,
+    p.Policy_Number AS Policy_Number,
+    p.Policy_Identifier AS Policy_Holder,
+    SUM(cla.Claim_Amount) AS Total_Loss
+FROM 
+    Claim c
+JOIN 
+    Claim_Amount cla ON c.Claim_Identifier = cla.Claim_Identifier
+JOIN 
+    Policy_Amount pa ON cla.Claim_Amount_Identifier = pa.Policy_Amount_Identifier
+JOIN 
+    Policy p ON pa.Policy_Identifier = p.Policy_Identifier
+WHERE 
+    cla.Amount_Type_Code IN ('Payment', 'Reserve')
+GROUP BY 
+    c.Company_Claim_Number,
+    p.Policy_Number,
+    p.Policy_Identifier"
+wrong_sample,1.7b,C,A5,1,1,False,False,wrong_join,wrong_join|missing_table|missing_code_filter|wrong_select_column,ok,,ok,,Return policy holders and the claims they have made and the correspoinding catastrophe,"SELECT
+    party_identifier as AgentID,
+    policy_number,
+    company_claim_number,
+    catastrophe_name
+FROM
+    Claim
+    inner join catastrophe on claim.catastrophe_identifier = catastrophe.catastrophe_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+where  agreement_party_role.party_role_code = 'PH'","SELECT 
+    Policy.Policy_Number AS Policy_Number,
+    Claim.Claim_Identifier AS Claim_Identifier,
+    Claim.Claim_Description AS Claim_Description,
+    Catastrophe.Catastrophe_Name AS Catastrophe_Name
+FROM Policy
+JOIN Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier
+JOIN Claim_Coverage ON Claim.Claim_Identifier = Claim_Coverage.Claim_Identifier
+JOIN Policy_Coverage_Detail ON Claim_Coverage.Policy_Coverage_Detail_Identifier = Policy_Coverage_Detail.Policy_Coverage_Detail_Identifier
+JOIN Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+WHERE Policy.Status_Code = 'Active'"
+wrong_sample,4b,C,A5,1,1,False,False,missing_table,missing_table|missing_code_filter|wrong_select_column,ok,,ok,,Return policy holders and the claims they have made and the correspoinding catastrophe,"SELECT
+    party_identifier as AgentID,
+    policy_number,
+    company_claim_number,
+    catastrophe_name
+FROM
+    Claim
+    inner join catastrophe on claim.catastrophe_identifier = catastrophe.catastrophe_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join  agreement_party_role  on agreement_party_role.agreement_identifier = policy.policy_identifier
+where  agreement_party_role.party_role_code = 'PH'","SELECT 
+    Claim.Claim_Identifier,
+    Claim.Company_Claim_Number,
+    Claim.Claims_Made_Date,
+    Catastrophe.Catastrophe_Name
+FROM 
+    Claim
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier"
+wrong_sample,1.7b,C_ctx8b,A0,1,1,False,False,wrong_join,wrong_join|missing_table,ok,,ok,,"What is the average loss of each policy by policy number and number of claims where loss is the sum of loss payment, loss reserve, expense payment, expense reserve amounts?","SELECT
+    policy_number,
+    count(claim.claim_identifier) as NoOfClaims,
+    AVG(ca_lp.claim_amount + ca_lr.claim_amount + ca_ep.claim_amount + ca_er.claim_amount) as AvgLoss
+FROM
+    Claim
+    inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier
+    inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier
+    inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier
+    inner join claim_amount ca_ep on claim.claim_identifier = ca_ep.claim_identifier
+    inner JOIN expense_payment ON ca_ep.claim_amount_identifier = expense_payment.claim_amount_identifier
+    inner join claim_amount ca_er on claim.claim_identifier = ca_er.claim_identifier
+    inner JOIN expense_reserve ON ca_er.claim_amount_identifier = expense_reserve.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+group by policy_number","SELECT
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    AVG(Claim_Amount.Claim_Amount) AS Average_Loss
+FROM
+    Policy
+JOIN
+    Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier
+JOIN
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+GROUP BY
+    Policy.Policy_Number"
+wrong_sample,1.7b,C_ctx8b,A0,4,1,False,False,wrong_join,wrong_join|missing_table,ok,,ok,,"What is the average loss of each policy by policy number and number of claims where loss is the sum of loss payment, loss reserve, expense payment, expense reserve amounts?","SELECT
+    policy_number,
+    count(claim.claim_identifier) as NoOfClaims,
+    AVG(ca_lp.claim_amount + ca_lr.claim_amount + ca_ep.claim_amount + ca_er.claim_amount) as AvgLoss
+FROM
+    Claim
+    inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier
+    inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier
+    inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier
+    inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier
+    inner join claim_amount ca_ep on claim.claim_identifier = ca_ep.claim_identifier
+    inner JOIN expense_payment ON ca_ep.claim_amount_identifier = expense_payment.claim_amount_identifier
+    inner join claim_amount ca_er on claim.claim_identifier = ca_er.claim_identifier
+    inner JOIN expense_reserve ON ca_er.claim_amount_identifier = expense_reserve.claim_amount_identifier
+    inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier
+    inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+group by policy_number","SELECT
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    AVG(Claim_Amount.Claim_Amount) AS Average_Loss
+FROM
+    Policy
+JOIN
+    Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier
+JOIN
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+GROUP BY
+    Policy.Policy_Number"
+wrong_sample,1.7b,C_ctx8b,A13,4,1,False,False,missing_table,missing_table|wrong_select_column|wrong_aggregation,ok,,ok,,What is the average policy size which is the the total amount of premium divided by the number of policies?,"SELECT
+    SUM(policy_amount) * 1.0 / COUNT(DISTINCT policy_number) AS avgPolicySize
+FROM
+   policy_coverage_detail 
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join policy_amount on policy_coverage_detail.policy_coverage_detail_identifier = policy_amount.policy_coverage_detail_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier","SELECT AVG(Policy_Amount.Policy_Amount) AS Average_Policy_Size
+FROM Policy_Amount
+WHERE Policy_Amount.Policy_Identifier IN (
+    SELECT Policy_Identifier FROM Policy
+)"
+wrong_sample,4b,C_ctx8b,A13,5,1,False,False,missing_table,missing_table|wrong_select_column|wrong_aggregation,ok,,ok,,What is the average policy size which is the the total amount of premium divided by the number of policies?,"SELECT
+    SUM(policy_amount) * 1.0 / COUNT(DISTINCT policy_number) AS avgPolicySize
+FROM
+   policy_coverage_detail 
+    inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join policy_amount on policy_coverage_detail.policy_coverage_detail_identifier = policy_amount.policy_coverage_detail_identifier
+    inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier","SELECT AVG(Policy_Amount.Policy_Amount) AS average_policy_size
+FROM Policy
+JOIN Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier"
+wrong_sample,4b,C_ctx8b,A19,1,1,False,False,wrong_join,wrong_join|missing_table|wrong_select_column|wrong_projection,ok,,ok,,What are all our policies that have a claim associated to them by policy and claim number?,"select policy_number, company_claim_number
+from 
+    policy 
+    inner join policy_coverage_detail on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join claim_coverage on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join claim on claim.claim_identifier = claim_coverage.claim_identifier","SELECT Policy.Policy_Identifier, Policy.Policy_Number, Claim.Claim_Identifier, Claim.Company_Claim_Number
+FROM Policy
+JOIN Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN Claim_Amount ON Policy_Amount.Policy_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Claim ON Claim_Amount.Claim_Identifier = Claim.Claim_Identifier"
+wrong_sample,4b,C_ctx8b,A19,5,1,False,False,wrong_join,wrong_join|missing_table|wrong_select_column|wrong_projection,ok,,ok,,What are all our policies that have a claim associated to them by policy and claim number?,"select policy_number, company_claim_number
+from 
+    policy 
+    inner join policy_coverage_detail on policy.policy_identifier = policy_coverage_detail.policy_identifier
+    inner join claim_coverage on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier
+    inner join claim on claim.claim_identifier = claim_coverage.claim_identifier","SELECT 
+    Policy.Policy_Identifier,
+    Policy.Policy_Number,
+    Claim.Claim_Identifier,
+    Claim.Company_Claim_Number
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Claim_Amount ON Policy_Amount.Policy_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN 
+    Claim ON Claim_Amount.Claim_Identifier = Claim.Claim_Identifier"
+wrong_sample,4b,C_ctx8b,A25,3,1,False,False,missing_table,missing_table|wrong_select_column|wrong_aggregation,ok,,ok,,What are the expense reserve amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as expense_reserve_amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN expense_reserve ON claim_amount.claim_amount_identifier = expense_reserve.claim_amount_identifier","SELECT Claim_Identifier, SUM(Claim_Amount.Claim_Amount) AS Expense_Reserve_Amount
+FROM Claim_Amount
+JOIN Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY Claim_Identifier"
+wrong_sample,4b,C_ctx8b,A25,5,1,False,False,missing_table,missing_table|wrong_select_column|wrong_aggregation,ok,,ok,,What are the expense reserve amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as expense_reserve_amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN expense_reserve ON claim_amount.claim_amount_identifier = expense_reserve.claim_amount_identifier","SELECT Claim_Identifier, SUM(Claim_Amount.Claim_Amount) AS Expense_Reserve_Amount
+FROM Claim_Amount
+JOIN Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY Claim_Identifier"
+wrong_sample,4b,C_ctx8b,A6,3,1,False,False,missing_table,missing_table|wrong_select_column|wrong_aggregation,ok,,ok,,What are the loss reserve amount of all claims by claim number?,"SELECT
+    company_claim_number,
+    claim_amount as loss_reserve_amount
+FROM
+    Claim
+    inner join claim_amount on claim.claim_identifier = claim_amount.claim_identifier
+    inner JOIN loss_reserve ON claim_amount.claim_amount_identifier = loss_reserve.claim_amount_identifier","SELECT Claim_Identifier, SUM(Claim_Amount.Claim_Amount) AS Loss_Reserve_Amount
+FROM Claim_Amount
+JOIN Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+GROUP BY Claim_Identifier"
+wrong_sample,4b,C_ctx8b,A9,3,1,False,False,missing_table,missing_table|missing_code_filter|wrong_select_column|wrong_projection,ok,,wrong_select_column,"nur Policy_Amount_Identifier, keine Beträge; PH-Join wäre ohne Wirkung",What are all the premiums that have been paid by policy holders?,"select policy.policy_number, party_identifier, policy_amount
+from agreement_party_role
+join policy on agreement_party_role.agreement_identifier = policy.policy_identifier
+inner join policy_amount on policy.policy_identifier = policy_amount.policy_identifier
+inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier
+where agreement_party_role.party_role_code = 'PH'","SELECT DISTINCT Premium.Policy_Amount_Identifier
+FROM Premium
+JOIN Policy_Amount ON Premium.Policy_Amount_Identifier = Policy_Amount.Policy_Amount_Identifier
+JOIN Policy ON Policy_Amount.Policy_Identifier = Policy.Policy_Identifier"
