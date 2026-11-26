@@ -35,11 +35,9 @@ try {
     }
     Invoke-Step python 00_method_facts.py
     Invoke-Step python 02_descriptives.py
-    Invoke-Step python 03_bootstrap.py
-    Invoke-Step python 04_robustness.py
     Invoke-Step python 05_errors.py
-    Invoke-Step python 07_figures.py
     Invoke-Step Rscript models.R
+    Invoke-Step python 07_figures.py   # nach models.R: braucht 2*_marginal_probs.csv
     Invoke-Step python ..\src\effort.py
     Invoke-Step python 08_excel.py   # zuletzt, damit tabellen.xlsx alle Tabellen enthält
     Write-Host "Fertig. Tabellen: $out\tables, Abbildungen: $out\figures" -ForegroundColor Green

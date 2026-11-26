@@ -48,7 +48,7 @@ fit <- function(f, data, name) {
   r$model
 }
 # Export und Kontraste nur, wenn ein Modell geschätzt werden konnte
-report <- function(m, name) if (!is.null(m)) { export(m, name); contrasts_per_model(m, name) }
+report <- function(m, name, adjust) if (!is.null(m)) { export(m, name); contrasts_per_model(m, name, adjust) }
 
 export <- function(m, name) {
   fe <- as.data.frame(coef(summary(m)))
@@ -61,34 +61,88 @@ export <- function(m, name) {
       "; AIC = ", round(AIC(m), 1), "; n = ", nobs(m))
   invisible(fe)
 }
-contrasts_per_model <- function(m, name) {
-  # Bedingungskontraste je Modell als Odds Ratios (H1a: B/A, H1b: C/B; zusätzlich C/A)
+contrasts_per_model <- function(m, name, adjust) {
+  # Bedingungskontraste je Modell (H1a: B/A, H1b: C/B; zusätzlich C/A).
+  # p-Werte: Holm über die drei Kontraste eines Modells (H1, H2); H3 explorativ ohne Korrektur.
+  # Konfidenzintervalle: unadjustiert (95 %).
+  L  <- list("B vs A" = c(-1, 1, 0), "C vs B" = c(0, -1, 1), "C vs A" = c(-1, 0, 1))
   em <- emmeans(m, ~ condition | model)
-  ct <- contrast(em, method = list("B vs A" = c(-1, 1, 0), "C vs B" = c(0, -1, 1), "C vs A" = c(-1, 0, 1)),
-                 adjust = "holm")
-  s <- as.data.frame(summary(ct, type = "response", infer = c(TRUE, TRUE)))
+  ct <- contrast(em, method = L)
+  # Odds Ratios mit KI, p-Wert (Logit-Skala) je nach adjust
+  s <- as.data.frame(confint(ct, type = "response", adjust = "none"))
+  s$p.value <- as.data.frame(test(ct, adjust = adjust))$p.value
+  s$p.adjust <- adjust
   write.csv(s, file.path(OUT, paste0(name, "_contrasts.csv")), row.names = FALSE)
-  p <- as.data.frame(summary(em, type = "response"))   # modellbasierte Wahrscheinlichkeiten je Zelle
+  # Dieselben Kontraste als Differenz in Prozentpunkten, populationsgemittelt (siehe marginal_cells)
+  mc <- marginal_cells(m)
+  rows <- do.call(rbind, lapply(levels(mc$grid$model), function(k) {
+    W <- t(sapply(L, function(w) drop(cell(mc, c("A", "B", "C"), k) %*% w)))
+    pp_table(mc, W, names(L), k)
+  }))
+  write.csv(rows, file.path(OUT, paste0(name, "_contrasts_pp.csv")), row.names = FALSE)
+  write.csv(pp_table(mc, diag(nrow(mc$grid)), paste(mc$grid$condition), mc$grid$model),
+            file.path(OUT, paste0(name, "_marginal_probs.csv")), row.names = FALSE)
+  # Wahrscheinlichkeiten je Zelle bedingt auf Random Intercept = 0 (typische Frage, nicht Mittelwert)
+  p <- as.data.frame(summary(em, type = "response"))
   write.csv(p, file.path(OUT, paste0(name, "_emmeans.csv")), row.names = FALSE)
+}
+
+# Über die Stichprobe der Fragen gemittelte Zellwahrscheinlichkeiten:
+# P = mean_q plogis(eta + u_q), u_q = geschätzter Random Intercept (BLUP) je Frage.
+# regrid() würde bei u = 0 auswerten (typische Frage); bei großer Random-Intercept-SD liegt das
+# weit unter der mittleren Genauigkeit. Das Integral über N(0, sd) passt hier ebenfalls nicht,
+# weil die Frageneffekte stark nicht-normal sind (viele Fragen nie korrekt) – es überschätzt die
+# Genauigkeit deutlich. Der Mittelwert über die Fragen entspricht der Zielgröße des früheren
+# Frage-Bootstraps. SE per Delta-Methode über die festen Effekte (BLUPs als fest behandelt).
+marginal_cells <- function(m) {
+  em  <- emmeans(m, ~ condition * model)
+  X   <- em@linfct
+  eta <- drop(X %*% em@bhat)
+  u   <- ranef(m)$qid[[1]]
+  p <- vapply(eta, function(e) mean(plogis(e + u)), 0)
+  J <- vapply(eta, function(e) mean(dlogis(e + u)), 0) * X   # dP/dbeta je Zelle
+  list(grid = em@grid[c("condition", "model")], p = p, V = J %*% em@V %*% t(J))
+}
+# Gewichtsvektor über die Zellen, über Namen statt Position (robust gegen Zellreihenfolge)
+cell <- function(mc, cond, mod) {
+  sapply(cond, function(cn) as.numeric(mc$grid$condition == cn & mc$grid$model == mod))
+}
+pp_table <- function(mc, W, contrast, model = NA) {
+  est <- drop(W %*% mc$p)
+  se  <- sqrt(diag(W %*% mc$V %*% t(W)))
+  z   <- qnorm(0.975)
+  data.frame(contrast = contrast, model = model, estimate = 100 * est, SE = 100 * se,
+             asymp.LCL = 100 * (est - z * se), asymp.UCL = 100 * (est + z * se))
+}
+gain_differences <- function(m, name) {
+  # H3: Unterschied im A->C-Gewinn (pp, populationsgemittelt) zwischen 4B bzw. 1.7B und 8B;
+  # ersetzt die Bootstrap-Intervalle.
+  mc <- marginal_cells(m)
+  gain <- function(k) drop(cell(mc, c("A", "C"), k) %*% c(-1, 1))
+  W <- rbind(gain("4b") - gain("8b"), gain("1.7b") - gain("8b"))
+  g <- pp_table(mc, W, c("Gewinn 4b - 8b", "Gewinn 1.7b - 8b"))
+  g$model <- NULL
+  write.csv(g, file.path(OUT, paste0(name, "_gain_differences_pp.csv")), row.names = FALSE)
 }
 
 # H1 – Genauigkeit, eigener Kontext
 own <- subset(a, condition %in% c("A", "B", "C"))
 own$condition <- factor(own$condition, levels = c("A", "B", "C"))
 m_h1 <- fit(correct ~ condition * model + (1 | qid), own, "H1")
-report(m_h1, "20_H1")
+report(m_h1, "20_H1", "holm")
 
 # H2 – Fehlantworten unter nicht verweigerten Antworten, eigener Kontext (H2: C < A)
 nr <- subset(own, category != "refusal")
 nr$wrong <- as.integer(nr$category == "wrong")
 m_h2 <- fit(wrong ~ condition * model + (1 | qid), nr, "H2")
-report(m_h2, "21_H2")
+report(m_h2, "21_H2", "holm")
 
 # H3 – gemeinsamer 8B-Kontext; erwartet: conditionC:model4b und conditionC:model1.7b < 0
 sh <- subset(a, condition == "A" | grepl("_ctx8b$", condition) | (model == "8b" & condition %in% c("B", "C")))
 sh$condition <- factor(sub("_ctx8b$", "", sh$condition), levels = c("A", "B", "C"))
 m_h3 <- fit(correct ~ condition * model + (1 | qid), sh, "H3")
-report(m_h3, "22_H3")
+report(m_h3, "22_H3", "none")   # explorativ: keine Korrektur
+if (!is.null(m_h3)) gain_differences(m_h3, "22_H3")
 
 writeLines(c(log_lines, "", capture.output(sessionInfo())), file.path(OUT, "20_model_fit_log.txt"))
 message("Fertig. Ergebnisse in ", OUT, "/2*_*.csv, Protokoll in 20_model_fit_log.txt")

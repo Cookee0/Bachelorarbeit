@@ -1,5 +1,5 @@
 """Schritt 7: Abbildungen (PNG, 300 dpi).
-Braucht results/tables/10_bootstrap_ci.csv aus 03_bootstrap.py."""
+Braucht results/tables/20_H1_marginal_probs.csv und 22_H3_marginal_probs.csv aus models.R."""
 
 import matplotlib
 
@@ -45,26 +45,30 @@ plt.rcParams.update(
 C.FIGURES.mkdir(parents=True, exist_ok=True)
 
 # --- Abbildung 1: Test-Suite-Genauigkeit mit 95-%-KI, eigener vs. gemeinsamer Kontext ---
-b = pd.read_csv(C.TABLES / "10_bootstrap_ci.csv")
-b = b[(b.metric == "accuracy") & ~b.estimate.str.contains("pp")].copy()
-b[["model", "level"]] = b.estimate.str.split(" ", expand=True)
+# Modellbasierte Genauigkeit je Zelle (über die Fragen gemittelt, KI per Delta-Methode) aus models.R
 fig, axes = plt.subplots(1, 2, figsize=(16 / 2.54, 7.5 / 2.54), sharey=True)
-for ax, ctx, title in zip(
-    axes, ["own", "shared"], ["Eigener Kontext", "Gemeinsamer 8B-Kontext"]
+for ax, src, title in zip(
+    axes,
+    ["20_H1_marginal_probs.csv", "22_H3_marginal_probs.csv"],
+    ["Eigener Kontext", "Gemeinsamer 8B-Kontext"],
 ):
+    f = C.TABLES / src
+    if not f.exists():  # im Probelauf kann ein Modell übersprungen worden sein
+        ax.text(1, 50, "kein Modell geschätzt", ha="center", fontsize=8, color=INK2)
+        b = None
+    else:
+        b = pd.read_csv(f).rename(columns={"contrast": "level"})
     for i, m in enumerate(C.MODELS):
-        s = (
-            b[(b.context == ctx) & (b.model == m)]
-            .set_index("level")
-            .loc[["A", "B", "C"]]
-        )
+        if b is None:
+            break
+        s = b[b.model == m].set_index("level").loc[["A", "B", "C"]]
         x = [
             j + (i - 1) * 0.08 for j in range(3)
         ]  # leicht versetzt, damit KIs nicht überlappen
         ax.errorbar(
             x,
-            s.value * 100,
-            yerr=[(s.value - s.ci_low) * 100, (s.ci_high - s.value) * 100],
+            s.estimate,
+            yerr=[s.estimate - s["asymp.LCL"], s["asymp.UCL"] - s.estimate],
             color=SERIES[m],
             marker=MARKERS[m],
             markersize=6,
@@ -84,9 +88,10 @@ axes[0].set_ylabel("Test-Suite-Genauigkeit (%)")
 axes[1].text(
     2.25, C.THRESH_ACC * 100 + 1.5, "Schwelle 80 %", ha="right", fontsize=8, color=INK2
 )
-axes[0].legend(
-    frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0, 0.74)
-)  # unter der 80-%-Linie
+if axes[0].get_legend_handles_labels()[0]:
+    axes[0].legend(
+        frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0, 0.74)
+    )  # unter der 80-%-Linie
 fig.tight_layout()
 fig.savefig(C.FIGURES / "abb_genauigkeit.png", dpi=300)
 print(f"  -> {C.FIGURES.relative_to(C.ROOT).as_posix()}/abb_genauigkeit.png")

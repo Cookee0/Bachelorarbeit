@@ -1,5 +1,5 @@
 """Schritt 8: Alle Tabellen in eine Excel-Datei.
-Läuft nach allen anderen Skripten, damit auch Bootstrap, Robustheit, Fehlertypen,
+Läuft nach allen anderen Skripten, damit auch Robustheit, Fehlertypen,
 R-Modelle (2*_*.csv) und der Korrekturaufwand (effort.csv) enthalten sind."""
 
 import config as C

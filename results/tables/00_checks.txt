@@ -17,7 +17,7 @@ Verschiedene 'tag' je Modell: {'1.7b': 1, '4b': 1, '8b': 1}
 Verschiedene 'digest' je Modell: {'1.7b': 1, '4b': 1, '8b': 1}
 Zeitraum: 2026-11-20T21:37:44.292102 bis 2026-11-20T23:02:32.566032
 
-Kategorien je Modell × Bedingung (alle 58 Fragen):
+Kategorien je Modell × Bedingung (alle 60 Fragen):
 category         correct  error  refusal  wrong
 model condition                                
 1.7b  A               15    158       96     31

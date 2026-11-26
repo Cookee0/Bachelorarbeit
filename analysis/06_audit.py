@@ -76,10 +76,22 @@ if len(sys.argv) == 1:
     wr = wr.assign(part="wrong_sample", n_runs=1)
 
     cols = [
-        "part", "model", "condition", "qid", "run", "n_runs",
-        "correct_official", "correct_extended", "error_type_auto", "error_flags_auto",
-        "audit_verdict", "audit_reason", "note",
-        "question", "gold_sql", "sql",
+        "part",
+        "model",
+        "condition",
+        "qid",
+        "run",
+        "n_runs",
+        "correct_official",
+        "correct_extended",
+        "error_type_auto",
+        "error_flags_auto",
+        "audit_verdict",
+        "audit_reason",
+        "note",
+        "question",
+        "gold_sql",
+        "sql",
     ]
     s = (
         pd.concat([corr, wr[[c for c in cols if c in wr.columns]]], ignore_index=True)
@@ -102,16 +114,26 @@ au = pd.read_csv(AUDIT, dtype=str, keep_default_na=False, encoding="utf-8-sig")
 au["audit_verdict"] = au.audit_verdict.str.strip().str.lower()
 bad = ~au.audit_verdict.isin(VERDICTS)
 if bad.any():
-    sys.exit(f"{bad.sum()} Zeilen ohne gültiges audit_verdict ({', '.join(sorted(VERDICTS))}).")
+    sys.exit(
+        f"{bad.sum()} Zeilen ohne gültiges audit_verdict ({', '.join(sorted(VERDICTS))})."
+    )
 ac, aw = au[au.part == "correct_all"], au[au.part == "wrong_sample"]
-if ac.audit_verdict.eq("false_negative").any() or aw.audit_verdict.eq("false_positive").any():
-    sys.exit("correct_all erlaubt nur ok/false_positive, wrong_sample nur ok/false_negative.")
+if (
+    ac.audit_verdict.eq("false_negative").any()
+    or aw.audit_verdict.eq("false_positive").any()
+):
+    sys.exit(
+        "correct_all erlaubt nur ok/false_positive, wrong_sample nur ok/false_negative."
+    )
 
 # falsch positive exakt auf Lauf-Ebene zurückführen
-fp_keys = set(map(tuple, ac.loc[ac.audit_verdict == "false_positive", ["qid", "sql"]].values))
-a["fp"] = pd.Series(
-    [(q_, s_) in fp_keys for q_, s_ in zip(a.qid, a.sql)], index=a.index
-) & a.is_correct
+fp_keys = set(
+    map(tuple, ac.loc[ac.audit_verdict == "false_positive", ["qid", "sql"]].values)
+)
+a["fp"] = (
+    pd.Series([(q_, s_) in fp_keys for q_, s_ in zip(a.qid, a.sql)], index=a.index)
+    & a.is_correct
+)
 # falsch negative: Quote je Bedingung aus der Stichprobe
 aw = aw.assign(fn=aw.audit_verdict.eq("false_negative"))
 fnr = aw.groupby("condition").fn.mean()

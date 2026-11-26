@@ -76,7 +76,7 @@ JOIN
     Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
 WHERE 
     Claim.Claim_Status_Code = 'Open'
-    AND Claim.Claim_Reported_Date IS NOT NULL",wrong_join,wrong_join|missing_table|missing_code_filter|wrong_select_column|wrong_projection,"claim.claim_identifier=policy.policy_identifier; agreement_party_role.party_identifier=policy.policy_identifier; fehlt: claim_coverage,policy_coverage_detail; Code-Filter: party_role_code; Spalten:  statt company_claim_number; 3 statt 4 Spalten",,
+    AND Claim.Claim_Reported_Date IS NOT NULL",wrong_join,wrong_join|missing_table|missing_code_filter|wrong_select_column|wrong_projection,"agreement_party_role.party_identifier=policy.policy_identifier; claim.claim_identifier=policy.policy_identifier; fehlt: claim_coverage,policy_coverage_detail; Code-Filter: party_role_code; Spalten:  statt company_claim_number; 3 statt 4 Spalten",,
 1.7b,B_ctx8b,A3,1,False,False,SELECT COUNT(*) FROM Claim,missing_table,missing_table|wrong_aggregation|wrong_projection,"fehlt: claim_coverage,policy,policy_coverage_detail; 1 statt 2 Spalten",,
 1.7b,B_ctx8b,A5,1,False,False,"SELECT 
     p.Policy_Number AS Policy_Number,
@@ -206,7 +206,7 @@ JOIN
 WHERE 
     Agreement_Party_Role.Party_Role_Code = 'AG'
     AND Claim.Claim_Status_Code = 'Open'
-    AND Loss_Reserve.Claim_Amount_Identifier IS NOT NULL",wrong_join,wrong_join|missing_table|wrong_select_column,"claim.claim_identifier=policy.policy_identifier; agreement_party_role.party_identifier=policy.policy_identifier; claim.claim_identifier=loss_reserve.claim_amount_identifier; fehlt: claim_amount,claim_coverage,policy_coverage_detail; Spalten: claim_amount_identifier,claim_identifier statt claim_amount,company_claim_number",,
+    AND Loss_Reserve.Claim_Amount_Identifier IS NOT NULL",wrong_join,wrong_join|missing_table|wrong_select_column,"agreement_party_role.party_identifier=policy.policy_identifier; claim.claim_identifier=loss_reserve.claim_amount_identifier; claim.claim_identifier=policy.policy_identifier; fehlt: claim_amount,claim_coverage,policy_coverage_detail; Spalten: claim_amount_identifier,claim_identifier statt claim_amount,company_claim_number",,
 1.7b,B,A9,2,False,False,"SELECT p.Policy_Amount_Identifier, pa.Policy_Amount, pa.Earning_Begin_Date, pa.Earning_End_Date
 FROM Policy_Amount pa
 JOIN Premium p ON pa.Policy_Amount_Identifier = p.Policy_Amount_Identifier",missing_table,missing_table|missing_code_filter|wrong_select_column|wrong_projection,"fehlt: agreement_party_role,policy; Code-Filter: party_role_code; Spalten: earning_begin_date,earning_end_date,policy_amount_identifier statt party_identifier,policy_number; 4 statt 3 Spalten",,
@@ -390,7 +390,7 @@ JOIN
 JOIN 
     Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
 WHERE 
-    Claim.Claim_Status_Code = 'Open' AND Claim.Claim_Reported_Date IS NOT NULL",wrong_join,wrong_join|missing_table|missing_code_filter|wrong_select_column|wrong_projection,"claim.claim_identifier=policy.policy_identifier; agreement_party_role.party_identifier=policy.policy_identifier; fehlt: claim_coverage,policy_coverage_detail; Code-Filter: party_role_code; Spalten:  statt company_claim_number; 3 statt 4 Spalten",,
+    Claim.Claim_Status_Code = 'Open' AND Claim.Claim_Reported_Date IS NOT NULL",wrong_join,wrong_join|missing_table|missing_code_filter|wrong_select_column|wrong_projection,"agreement_party_role.party_identifier=policy.policy_identifier; claim.claim_identifier=policy.policy_identifier; fehlt: claim_coverage,policy_coverage_detail; Code-Filter: party_role_code; Spalten:  statt company_claim_number; 3 statt 4 Spalten",,
 1.7b,B_ctx8b,A11,4,False,False,"SELECT DISTINCT Claim_Identifier FROM Claim
 WHERE Claim_Close_Date BETWEEN '2019-01-01' AND '2019-12-31'
 AND Company_Claim_Number IN (
@@ -448,7 +448,7 @@ JOIN
 JOIN 
     Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
 WHERE 
-    Claim.Claim_Status_Code = 'Open' AND Claim.Claim_Status_Code = 'Reopen'",wrong_join,wrong_join|missing_table|missing_code_filter|wrong_select_column|wrong_projection,"claim.claim_identifier=policy.policy_identifier; agreement_party_role.party_identifier=policy.policy_identifier; fehlt: claim_coverage,policy_coverage_detail; Code-Filter: party_role_code; Spalten:  statt company_claim_number; 3 statt 4 Spalten",,
+    Claim.Claim_Status_Code = 'Open' AND Claim.Claim_Status_Code = 'Reopen'",wrong_join,wrong_join|missing_table|missing_code_filter|wrong_select_column|wrong_projection,"agreement_party_role.party_identifier=policy.policy_identifier; claim.claim_identifier=policy.policy_identifier; fehlt: claim_coverage,policy_coverage_detail; Code-Filter: party_role_code; Spalten:  statt company_claim_number; 3 statt 4 Spalten",,
 1.7b,B_ctx8b,A22,5,False,False,"SELECT SUM(Policy_Amount) AS Total_Premiums
 FROM Premium
 JOIN Policy_Amount ON Premium.Policy_Amount_Identifier = Policy_Amount.Policy_Amount_Identifier",missing_table,missing_table|wrong_select_column|wrong_aggregation|wrong_projection,fehlt: policy; Spalten:  statt policy_number; 1 statt 2 Spalten,,
@@ -650,7 +650,7 @@ LEFT JOIN
 LEFT JOIN 
     Loss_Reserve lr ON c.Claim_Identifier = lr.Claim_Amount_Identifier
 GROUP BY 
-    c.Company_Claim_Number",wrong_join,wrong_join|missing_table|wrong_select_column|wrong_aggregation|wrong_projection,claim.claim_identifier=loss_payment.claim_amount_identifier; claim.claim_identifier=loss_reserve.claim_amount_identifier; fehlt: claim_amount; Spalten: claim_amount_identifier statt claim_amount; 3 statt 2 Spalten,,
+    c.Company_Claim_Number",wrong_join,wrong_join|missing_table|wrong_select_column|wrong_aggregation|wrong_projection,claim.claim_identifier=loss_reserve.claim_amount_identifier; claim.claim_identifier=loss_payment.claim_amount_identifier; fehlt: claim_amount; Spalten: claim_amount_identifier statt claim_amount; 3 statt 2 Spalten,,
 4b,C,A40,1,False,False,"SELECT 
     ca.Claim_Identifier,
     ca.Company_Claim_Number,
@@ -1126,7 +1126,7 @@ LEFT JOIN
 LEFT JOIN 
     Loss_Reserve lr ON c.Claim_Identifier = lr.Claim_Amount_Identifier
 GROUP BY 
-    c.Company_Claim_Number",wrong_join,wrong_join|missing_table|wrong_select_column|wrong_aggregation,claim.claim_identifier=loss_payment.claim_amount_identifier; claim.claim_identifier=loss_reserve.claim_amount_identifier; fehlt: claim_amount; Spalten: claim_amount_identifier statt claim_amount,,
+    c.Company_Claim_Number",wrong_join,wrong_join|missing_table|wrong_select_column|wrong_aggregation,claim.claim_identifier=loss_reserve.claim_amount_identifier; claim.claim_identifier=loss_payment.claim_amount_identifier; fehlt: claim_amount; Spalten: claim_amount_identifier statt claim_amount,,
 4b,B_ctx8b,A6,4,False,False,"SELECT Claim_Amount.Claim_Amount
 FROM Claim_Amount
 JOIN Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier",missing_table,missing_table|wrong_select_column|wrong_projection,fehlt: claim; Spalten:  statt company_claim_number; 1 statt 2 Spalten,,
@@ -1419,7 +1419,7 @@ FROM (
     GROUP BY pa.Policy_Identifier
 ) AS policy_losses
 JOIN Policy p ON policy_losses.Policy_Identifier = p.Policy_Identifier
-GROUP BY p.Policy_Number",wrong_join,wrong_join|missing_table|wrong_select_column|wrong_aggregation,"loss_reserve.claim_amount_identifier=policy_amount.policy_identifier; expense_reserve.claim_amount_identifier=policy_amount.policy_identifier; fehlt: claim,claim_coverage,policy_coverage_detail; Spalten: total_loss statt claim_amount",,
+GROUP BY p.Policy_Number",wrong_join,wrong_join|missing_table|wrong_select_column|wrong_aggregation,"expense_reserve.claim_amount_identifier=policy_amount.policy_identifier; loss_reserve.claim_amount_identifier=policy_amount.policy_identifier; fehlt: claim,claim_coverage,policy_coverage_detail; Spalten: total_loss statt claim_amount",,
 8b,A,A27,1,False,False,"SELECT 
     c.Company_Claim_Number,
     la.Claim_Amount AS Loss_Payment,
@@ -1697,7 +1697,7 @@ JOIN
 WHERE 
     Agreement_Party_Role.Party_Role_Code = 'AG'
 GROUP BY 
-    Agreement_Party_Role.Party_Identifier",wrong_join,wrong_join|missing_table,"claim_amount.claim_amount_identifier=policy_amount.policy_amount_identifier; agreement_party_role.party_identifier=policy.policy_identifier; fehlt: claim,claim_coverage,expense_payment,expense_reserve,loss_reserve,policy_coverage_detail",,
+    Agreement_Party_Role.Party_Identifier",wrong_join,wrong_join|missing_table,"agreement_party_role.party_identifier=policy.policy_identifier; claim_amount.claim_amount_identifier=policy_amount.policy_amount_identifier; fehlt: claim,claim_coverage,expense_payment,expense_reserve,loss_reserve,policy_coverage_detail",,
 8b,C,A17,1,False,False,"SELECT 
     Claim.Claim_Identifier,
     SUM(Claim_Amount.Claim_Amount) AS Total_Loss
@@ -2571,7 +2571,7 @@ JOIN
 JOIN 
     Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
 GROUP BY 
-    Agreement_Party_Role.Party_Identifier",wrong_join,wrong_join|missing_table|missing_code_filter,"claim_amount.claim_amount_identifier=policy_amount.policy_amount_identifier; agreement_party_role.party_identifier=policy.geographic_location_identifier; fehlt: claim,claim_coverage,expense_payment,expense_reserve,loss_reserve,policy_coverage_detail; Code-Filter: party_role_code",,
+    Agreement_Party_Role.Party_Identifier",wrong_join,wrong_join|missing_table|missing_code_filter,"agreement_party_role.party_identifier=policy.geographic_location_identifier; claim_amount.claim_amount_identifier=policy_amount.policy_amount_identifier; fehlt: claim,claim_coverage,expense_payment,expense_reserve,loss_reserve,policy_coverage_detail; Code-Filter: party_role_code",,
 8b,C,A24,3,False,False,"SELECT 
     Policy.Policy_Number,
     AVG(total_loss) AS average_loss
@@ -3158,7 +3158,7 @@ JOIN
 JOIN 
     Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
 GROUP BY 
-    Agreement_Party_Role.Party_Identifier",wrong_join,wrong_join|missing_table|missing_code_filter,"claim_amount.claim_amount_identifier=policy_amount.policy_amount_identifier; agreement_party_role.party_identifier=policy.policy_identifier; fehlt: claim,claim_coverage,expense_payment,expense_reserve,loss_reserve,policy_coverage_detail; Code-Filter: party_role_code",,
+    Agreement_Party_Role.Party_Identifier",wrong_join,wrong_join|missing_table|missing_code_filter,"agreement_party_role.party_identifier=policy.policy_identifier; claim_amount.claim_amount_identifier=policy_amount.policy_amount_identifier; fehlt: claim,claim_coverage,expense_payment,expense_reserve,loss_reserve,policy_coverage_detail; Code-Filter: party_role_code",,
 8b,C,A17,5,False,False,"SELECT 
     Claim.Claim_Identifier AS Claim_Number,
     SUM(Claim_Amount.Claim_Amount) AS Total_Loss
