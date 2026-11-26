@@ -269,7 +269,8 @@ def classify_wrong(sql, gold_sql, schema):
     bad = [pair for pair in join_pairs(p) if pair not in schema.joins]
     if bad:
         flags.append("wrong_join")
-        detail += ["=".join(f"{t}.{c}" for t, c in sorted(pr)) for pr in bad]
+        # sortiert, weil join_pairs() ein Set liefert (Reihenfolge sonst je Lauf zufällig)
+        detail += sorted("=".join(f"{t}.{c}" for t, c in sorted(pr)) for pr in bad)
 
     miss = tables(g) - tables(p)
     if miss:
