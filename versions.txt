@@ -2,3 +2,17 @@ Verwendete Datenbank: cwd-benchmark-data Commit 0b75eb62eaf7ea315a863cd7611ebc90
 SQLite-Version: 3.50.4
 SHA256 der Datenbank: D9835B2EF47F0B1E27A235892B471161428F9D3BA7BC64B5F50AE8FB33BEC52C
 SHA256 der erweiterten Datenbank: AB3AFE8FD7A47870FD6E8F23380B7B0790B68999A3C10772F5753C37B756B16B
+
+Software
+Betriebssystem: Windows 10 Pro 10.0.19045
+GPU: NVIDIA GeForce RTX 2080, Treiber 617.14
+Ollama: 0.40.14 (laut logs/ollama_serve.log)
+Python: 3.14.6
+Python-Pakete: siehe requirements.lock.txt (u. a. ollama 0.6.3, pandas 3.0.6, numpy 2.5.3, scipy 1.18.1, statsmodels 0.15.0, sqlglot 30.33.0, SQLAlchemy 2.1.6, rdflib 7.6.0, Faker 40.40.0, matplotlib 3.11.2, openpyxl 3.1.5)
+R: 4.6.2 (2026-10-29)
+R-Pakete: lme4 2.1.0, blme 1.0.8, emmeans 2.0.4
+
+Modelle (Ollama, Basismodelle der Modelfiles; Digest = SHA256 der Gewichtsdatei)
+qwen3:1.7b        Manifest 8f68893c685c  Gewichte sha256:3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6
+qwen3:4b-q4_K_M   Manifest 2506fc962873  Gewichte sha256:163553aea1b1de62de7c5eb2ef5afb756b4b3133308d9ae7e42e951d8d696ef5
+qwen3:8b          Manifest 500a1f067a9f  Gewichte sha256:a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f
