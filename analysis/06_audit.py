@@ -11,6 +11,8 @@ Mit Argument 'eval': den von Hand ausgefüllten Bogen auswerten
 
 Voraussetzung: 05_errors.py ist gelaufen (results/error_coding.csv existiert).
 Ein vorhandener Bogen wird nie überschrieben.
+Bei einer Variante (BA_VARIANT) werden Urteile aus results/audit.csv für identische Paare aus Frage
+und SQL-Text übernommen; nur die übrigen Zeilen sind noch von Hand zu bewerten.
 Die Fehlertypen werden nicht von Hand validiert; eine Spalte error_type_manual in einem
 älteren Bogen wird ignoriert.
 """
@@ -99,6 +101,21 @@ if len(sys.argv) == 1:
         .assign(audit_verdict="", audit_reason="", note="")
         .sort_values(["part", "condition", "qid", "model"])
     )[cols]
+    if C.VARIANT and (C.MAIN / "audit.csv").exists():
+        # Zeilenenden angleichen: Git (autocrlf) kann sie in den CSV-Dateien verändert haben
+        norm = lambda x: x.astype(str).str.replace("\r\n", "\n")
+        old = pd.read_csv(
+            C.MAIN / "audit.csv", dtype=str, keep_default_na=False, encoding="utf-8-sig"
+        )
+        old["key"] = list(zip(old.part, old.qid, norm(old.sql)))
+        old = old.drop_duplicates("key").set_index("key")
+        keys = pd.Series(list(zip(s.part, s.qid, norm(s.sql))), index=s.index)
+        for col in ["audit_verdict", "audit_reason", "note"]:
+            s[col] = keys.map(old[col]).fillna("")
+        print(
+            f"  Urteile aus results/audit.csv übernommen: {(s.audit_verdict != '').sum()} "
+            f"von {len(s)} Zeilen, offen: {(s.audit_verdict == '').sum()}"
+        )
     s.to_csv(AUDIT, index=False, encoding="utf-8-sig")
     print(
         f"  -> {AUDIT.relative_to(C.ROOT).as_posix()}: "

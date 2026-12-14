@@ -9,14 +9,18 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("BA_ROOT", Path(__file__).resolve().parents[1]))
 
-# Probelauf (run_all.ps1 -DryRun): liest results/dry_run.csv und schreibt alles nach results/dry_run/,
+# Variante (run_all.ps1 -Variant <name>): eigener Ordner results/<name>/ statt results/, z. B. "rel"
+# für die Sensitivitätsanalyse mit den wieder aufgenommenen Beziehungen. Leer = Hauptauswertung.
+VARIANT = os.environ.get("BA_VARIANT", "")
+MAIN = ROOT / "results"
+BASE = MAIN / VARIANT
+
+# Probelauf (run_all.ps1 -DryRun): liest dry_run.csv und schreibt alles nach dry_run/,
 # damit die echten Ergebnisse unberührt bleiben.
 DRY_RUN = os.environ.get("BA_DRY_RUN") == "1"
-OUT = ROOT / (
-    "results/dry_run" if DRY_RUN else "results"
-)  # Ausgaben außerhalb von tables/figures
+OUT = BASE / "dry_run" if DRY_RUN else BASE  # Ausgaben außerhalb von tables/figures
 
-RUNS_CSV = ROOT / ("results/dry_run.csv" if DRY_RUN else "results/runs.csv")
+RUNS_CSV = BASE / ("dry_run.csv" if DRY_RUN else "runs.csv")
 QUESTIONS_CSV = ROOT / "questions/questions.csv"
 OFFICIAL_DB = ROOT / "data/official.sqlite"  # Grundlage für single_value
 GPU_LOG = ROOT / "results/gpu_log.csv"

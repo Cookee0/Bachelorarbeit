@@ -40,10 +40,8 @@ OPTIONS = {
     "num_predict": NUM_PREDICT,
 }
 REFUSAL = "CANNOT_ANSWER"
-OUT = f"{ROOT}/results/runs.csv"
 
 # Dry run: small subset, separate output file, overwritten on every start.
-DRY_OUT = f"{ROOT}/results/dry_run.csv"
 DRY_RUNS = [1]
 DRY_QUESTIONS = 5
 
@@ -80,15 +78,28 @@ TASK = read(f"{ROOT}/prompts/task.txt")
 DDL = read(BENCH / "DDL/ACME_small.ddl")
 
 
-def build_context(source, level):
+def results_dir(variant):
+    # Main run: results/, variant (e.g. "rel"): results/<variant>/
+    return f"{ROOT}/results/{variant}" if variant else f"{ROOT}/results"
+
+
+def read_checked(source, name, variant):
+    # A variant only stores the files it changes (checked_<variant>/); everything else comes from checked/.
+    changed = Path(f"{ROOT}/context/{source}/checked_{variant}/{name}")
+    if variant and changed.exists():
+        return read(changed)
+    return read(f"{ROOT}/context/{source}/checked/{name}")
+
+
+def build_context(source, level, variant=""):
     # A = schema, B = + column descriptions, C = + semantic model.
     # XML-style tags instead of markdown headings, because B_checked.md has its own "## <table>" headings.
     parts = [f"<schema>\n{DDL.strip()}\n</schema>"]
     if level in ("B", "C"):
-        text = read(f"{ROOT}/context/{source}/checked/B_checked.md")
+        text = read_checked(source, "B_checked.md", variant)
         parts.append(f"<column_descriptions>\n{text.strip()}\n</column_descriptions>")
     if level == "C":
-        text = read(f"{ROOT}/context/{source}/checked/C_checked.yaml")
+        text = read_checked(source, "C_checked.yaml", variant)
         parts.append(f"<semantic_model>\n{text.strip()}\n</semantic_model>")
     return "\n\n".join(parts)
 
@@ -151,8 +162,11 @@ def load_done(path):
         }
 
 
-def main(dry_run=False, resume=False):
-    out = DRY_OUT if dry_run else OUT
+def main(dry_run=False, resume=False, variant=""):
+    if variant and not list(Path(ROOT, "context").glob(f"*/checked_{variant}")):
+        raise SystemExit(f"Unknown variant: no context/*/checked_{variant}/ folder")
+    os.makedirs(results_dir(variant), exist_ok=True)
+    out = f"{results_dir(variant)}/{'dry_run' if dry_run else 'runs'}.csv"
     runs = DRY_RUNS if dry_run else RUNS
 
     with open(f"{ROOT}/questions/questions.csv", encoding="utf-8") as f:
@@ -192,7 +206,7 @@ def main(dry_run=False, resume=False):
                     if source == model:
                         continue
                     context_source = source or model
-                    context = build_context(context_source, level)
+                    context = build_context(context_source, level, variant)
 
                     for q in questions:
                         if (model, condition, q["ID"], str(run)) in done:
@@ -259,7 +273,12 @@ if __name__ == "__main__":
         action="store_true",
         help="continue an interrupted run instead of starting a fresh runs.csv",
     )
+    parser.add_argument(
+        "--variant",
+        default="",
+        help="use context/*/checked_<variant>/ where present and write to results/<variant>/",
+    )
     args = parser.parse_args()
-    main(dry_run=args.dry_run, resume=args.resume)
+    main(dry_run=args.dry_run, resume=args.resume, variant=args.variant)
     if args.dry_run:
-        summarize(DRY_OUT)
+        summarize(f"{results_dir(args.variant)}/dry_run.csv")

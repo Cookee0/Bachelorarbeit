@@ -9,14 +9,17 @@ default_root <- if (length(script_arg)) {
   dirname(dirname(normalizePath(sub("^--file=", "", script_arg[1]))))
 } else getwd()
 ROOT <- Sys.getenv("BA_ROOT", default_root)
-# Probelauf (run_all.ps1 -DryRun): dry_run.csv lesen, nach results/dry_run/tables schreiben
+# Variante (run_all.ps1 -Variant <name>): results/<name>/ statt results/
+VARIANT <- Sys.getenv("BA_VARIANT")
+BASE <- if (nzchar(VARIANT)) file.path(ROOT, "results", VARIANT) else file.path(ROOT, "results")
+# Probelauf (run_all.ps1 -DryRun): dry_run.csv lesen, nach dry_run/tables schreiben
 DRY  <- Sys.getenv("BA_DRY_RUN") == "1"
-OUT  <- file.path(ROOT, if (DRY) "results/dry_run/tables" else "results/tables")
+OUT  <- file.path(BASE, if (DRY) "dry_run/tables" else "tables")
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 log_lines <- c()
 say <- function(...) { s <- paste0(...); message(s); log_lines <<- c(log_lines, s) }
 
-d <- read.csv(file.path(ROOT, if (DRY) "results/dry_run.csv" else "results/runs.csv"),
+d <- read.csv(file.path(BASE, if (DRY) "dry_run.csv" else "runs.csv"),
               colClasses = c(qid = "character"))
 d$model <- tolower(d$model)
 a <- subset(d, answerable == 1)

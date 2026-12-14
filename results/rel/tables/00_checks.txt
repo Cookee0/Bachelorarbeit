@@ -1,0 +1,38 @@
+Zeilen: 3900 (erwartet 3900)
+Doppelte Antworten (Modell, Bedingung, Frage, Lauf): 0
+
+Antworten je Modell × Bedingung (erwartet je 300 = 60 Fragen × 5 Läufe; 8B hat keine *_ctx8b-Zeilen, seine B/C zählen als gemeinsamer Kontext):
+condition      A      B  B_ctx8b      C  C_ctx8b
+model                                           
+1.7b       300.0  300.0    300.0  300.0    300.0
+4b         300.0  300.0    300.0  300.0    300.0
+8b         300.0  300.0      NaN  300.0      NaN
+
+Unbekannte Kategorien: -
+Zeilen ohne Treffer in questions.csv oder mit abweichendem 'answerable': 0
+Beantwortbare Zeilen ohne Quadrant: 0
+Zeilen mit truncation_risk: 0
+Größter Prompt: 4496 Tokens (num_ctx 8192)
+Verschiedene 'tag' je Modell: {'1.7b': 1, '4b': 1, '8b': 1}
+Verschiedene 'digest' je Modell: {'1.7b': 1, '4b': 1, '8b': 1}
+Zeitraum: 2026-12-12T12:27:10.516711 bis 2026-12-12T13:59:42.552334
+
+Kategorien je Modell × Bedingung (alle 60 Fragen):
+category         correct  error  refusal  wrong
+model condition                                
+1.7b  A               15    158       96     31
+      B               11    182       78     29
+      B_ctx8b         11    153       84     52
+      C               20    153       93     34
+      C_ctx8b         15    129      109     47
+4b    A               24    124      140     12
+      B               25    115      125     35
+      B_ctx8b         30    110      110     50
+      C               25    125      103     47
+      C_ctx8b         15    102      108     75
+8b    A               29    130       31    110
+      B               30     99       70    101
+      C               35     81       58    126
+
+PROBLEME:
+keine

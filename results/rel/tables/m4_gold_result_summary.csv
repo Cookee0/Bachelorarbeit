@@ -1,0 +1,3 @@
+db,gold_queries,result_0_rows,result_1_row,result_2_rows,result_3plus_rows,median_rows
+official,44,0,15,26,3,2.0
+extended,44,0,3,0,41,171.0

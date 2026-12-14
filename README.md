@@ -21,6 +21,7 @@ benchmark/Bachelorarbeit/   Offizielle Benchmark-Daten (DDL, CSVs, Ontologie)
 context/                    Erzeugter und geprüfter Kontext je Modell + Prüfprotokolle
   {modell}/raw/             Rohausgabe des Modells (wird nie bearbeitet)
   {modell}/checked/         Manuell geprüfte Fassung (wird im Harness verwendet)
+  {modell}/checked_rel/     Geänderte Fassung für die Sensitivitätsanalyse (siehe 4.4)
   {modell}/*_review.csv     Prüfprotokoll je Artefakt
 data/                       SQLite-Datenbanken (nicht im Repository, siehe unten)
 docs/Pruefanweisung.md      Regeln für die manuelle Prüfung des Kontexts
@@ -28,7 +29,8 @@ logs/                       GPU- und Ollama-Logs der Läufe
 modelfiles/                 Ollama-Modelfiles (Temp0 = Kontexterzeugung, Temp0.7 = Benchmark)
 prompts/                    System-Prompt, Aufgaben-Prompt, Prompts zur Kontexterzeugung
 questions/questions.csv     Fragen, Gold-SQL, Beantwortbarkeit
-results/                    Ergebnisse (runs.csv, dry_run.csv)
+results/                    Ergebnisse der Hauptauswertung (runs.csv, dry_run.csv, tables/, figures/)
+results/rel/                Ergebnisse der Sensitivitätsanalyse (gleicher Aufbau)
 src/                        Alle Skripte
 versions.txt                Commit der Benchmark-Daten, SQLite-Version, SHA256 der Datenbanken
 ```
@@ -255,3 +257,27 @@ Die Bewertung passiert direkt im Harness (`src/scoring.py`):
 Die wichtigsten Spalten in `runs.csv`: `model`, `condition`, `qid`, `run`, `category`,
 `correct_official`, `correct_extended`, `sql` (extrahiertes SQL) und `raw` (vollständige Modellantwort).
 Außerdem werden Tokens, Laufzeit und der Digest des Modells festgehalten.
+
+### 4.4 Sensitivitätsanalyse `rel`
+
+Bei der Prüfung von Artefakt C wurden für 4B und 8B vier Beziehungen gelöscht (`Loss_Payment`,
+`Loss_Reserve`, `Expense_Payment` und `Expense_Reserve` zu `Claim_Amount`). Die Variante `rel` nimmt
+sie wieder auf. Alles andere ist unverändert, betroffen sind also nur C (4B, 8B) und C_ctx8b (1.7B, 4B).
+Die Hauptauswertung bleibt der Lauf mit `checked/`.
+
+```powershell
+python src/harness.py --variant rel      # checked_rel/ statt checked/, schreibt nach results/rel/
+.\analysis\run_all.ps1                   # Hauptauswertung -> results/
+.\analysis\run_all.ps1 -Variant rel      # Sensitivitätsanalyse -> results/rel/
+```
+
+Der Korrekturaufwand (`effort.csv`) wird für die Variante nicht berechnet, weil die Prüfprotokolle
+nur `checked/` beschreiben. Das Scorer-Audit läuft separat und übernimmt vorhandene Urteile aus
+`results/audit.csv`:
+
+```powershell
+$env:BA_VARIANT = "rel"
+python analysis/06_audit.py              # Bogen ziehen -> results/rel/audit.csv
+python analysis/06_audit.py eval         # nach dem Ausfüllen
+Remove-Item Env:\BA_VARIANT
+```

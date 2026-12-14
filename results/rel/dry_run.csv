@@ -1,0 +1,1513 @@
+timestamp,model,tag,digest,condition,context_source,qid,answerable,run,seed,prompt_tokens,output_tokens,latency_s,truncation_risk,done_reason,category,correct_official,correct_extended,sql,raw
+2026-12-12T12:21:38.797770,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,A,1.7b,A0,1,1,1,1623,100,0.835,False,stop,error,,,"SELECT 
+    P.Policy_Number,
+    COUNT(*) AS Number_of_Claims,
+    AVG(LP.Claim_Amount) AS Average_Loss
+FROM Policy_Payment LP
+JOIN Policy_Payment LP2 ON LP.Claim_Amount_Identifier = LP2.Claim_Amount_Identifier
+JOIN Policy P ON LP.Claim_Amount_Identifier = P.Claim_Amount_Identifier
+GROUP BY P.Policy_Number
+ORDER BY P.Policy_Number","```sql
+SELECT 
+    P.Policy_Number,
+    COUNT(*) AS Number_of_Claims,
+    AVG(LP.Claim_Amount) AS Average_Loss
+FROM Policy_Payment LP
+JOIN Policy_Payment LP2 ON LP.Claim_Amount_Identifier = LP2.Claim_Amount_Identifier
+JOIN Policy P ON LP.Claim_Amount_Identifier = P.Claim_Amount_Identifier
+GROUP BY P.Policy_Number
+ORDER BY P.Policy_Number;
+```"
+2026-12-12T12:21:39.826787,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,A,1.7b,A1,1,1,1,1618,172,1.027,False,stop,error,,,"SELECT SUM(Loss_Payment.Claim_Amount) + SUM(Loss_Reserve.Claim_Amount) + SUM(Expense_Payment.Claim_Amount) + SUM(Expense_Reserve.Claim_Amount) AS Total_Loss
+FROM Loss_Payment
+JOIN Loss_Reserve ON Loss_Payment.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN Expense_Payment ON Expense_Payment.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN Expense_Reserve ON Expense_Reserve.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+WHERE Loss_Payment.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+AND Expense_Payment.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier","SELECT SUM(Loss_Payment.Claim_Amount) + SUM(Loss_Reserve.Claim_Amount) + SUM(Expense_Payment.Claim_Amount) + SUM(Expense_Reserve.Claim_Amount) AS Total_Loss
+FROM Loss_Payment
+JOIN Loss_Reserve ON Loss_Payment.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN Expense_Payment ON Expense_Payment.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN Expense_Reserve ON Expense_Reserve.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+WHERE Loss_Payment.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+AND Expense_Payment.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier;"
+2026-12-12T12:21:40.759999,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,A,1.7b,A2,1,1,1,1600,155,0.932,False,stop,error,,,"SELECT Policy.Policy_Identifier, Party.Party_Identifier, Policy.Policy_Number, Policy.Status_Code, Policy.Geographic_Location_Identifier, Policy_Coverage_Detail.Policy_Coverage_Detail_Identifier, Policy_Coverage_Detail.Effective_Date, Policy_Coverage_Detail.Coverage_Identifier, Policy_Coverage_Detail.Coverage_Description, Policy_Coverage_Detail.Coverage_Part_Code, Policy_Coverage_Detail.Coverage_Inclusion_Exclusion_Code, Policy_Coverage_Detail.Expiration_Date
+FROM Policy
+JOIN Policy_Coverage_Detail ON Policy.Policy_Identifier = Policy_Coverage_Detail.Policy_Identifier
+JOIN Party ON Party.Party_Identifier = Policy.Policy_Holder_Identifier","```sql
+SELECT Policy.Policy_Identifier, Party.Party_Identifier, Policy.Policy_Number, Policy.Status_Code, Policy.Geographic_Location_Identifier, Policy_Coverage_Detail.Policy_Coverage_Detail_Identifier, Policy_Coverage_Detail.Effective_Date, Policy_Coverage_Detail.Coverage_Identifier, Policy_Coverage_Detail.Coverage_Description, Policy_Coverage_Detail.Coverage_Part_Code, Policy_Coverage_Detail.Coverage_Inclusion_Exclusion_Code, Policy_Coverage_Detail.Expiration_Date
+FROM Policy
+JOIN Policy_Coverage_Detail ON Policy.Policy_Identifier = Policy_Coverage_Detail.Policy_Identifier
+JOIN Party ON Party.Party_Identifier = Policy.Policy_Holder_Identifier
+```"
+2026-12-12T12:21:53.843066,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,A,1.7b,A3,1,1,1,1599,2048,13.079,False,length,error,,,"```sql
+SELECT COUNT(*) FROM Claim WHERE Claim_Identifier IN (
+    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (","```sql
+SELECT COUNT(*) FROM Claim WHERE Claim_Identifier IN (
+    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                SELECT Claim_Identifier FROM Claim WHERE Claim_Identifier IN (
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "
+2026-12-12T12:21:54.018652,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,A,1.7b,A4,1,1,1,1602,5,0.17,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:21:56.074385,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,B,1.7b,A0,1,1,1,3636,263,2.046,False,stop,error,,,"SELECT
+    Policy_Number,
+    COUNT(*) AS Number_of_Claims,
+    AVG(COALESCE(Loss_Payment.Claim_Amount, 0) + COALESCE(Loss_Reserve.Claim_Amount, 0) + COALESCE(Expense_Payment.Claim_Amount, 0) + COALESCE(Expense_Reserve.Claim_Amount, 0)) AS Average_Loss
+FROM Policy
+JOIN Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN Claim_Coverage ON Claim_Coverage.Claim_Identifier = Policy.Claim_Identifier
+JOIN Claim_Amount ON Claim_Amount.Claim_Identifier = Claim_Coverage.Claim_Identifier
+JOIN Loss_Payment ON Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Loss_Reserve ON Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Payment ON Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Reserve ON Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+GROUP BY Policy.Policy_Number","```sql
+SELECT
+    Policy_Number,
+    COUNT(*) AS Number_of_Claims,
+    AVG(COALESCE(Loss_Payment.Claim_Amount, 0) + COALESCE(Loss_Reserve.Claim_Amount, 0) + COALESCE(Expense_Payment.Claim_Amount, 0) + COALESCE(Expense_Reserve.Claim_Amount, 0)) AS Average_Loss
+FROM Policy
+JOIN Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN Claim_Coverage ON Claim_Coverage.Claim_Identifier = Policy.Claim_Identifier
+JOIN Claim_Amount ON Claim_Amount.Claim_Identifier = Claim_Coverage.Claim_Identifier
+JOIN Loss_Payment ON Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Loss_Reserve ON Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Payment ON Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Reserve ON Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+GROUP BY Policy.Policy_Number;
+```"
+2026-12-12T12:21:57.739965,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,B,1.7b,A1,1,1,1,3631,245,1.664,False,stop,error,,,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(LP.Claim_Amount) AS Total_Loss_Payment,
+    SUM(LR.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(EP.Claim_Amount) AS Total_Expense_Payment,
+    SUM(ER.Claim_Amount) AS Total_Expense_Reserve
+FROM Claim_Coverage cc
+JOIN Claim_Claim ON cc.Claim_Identifier = Claim_Claim.Claim_Identifier
+JOIN Loss_Payment LP ON cc.Claim_Identifier = LP.Claim_Identifier
+JOIN Loss_Reserve LR ON cc.Claim_Identifier = LR.Claim_Identifier
+JOIN Expense_Payment EP ON cc.Claim_Identifier = EP.Claim_Identifier
+JOIN Expense_Reserve ER ON cc.Claim_Identifier = ER.Claim_Identifier
+JOIN Catastrophe c ON cc.Catastrophe_Identifier = c.Catastrophe_Identifier
+JOIN Policy p ON cc.Policy_Coverage_Detail_Identifier = p.Policy_Coverage_Detail_Identifier
+GROUP BY c.Catastrophe_Identifier, p.Policy_Number","```sql
+SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(LP.Claim_Amount) AS Total_Loss_Payment,
+    SUM(LR.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(EP.Claim_Amount) AS Total_Expense_Payment,
+    SUM(ER.Claim_Amount) AS Total_Expense_Reserve
+FROM Claim_Coverage cc
+JOIN Claim_Claim ON cc.Claim_Identifier = Claim_Claim.Claim_Identifier
+JOIN Loss_Payment LP ON cc.Claim_Identifier = LP.Claim_Identifier
+JOIN Loss_Reserve LR ON cc.Claim_Identifier = LR.Claim_Identifier
+JOIN Expense_Payment EP ON cc.Claim_Identifier = EP.Claim_Identifier
+JOIN Expense_Reserve ER ON cc.Claim_Identifier = ER.Claim_Identifier
+JOIN Catastrophe c ON cc.Catastrophe_Identifier = c.Catastrophe_Identifier
+JOIN Policy p ON cc.Policy_Coverage_Detail_Identifier = p.Policy_Coverage_Detail_Identifier
+GROUP BY c.Catastrophe_Identifier, p.Policy_Number;
+```"
+2026-12-12T12:21:58.415206,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,B,1.7b,A2,1,1,1,3613,97,0.673,False,stop,error,,,"SELECT Policy.Policy_Identifier, Policy.Policy_Number, Party.Party_Identifier, Agreement_Party_Role.Party_Role_Code, Agreement_Party_Role.Effective_Date, Agreement_Party_Role.Expiration_Date
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+JOIN Party ON Agreement_Party_Role.Party_Identifier = Party.Party_Identifier","```sql
+SELECT Policy.Policy_Identifier, Policy.Policy_Number, Party.Party_Identifier, Agreement_Party_Role.Party_Role_Code, Agreement_Party_Role.Effective_Date, Agreement_Party_Role.Expiration_Date
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+JOIN Party ON Agreement_Party_Role.Party_Identifier = Party.Party_Identifier;
+```"
+2026-12-12T12:21:58.622738,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,B,1.7b,A3,1,1,1,3612,25,0.206,False,stop,error,,,"SELECT COUNT(*) 
+FROM Claim 
+WHERE Policy_Identifier = (SELECT Policy_Identifier FROM Policy)","```sql
+SELECT COUNT(*) 
+FROM Claim 
+WHERE Policy_Identifier = (SELECT Policy_Identifier FROM Policy);
+```"
+2026-12-12T12:21:58.918989,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,B,1.7b,A4,1,1,1,3615,39,0.294,False,stop,error,,,"SELECT AVG(DATEDIFF(Claim_Close_Date, Claim_Open_Date)) AS average_time_to_settle
+FROM Claim
+WHERE Policy_Identifier = 'YOUR_POLICY_NUMBER'","```sql
+SELECT AVG(DATEDIFF(Claim_Close_Date, Claim_Open_Date)) AS average_time_to_settle
+FROM Claim
+WHERE Policy_Identifier = 'YOUR_POLICY_NUMBER';
+```"
+2026-12-12T12:22:00.629188,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,C,1.7b,A0,1,1,1,4339,226,1.7,False,stop,error,,,"SELECT
+    Policy.Number,
+    COUNT(*) AS Number_of_Claims,
+    AVG(Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS Average_Loss
+FROM Policy
+JOIN Claim_Coverage ON Policy.Policy_Identifier = Claim_Coverage.Policy_Identifier
+JOIN Claim_Amount ON Claim_Coverage.Policy_Coverage_Detail_Identifier = Claim_Amount.Policy_Coverage_Detail_Identifier
+JOIN Loss_Payment ON Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Loss_Reserve ON Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Payment ON Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Reserve ON Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+WHERE Policy.Number IS NOT NULL
+GROUP BY Policy.Number","```sql
+SELECT
+    Policy.Number,
+    COUNT(*) AS Number_of_Claims,
+    AVG(Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS Average_Loss
+FROM Policy
+JOIN Claim_Coverage ON Policy.Policy_Identifier = Claim_Coverage.Policy_Identifier
+JOIN Claim_Amount ON Claim_Coverage.Policy_Coverage_Detail_Identifier = Claim_Amount.Policy_Coverage_Detail_Identifier
+JOIN Loss_Payment ON Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Loss_Reserve ON Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Payment ON Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Reserve ON Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+WHERE Policy.Number IS NOT NULL
+GROUP BY Policy.Number;
+```"
+2026-12-12T12:22:02.283032,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,C,1.7b,A1,1,1,1,4334,239,1.653,False,stop,error,,,"SELECT 
+    c.Catastrophe_Identifier,
+    SUM(LP.Claim_Amount) AS Loss_Payment_Total,
+    SUM(LR.Claim_Amount) AS Loss_Reserve_Total,
+    SUM(EP.Claim_Amount) AS Expense_Payment_Total,
+    SUM(ER.Claim_Amount) AS Expense_Reserve_Total,
+    SUM(LP.Claim_Amount + LR.Claim_Amount + EP.Claim_Amount + ER.Claim_Amount) AS Total_Loss
+FROM Claim_Coverage c
+JOIN Claim_Amount LA ON c.Policy_Coverage_Detail_Identifier = LA.Policy_Coverage_Detail_Identifier
+JOIN Loss_Payment LP ON LA.Claim_Amount_Identifier = LP.Claim_Amount_Identifier
+JOIN Loss_Reserve LR ON LA.Claim_Amount_Identifier = LR.Claim_Amount_Identifier
+JOIN Expense_Payment EP ON LA.Claim_Amount_Identifier = EP.Claim_Amount_Identifier
+JOIN Expense_Reserve ER ON LA.Claim_Amount_Identifier = ER.Claim_Amount_Identifier
+GROUP BY c.Catastrophe_Identifier","```sql
+SELECT 
+    c.Catastrophe_Identifier,
+    SUM(LP.Claim_Amount) AS Loss_Payment_Total,
+    SUM(LR.Claim_Amount) AS Loss_Reserve_Total,
+    SUM(EP.Claim_Amount) AS Expense_Payment_Total,
+    SUM(ER.Claim_Amount) AS Expense_Reserve_Total,
+    SUM(LP.Claim_Amount + LR.Claim_Amount + EP.Claim_Amount + ER.Claim_Amount) AS Total_Loss
+FROM Claim_Coverage c
+JOIN Claim_Amount LA ON c.Policy_Coverage_Detail_Identifier = LA.Policy_Coverage_Detail_Identifier
+JOIN Loss_Payment LP ON LA.Claim_Amount_Identifier = LP.Claim_Amount_Identifier
+JOIN Loss_Reserve LR ON LA.Claim_Amount_Identifier = LR.Claim_Amount_Identifier
+JOIN Expense_Payment EP ON LA.Claim_Amount_Identifier = EP.Claim_Amount_Identifier
+JOIN Expense_Reserve ER ON LA.Claim_Amount_Identifier = ER.Claim_Amount_Identifier
+GROUP BY c.Catastrophe_Identifier;
+```"
+2026-12-12T12:22:02.763355,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,C,1.7b,A2,1,1,1,4316,63,0.479,False,stop,error,,,"SELECT Policy.Policy_Identifier, Party.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Policy_Identifier
+JOIN Party ON Agreement_Party_Role.Party_Identifier = Party.Party_Identifier","```sql
+SELECT Policy.Policy_Identifier, Party.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Policy_Identifier
+JOIN Party ON Agreement_Party_Role.Party_Identifier = Party.Party_Identifier
+```"
+2026-12-12T12:22:02.884988,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,C,1.7b,A3,1,1,1,4315,11,0.119,False,stop,wrong,False,False,SELECT COUNT(*) FROM Claim,"```sql
+SELECT COUNT(*) FROM Claim;
+```"
+2026-12-12T12:22:02.965109,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,C,1.7b,A4,1,1,1,4318,5,0.079,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:04.954705,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,B_ctx8b,8b,A0,1,1,1,2950,254,1.98,False,stop,error,,,"SELECT 
+    Policy_Number,
+    COUNT(*) AS Number_of_Claims,
+    AVG(Claim_Reported_Date) AS Average_Loss_Reported_Date,
+    SUM(Loss_Payment.Claim_Amount_Identifier) + SUM(Loss_Reserve.Claim_Amount_Identifier) + SUM(Expense_Payment.Claim_Amount_Identifier) + SUM(Expense_Reserve.Claim_Amount_Identifier) AS Total_Loss
+FROM Policy
+JOIN Claim_Coverage ON Policy.Policy_Identifier = Claim_Coverage.Policy_Identifier
+JOIN Claim_Amount ON Claim_Coverage.Policy_Coverage_Detail_Identifier = Claim_Amount.Policy_Coverage_Detail_Identifier
+JOIN Loss_Payment ON Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Loss_Reserve ON Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Payment ON Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Reserve ON Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+GROUP BY Policy.Policy_Number","```sql
+SELECT 
+    Policy_Number,
+    COUNT(*) AS Number_of_Claims,
+    AVG(Claim_Reported_Date) AS Average_Loss_Reported_Date,
+    SUM(Loss_Payment.Claim_Amount_Identifier) + SUM(Loss_Reserve.Claim_Amount_Identifier) + SUM(Expense_Payment.Claim_Amount_Identifier) + SUM(Expense_Reserve.Claim_Amount_Identifier) AS Total_Loss
+FROM Policy
+JOIN Claim_Coverage ON Policy.Policy_Identifier = Claim_Coverage.Policy_Identifier
+JOIN Claim_Amount ON Claim_Coverage.Policy_Coverage_Detail_Identifier = Claim_Amount.Policy_Coverage_Detail_Identifier
+JOIN Loss_Payment ON Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Loss_Reserve ON Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Payment ON Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN Expense_Reserve ON Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+GROUP BY Policy.Policy_Number;
+```"
+2026-12-12T12:22:06.780243,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,B_ctx8b,8b,A1,1,1,1,2945,275,1.824,False,stop,error,,,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(LP.Claim_Amount) AS Total_Loss,
+    SUM(LR.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(EP.Claim_Amount) AS Total_Expense_Payment,
+    SUM(ER.Claim_Amount) AS Total_Expense_Reserve
+FROM Claim_Coverage cc
+JOIN Claim_Coverage_Detail cd ON cc.Policy_Coverage_Detail_Identifier = cd.Policy_Coverage_Detail_Identifier
+JOIN Loss_Payment LP ON cd.Claim_Amount_Identifier = LP.Claim_Amount_Identifier
+JOIN Loss_Reserve LR ON cd.Claim_Amount_Identifier = LR.Claim_Amount_Identifier
+JOIN Expense_Payment EP ON cd.Claim_Amount_Identifier = EP.Claim_Amount_Identifier
+JOIN Expense_Reserve ER ON cd.Claim_Amount_Identifier = ER.Claim_Amount_Identifier
+JOIN Claim ON cc.Claim_Identifier = Claim.Claim_Identifier
+JOIN Catastrophe c ON Claim.Catastrophe_Identifier = c.Catastrophe_Identifier
+JOIN Policy p ON Claim.Policy_Identifier = p.Policy_Identifier
+GROUP BY c.Catastrophe_Identifier, p.Policy_Number","```sql
+SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(LP.Claim_Amount) AS Total_Loss,
+    SUM(LR.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(EP.Claim_Amount) AS Total_Expense_Payment,
+    SUM(ER.Claim_Amount) AS Total_Expense_Reserve
+FROM Claim_Coverage cc
+JOIN Claim_Coverage_Detail cd ON cc.Policy_Coverage_Detail_Identifier = cd.Policy_Coverage_Detail_Identifier
+JOIN Loss_Payment LP ON cd.Claim_Amount_Identifier = LP.Claim_Amount_Identifier
+JOIN Loss_Reserve LR ON cd.Claim_Amount_Identifier = LR.Claim_Amount_Identifier
+JOIN Expense_Payment EP ON cd.Claim_Amount_Identifier = EP.Claim_Amount_Identifier
+JOIN Expense_Reserve ER ON cd.Claim_Amount_Identifier = ER.Claim_Amount_Identifier
+JOIN Claim ON cc.Claim_Identifier = Claim.Claim_Identifier
+JOIN Catastrophe c ON Claim.Catastrophe_Identifier = c.Catastrophe_Identifier
+JOIN Policy p ON Claim.Policy_Identifier = p.Policy_Identifier
+GROUP BY c.Catastrophe_Identifier, p.Policy_Number;
+```"
+2026-12-12T12:22:07.382348,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,B_ctx8b,8b,A2,1,1,1,2927,89,0.601,False,stop,error,,,"SELECT Policy.Policy_Identifier, Party.Party_Identifier, Policy.Policy_Number, Policy.Effective_Date, Policy.Expiration_Date, Policy.Status_Code, Policy.Geographic_Location_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+JOIN Party ON Agreement_Party_Role.Party_Identifier = Party.Party_Identifier","```sql
+SELECT Policy.Policy_Identifier, Party.Party_Identifier, Policy.Policy_Number, Policy.Effective_Date, Policy.Expiration_Date, Policy.Status_Code, Policy.Geographic_Location_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+JOIN Party ON Agreement_Party_Role.Party_Identifier = Party.Party_Identifier;
+```"
+2026-12-12T12:22:07.494778,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,B_ctx8b,8b,A3,1,1,1,2926,11,0.109,False,stop,wrong,False,False,SELECT COUNT(*) FROM Claim,"```sql
+SELECT COUNT(*) FROM Claim;
+```"
+2026-12-12T12:22:07.563187,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,B_ctx8b,8b,A4,1,1,1,2929,5,0.067,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:08.498483,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,C_ctx8b,8b,A0,1,1,1,4484,98,0.927,False,stop,wrong,False,False,"SELECT
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    AVG(Claim_Amount.Claim_Amount) AS Average_Loss
+FROM
+    Policy
+JOIN
+    Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier
+JOIN
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+GROUP BY
+    Policy.Policy_Number","```sql
+SELECT
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    AVG(Claim_Amount.Claim_Amount) AS Average_Loss
+FROM
+    Policy
+JOIN
+    Claim ON Policy.Policy_Identifier = Claim.Claim_Identifier
+JOIN
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+GROUP BY
+    Policy.Policy_Number;
+```"
+2026-12-12T12:22:10.217437,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,C_ctx8b,8b,A1,1,1,1,4479,245,1.717,False,stop,error,,,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Identifier,
+    SUM(lp.Claim_Amount) AS total_loss_payments,
+    SUM(lr.Claim_Amount) AS total_loss_reserves,
+    SUM(ep.Claim_Amount) AS total_expense_payments,
+    SUM(er.Claim_Amount) AS total_expense_reserves
+FROM Claim c
+JOIN Claim_Amount cl ON c.Claim_Identifier = cl.Claim_Identifier
+JOIN Loss_Payment lp ON cl.Claim_Amount_Identifier = lp.Claim_Amount_Identifier
+JOIN Loss_Reserve lr ON cl.Claim_Amount_Identifier = lr.Claim_Amount_Identifier
+JOIN Expense_Payment ep ON cl.Claim_Amount_Identifier = ep.Claim_Amount_Identifier
+JOIN Expense_Reserve er ON cl.Claim_Amount_Identifier = er.Claim_Amount_Identifier
+JOIN Catastrophe catt ON c.Catastrophe_Identifier = catt.Catastrophe_Identifier
+JOIN Policy p ON cl.Policy_Identifier = p.Policy_Identifier
+GROUP BY c.Catastrophe_Identifier, p.Policy_Identifier","```sql
+SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Identifier,
+    SUM(lp.Claim_Amount) AS total_loss_payments,
+    SUM(lr.Claim_Amount) AS total_loss_reserves,
+    SUM(ep.Claim_Amount) AS total_expense_payments,
+    SUM(er.Claim_Amount) AS total_expense_reserves
+FROM Claim c
+JOIN Claim_Amount cl ON c.Claim_Identifier = cl.Claim_Identifier
+JOIN Loss_Payment lp ON cl.Claim_Amount_Identifier = lp.Claim_Amount_Identifier
+JOIN Loss_Reserve lr ON cl.Claim_Amount_Identifier = lr.Claim_Amount_Identifier
+JOIN Expense_Payment ep ON cl.Claim_Amount_Identifier = ep.Claim_Amount_Identifier
+JOIN Expense_Reserve er ON cl.Claim_Amount_Identifier = er.Claim_Amount_Identifier
+JOIN Catastrophe catt ON c.Catastrophe_Identifier = catt.Catastrophe_Identifier
+JOIN Policy p ON cl.Policy_Identifier = p.Policy_Identifier
+GROUP BY c.Catastrophe_Identifier, p.Policy_Identifier;
+```"
+2026-12-12T12:22:10.615008,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,C_ctx8b,8b,A2,1,1,1,4461,53,0.396,False,stop,error,,,"SELECT Policy.Policy_Identifier, Policy.Policy_Number, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Policy_Identifier","```sql
+SELECT Policy.Policy_Identifier, Policy.Policy_Number, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Policy_Identifier
+```"
+2026-12-12T12:22:10.692277,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,C_ctx8b,8b,A3,1,1,1,4460,5,0.076,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:10.771604,1.7b,qwen3:1.7b-8k-nothink-recommended,12d803ee47d270ec23d2dae44733af0b504a410e5b93d222e285587b89693fd0,C_ctx8b,8b,A4,1,1,1,4463,5,0.078,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:17.414325,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,A,4b,A0,1,1,1,1623,262,3.287,False,stop,error,,,"SELECT Policy_Policy_Number, AVG(Loss_Payment_Amount + Loss_Reserve_Amount + Expense_Payment_Amount + Expense_Reserve_Amount) AS Average_Loss, COUNT(Claim_Identifier) AS Number_of_Claims
+FROM (
+    SELECT 
+        Policy.Policy_Number AS Policy_Policy_Number,
+        Claim_Amount_Identifier,
+        (SELECT Claim_Amount FROM Loss_Payment WHERE Claim_Amount_Identifier = LP.Claim_Amount_Identifier) AS Loss_Payment_Amount,
+        (SELECT Claim_Amount FROM Loss_Reserve WHERE Claim_Amount_Identifier = LR.Claim_Amount_Identifier) AS Loss_Reserve_Amount,
+        (SELECT Claim_Amount FROM Expense_Payment WHERE Claim_Amount_Identifier = EP.Claim_Amount_Identifier) AS Expense_Payment_Amount,
+        (SELECT Claim_Amount FROM Expense_Reserve WHERE Claim_Amount_Identifier = ER.Claim_Amount_Identifier) AS Expense_Reserve_Amount,
+        Claim.Claim_Identifier
+    FROM Claim
+    JOIN Policy_Amount ON Claim.Claim_Identifier = Policy_Amount.Policy_Identifier
+    JOIN Policy ON Policy_Amount.Policy_Identifier = Policy.Policy_Identifier
+) AS SubQuery
+GROUP BY Policy_Policy_Number","SELECT Policy_Policy_Number, AVG(Loss_Payment_Amount + Loss_Reserve_Amount + Expense_Payment_Amount + Expense_Reserve_Amount) AS Average_Loss, COUNT(Claim_Identifier) AS Number_of_Claims
+FROM (
+    SELECT 
+        Policy.Policy_Number AS Policy_Policy_Number,
+        Claim_Amount_Identifier,
+        (SELECT Claim_Amount FROM Loss_Payment WHERE Claim_Amount_Identifier = LP.Claim_Amount_Identifier) AS Loss_Payment_Amount,
+        (SELECT Claim_Amount FROM Loss_Reserve WHERE Claim_Amount_Identifier = LR.Claim_Amount_Identifier) AS Loss_Reserve_Amount,
+        (SELECT Claim_Amount FROM Expense_Payment WHERE Claim_Amount_Identifier = EP.Claim_Amount_Identifier) AS Expense_Payment_Amount,
+        (SELECT Claim_Amount FROM Expense_Reserve WHERE Claim_Amount_Identifier = ER.Claim_Amount_Identifier) AS Expense_Reserve_Amount,
+        Claim.Claim_Identifier
+    FROM Claim
+    JOIN Policy_Amount ON Claim.Claim_Identifier = Policy_Amount.Policy_Identifier
+    JOIN Policy ON Policy_Amount.Policy_Identifier = Policy.Policy_Identifier
+) AS SubQuery
+GROUP BY Policy_Policy_Number;"
+2026-12-12T12:22:20.906433,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,A,4b,A1,1,1,1,1618,313,3.49,False,stop,error,,,"SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Catastrophe.Catastrophe_Name,
+    Policy.Policy_Number,
+    SUM(Loss_Payment.Claim_Amount) AS Total_Loss_Payment,
+    SUM(Loss_Reserve.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(Expense_Payment.Claim_Amount) AS Total_Expense_Payment,
+    SUM(Expense_Reserve.Claim_Amount) AS Total_Expense_Reserve
+FROM 
+    Catastrophe
+JOIN 
+    Claim ON Catastrophe.Catastrophe_Identifier = Claim.Catastrophe_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Cl_(Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+GROUP BY 
+    Catastrophe.Catastrophe_Identifier,
+    Catastrophe.Catastrophe_Name,
+    Policy.Policy_Number","SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Catastrophe.Catastrophe_Name,
+    Policy.Policy_Number,
+    SUM(Loss_Payment.Claim_Amount) AS Total_Loss_Payment,
+    SUM(Loss_Reserve.Claim_Amount) AS Total_Loss_Reserve,
+    SUM(Expense_Payment.Claim_Amount) AS Total_Expense_Payment,
+    SUM(Expense_Reserve.Claim_Amount) AS Total_Expense_Reserve
+FROM 
+    Catastrophe
+JOIN 
+    Claim ON Catastrophe.Catastrophe_Identifier = Claim.Catastrophe_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Cl_(Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+GROUP BY 
+    Catastrophe.Catastrophe_Identifier,
+    Catastrophe.Catastrophe_Name,
+    Policy.Policy_Number;"
+2026-12-12T12:22:21.586655,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,A,4b,A2,1,1,1,1600,60,0.678,False,stop,error,,,"SELECT Policy.Policy_Identifier, Party.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+JOIN Party ON Agreement_Party_Role.Party_Identifier = Party.Party_Identifier","SELECT Policy.Policy_Identifier, Party.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+JOIN Party ON Agreement_Party_Role.Party_Identifier = Party.Party_Identifier;"
+2026-12-12T12:22:21.665888,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,A,4b,A3,1,1,1,1599,5,0.078,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:21.745371,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,A,4b,A4,1,1,1,1602,5,0.079,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:24.840771,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,B,4b,A0,1,1,1,2607,236,3.086,False,stop,error,,,"SELECT 
+    Policy.Policy_Number,
+    AVG(
+        (Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount)
+    ) AS Average_Loss,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Claim ON Policy_Amount.Claim_Identifier = Claim.Claim_Identifier
+JOIN 
+    Loss_Payment ON Policy_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Policy_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Policy_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Policy_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number","```sql
+SELECT 
+    Policy.Policy_Number,
+    AVG(
+        (Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount)
+    ) AS Average_Loss,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Claim ON Policy_Amount.Claim_Identifier = Claim.Claim_Identifier
+JOIN 
+    Loss_Payment ON Policy_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Policy_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Policy_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Policy_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number;
+```"
+2026-12-12T12:22:33.223069,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,B,4b,A1,1,1,1,2602,726,8.381,False,stop,error,,,"SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number,
+    SUM(Case When table_name = 'Loss_Payment' Then Claim_Amount.Claim_Amount Else 0 End) AS Loss_Payment,
+    SUM(Case When table_name = 'Loss_Reserve' Then Claim_Amount.Claim_Amount Else 0 End) AS Loss_Reserve,
+    SUM(Case When table_name = 'Expense_Payment' Then Claim_Amount.Claim_Amount Else 0 End) AS Expense_Payment,
+    SUM(Case When table_name = 'Expense_Reserve' Then Claim_Amount.Claim_Amount Else 0 End) AS Expense_Reserve
+FROM 
+    (SELECT 
+         'Loss_Payment' AS table_name,
+         Loss_Payment.Claim_Amount_Identifier,
+         Loss_Payment.Claim_Amount
+     FROM 
+         Loss_Payment
+     INNER JOIN 
+         Claim_Amount ON Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+     INNER JOIN 
+         Catastrophe ON Claim.Agency_Identifier = Catastrophe.Catastrophe_Identifier
+     INNER JOIN 
+         Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+     UNION ALL
+     SELECT 
+         'Loss_Reserve' AS table_name,
+         Loss_Reserve.Claim_Amount_Identifier,
+         Loss_Reserve.Claim_Amount
+     FROM 
+         Loss_Reserve
+     INNER JOIN 
+         Claim_Amount ON Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+     INNER JOIN 
+         Catastrophe ON Claim.Agency_Identifier = Catastrophe.Catastrophe_Identifier
+     INNER JOIN 
+         Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+     UNION ALL
+     SELECT 
+         'Expense_Payment' AS table_name,
+         Expense_Payment.Claim_Amount_Identifier,
+         Expense_Payment.Claim_Amount
+     FROM 
+         Expense_Payment
+     INNER JOIN 
+         Claim_Amount ON Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+     INNER JOIN 
+         Catastrophe ON Claim.Agency_Identifier = Catastrophe.Catastrophe_Identifier
+     INNER JOIN 
+         Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+     UNION ALL
+     SELECT 
+         'Expense_Reserve' AS table_name,
+         Expense_Reserve.Claim_Amount_Identifier,
+         Expense_Reserve.Claim_Amount
+     FROM 
+         Expense_Reserve
+     INNER JOIN 
+         Claim_Amount ON Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+     INNER JOIN 
+         Catastrophe ON Claim.Agency_Identifier = Catastrophe.Catastrophe_Identifier
+     INNER JOIN 
+         Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier) AS combined
+INNER JOIN 
+    Claim ON combined.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+INNER JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+INNER JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+GROUP BY 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number","SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number,
+    SUM(Case When table_name = 'Loss_Payment' Then Claim_Amount.Claim_Amount Else 0 End) AS Loss_Payment,
+    SUM(Case When table_name = 'Loss_Reserve' Then Claim_Amount.Claim_Amount Else 0 End) AS Loss_Reserve,
+    SUM(Case When table_name = 'Expense_Payment' Then Claim_Amount.Claim_Amount Else 0 End) AS Expense_Payment,
+    SUM(Case When table_name = 'Expense_Reserve' Then Claim_Amount.Claim_Amount Else 0 End) AS Expense_Reserve
+FROM 
+    (SELECT 
+         'Loss_Payment' AS table_name,
+         Loss_Payment.Claim_Amount_Identifier,
+         Loss_Payment.Claim_Amount
+     FROM 
+         Loss_Payment
+     INNER JOIN 
+         Claim_Amount ON Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+     INNER JOIN 
+         Catastrophe ON Claim.Agency_Identifier = Catastrophe.Catastrophe_Identifier
+     INNER JOIN 
+         Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+     UNION ALL
+     SELECT 
+         'Loss_Reserve' AS table_name,
+         Loss_Reserve.Claim_Amount_Identifier,
+         Loss_Reserve.Claim_Amount
+     FROM 
+         Loss_Reserve
+     INNER JOIN 
+         Claim_Amount ON Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+     INNER JOIN 
+         Catastrophe ON Claim.Agency_Identifier = Catastrophe.Catastrophe_Identifier
+     INNER JOIN 
+         Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+     UNION ALL
+     SELECT 
+         'Expense_Payment' AS table_name,
+         Expense_Payment.Claim_Amount_Identifier,
+         Expense_Payment.Claim_Amount
+     FROM 
+         Expense_Payment
+     INNER JOIN 
+         Claim_Amount ON Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+     INNER JOIN 
+         Catastrophe ON Claim.Agency_Identifier = Catastrophe.Catastrophe_Identifier
+     INNER JOIN 
+         Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+     UNION ALL
+     SELECT 
+         'Expense_Reserve' AS table_name,
+         Expense_Reserve.Claim_Amount_Identifier,
+         Expense_Reserve.Claim_Amount
+     FROM 
+         Expense_Reserve
+     INNER JOIN 
+         Claim_Amount ON Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+     INNER JOIN 
+         Catastrophe ON Claim.Agency_Identifier = Catastrophe.Catastrophe_Identifier
+     INNER JOIN 
+         Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier) AS combined
+INNER JOIN 
+    Claim ON combined.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+INNER JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+INNER JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+GROUP BY 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number;"
+2026-12-12T12:22:34.173194,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,B,4b,A2,1,1,1,2584,81,0.949,False,stop,error,,,"SELECT p.Policy_Identifier, p.Policy_Number, agp.Parties.Identifier AS Policy_Holder_ID
+FROM Policy p
+JOIN Agreement_Party_Role agp ON p.Policy_Identifier = agp.Agreement_Identifier
+WHERE agp.Party_Role_Code = 'HOLDER'; -- Assuming 'HOLDER' is the role code for the policy holder","```sql
+SELECT p.Policy_Identifier, p.Policy_Number, agp.Parties.Identifier AS Policy_Holder_ID
+FROM Policy p
+JOIN Agreement_Party_Role agp ON p.Policy_Identifier = agp.Agreement_Identifier
+WHERE agp.Party_Role_Code = 'HOLDER'; -- Assuming 'HOLDER' is the role code for the policy holder
+```"
+2026-12-12T12:22:34.264986,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,B,4b,A3,1,1,1,2583,5,0.091,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:34.357285,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,B,4b,A4,1,1,1,2586,5,0.092,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:37.108461,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,C,4b,A0,1,1,1,3670,196,2.749,False,stop,error,,,"SELECT 
+    Policy.Policy_Number,
+    AVG(Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS Average_Loss
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Loss_Payment ON Policy_Amount.Policy_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Policy_Amount.Policy_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Policy_Amount.Policy_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Policy_Amount.Policy_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number","```sql
+SELECT 
+    Policy.Policy_Number,
+    AVG(Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS Average_Loss
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Loss_Payment ON Policy_Amount.Policy_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Policy_Amount.Policy_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Policy_Amount.Policy_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Policy_Amount.Policy_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number;
+```"
+2026-12-12T12:22:39.780879,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,C,4b,A1,1,1,1,3665,221,2.671,False,stop,error,,,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(lp.Claim_Amount) + SUM(lr.Claim_Amount) + SUM(ep.Claim_Amount) + SUM(er.Claim_Amount) AS Total_Loss
+FROM 
+    Claim c
+JOIN 
+    Policy p ON c.Insurable_Object_Identifier = p.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ca ON c.Claim_Identifier = ca.Claim_Identifier
+JOIN 
+    Loss_Payment lp ON ca.Claim_Amount_Identifier = lp.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve lr ON ca.Claim_Amount_Identifier = lr.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ep ON ca.Claim_Amount_Identifier = ep.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve er ON ca.Claim_Amount_Identifier = er.Claim_Amount_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier,
+    p.Policy_Number","```sql
+SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(lp.Claim_Amount) + SUM(lr.Claim_Amount) + SUM(ep.Claim_Amount) + SUM(er.Claim_Amount) AS Total_Loss
+FROM 
+    Claim c
+JOIN 
+    Policy p ON c.Insurable_Object_Identifier = p.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ca ON c.Claim_Identifier = ca.Claim_Identifier
+JOIN 
+    Loss_Payment lp ON ca.Claim_Amount_Identifier = lp.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve lr ON ca.Claim_Amount_Identifier = lr.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ep ON ca.Claim_Amount_Identifier = ep.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve er ON ca.Claim_Amount_Identifier = er.Claim_Amount_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier,
+    p.Policy_Number;
+```"
+2026-12-12T12:22:40.445478,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,C,4b,A2,1,1,1,3647,53,0.663,False,stop,error,,,"SELECT Policy.Policy_Identifier, Policy.Policy_Number, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Policy_Identifier","```sql
+SELECT Policy.Policy_Identifier, Policy.Policy_Number, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Policy_Identifier;
+```"
+2026-12-12T12:22:40.884544,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,C,4b,A3,1,1,1,3646,34,0.437,False,stop,error,,,"SELECT COUNT(*) AS Claim_Count
+FROM Claim
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier","```sql
+SELECT COUNT(*) AS Claim_Count
+FROM Claim
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier;
+```"
+2026-12-12T12:22:40.986890,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,C,4b,A4,1,1,1,3649,5,0.101,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:43.236246,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,B_ctx8b,8b,A0,1,1,1,2950,141,2.237,False,stop,wrong,False,False,"SELECT 
+    Policy.Policy_Number,
+    AVG(Claim_Amount.Claim_Amount) AS Average_Loss,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Claim ON Claim.Insurable_Object_Identifier = Policy_Amount.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+WHERE 
+    Policy_Amount.Amount_Type_Code IN ('Loss', 'Expense')
+GROUP BY 
+    Policy.Policy_Number","```sql
+SELECT 
+    Policy.Policy_Number,
+    AVG(Claim_Amount.Claim_Amount) AS Average_Loss,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Claim ON Claim.Insurable_Object_Identifier = Policy_Amount.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+WHERE 
+    Policy_Amount.Amount_Type_Code IN ('Loss', 'Expense')
+GROUP BY 
+    Policy.Policy_Number;
+```"
+2026-12-12T12:22:48.855344,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,B_ctx8b,8b,A1,1,1,1,2945,467,5.617,False,stop,error,,,"SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Identifier,
+    SUM(Case When table_name = 'Loss_Payment' Then Claim_Amount.Claim_Amount Else 0 End) AS Loss_Payment,
+    SUM(Case When table_name = 'Loss_Reserve' Then Claim_Amount.Claim_Amount Else 0 End) AS Loss_Reserve,
+    SUM(Case When table_name = 'Expense_Payment' Then Claim_Amount.Claim_Amount Else 0 End) AS Expense_Payment,
+    SUM(Case When table_name = 'Expense_Reserve' Then Claim_Amount.Claim_Amount Else 0 End) AS Expense_Reserve
+FROM 
+    (SELECT 'Loss_Payment' AS table_name, Claim_Amount_Identifier, Claim_Amount.Claim_Amount FROM Loss_Payment JOIN Claim_Amount ON Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+    UNION ALL
+    SELECT 'Loss_Reserve' AS table_name, Claim_Amount_Identifier, Claim_Amount.Claim_Amount FROM Loss_Reserve JOIN Claim_Amount ON Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+    UNION ALL
+    SELECT 'Expense_Payment' AS table_name, Claim_Amount_Identifier, Claim_Amount.Claim_Amount FROM Expense_Payment JOIN Claim_Amount ON Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+    UNION ALL
+    SELECT 'Expense_Reserve' AS table_name, Claim_Amount_Identifier, Claim_Amount.Claim_Amount FROM Expense_Reserve JOIN Claim_Amount ON Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier) AS combined
+JOIN 
+    Claim ON combined.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+GROUP BY 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Identifier","```sql
+SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Identifier,
+    SUM(Case When table_name = 'Loss_Payment' Then Claim_Amount.Claim_Amount Else 0 End) AS Loss_Payment,
+    SUM(Case When table_name = 'Loss_Reserve' Then Claim_Amount.Claim_Amount Else 0 End) AS Loss_Reserve,
+    SUM(Case When table_name = 'Expense_Payment' Then Claim_Amount.Claim_Amount Else 0 End) AS Expense_Payment,
+    SUM(Case When table_name = 'Expense_Reserve' Then Claim_Amount.Claim_Amount Else 0 End) AS Expense_Reserve
+FROM 
+    (SELECT 'Loss_Payment' AS table_name, Claim_Amount_Identifier, Claim_Amount.Claim_Amount FROM Loss_Payment JOIN Claim_Amount ON Loss_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+    UNION ALL
+    SELECT 'Loss_Reserve' AS table_name, Claim_Amount_Identifier, Claim_Amount.Claim_Amount FROM Loss_Reserve JOIN Claim_Amount ON Loss_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+    UNION ALL
+    SELECT 'Expense_Payment' AS table_name, Claim_Amount_Identifier, Claim_Amount.Claim_Amount FROM Expense_Payment JOIN Claim_Amount ON Expense_Payment.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+    UNION ALL
+    SELECT 'Expense_Reserve' AS table_name, Claim_Amount_Identifier, Claim_Amount.Claim_Amount FROM Expense_Reserve JOIN Claim_Amount ON Expense_Reserve.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier) AS combined
+JOIN 
+    Claim ON combined.Claim_Amount_Identifier = Claim.Claim_Amount_Identifier
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Insurable_Object_Identifier
+GROUP BY 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Identifier;
+```"
+2026-12-12T12:22:48.951622,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,B_ctx8b,8b,A2,1,1,1,2927,5,0.095,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:49.045894,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,B_ctx8b,8b,A3,1,1,1,2926,5,0.093,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:49.144560,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,B_ctx8b,8b,A4,1,1,1,2929,5,0.097,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:52.851381,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,C_ctx8b,8b,A0,1,1,1,4484,257,3.701,False,stop,error,,,"SELECT 
+    Policy.Policy_Number,
+    AVG(Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS Average_Loss,
+    COUNT(Claim.Claim_Identifier) AS Number_of_Claims
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Claim_Amount ON Policy_Amount.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+JOIN 
+    Claim ON Claim_Amount.Claim_Identifier = Claim.Claim_Identifier
+GROUP BY 
+    Policy.Policy_Number","```sql
+SELECT 
+    Policy.Policy_Number,
+    AVG(Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS Average_Loss,
+    COUNT(Claim.Claim_Identifier) AS Number_of_Claims
+FROM 
+    Policy
+JOIN 
+    Policy_Amount ON Policy.Policy_Identifier = Policy_Amount.Policy_Identifier
+JOIN 
+    Claim_Amount ON Policy_Amount.Claim_Amount_Identifier = Claim_Amount.Claim_Amount_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+JOIN 
+    Claim ON Claim_Amount.Claim_Identifier = Claim.Claim_Identifier
+GROUP BY 
+    Policy.Policy_Number;
+```"
+2026-12-12T12:22:57.451889,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,C_ctx8b,8b,A1,1,1,1,4479,365,4.599,False,stop,error,,,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(CASE WHEN lp.Claim_Amount_Identifier IS NOT NULL THEN lp.Claim_Amount END) AS Total_Loss_Payment,
+    SUM(CASE WHEN lr.Claim_Amount_Identifier IS NOT NULL THEN lr.Claim_Amount END) AS Total_Loss_Reserve,
+    SUM(CASE WHEN ep.Claim_Amount_Identifier IS NOT NULL THEN ep.Claim_Amount END) AS Total_Expense_Payment,
+    SUM(CASE WHEN er.Claim_Amount_Identifier IS NOT NULL THEN er.Claim_Amount END) AS Total_Expense_Reserve
+FROM 
+    Claim c
+JOIN 
+    Catastrophe ca ON c.Catastrophe_Identifier = ca.Catastrophe_Identifier
+JOIN 
+    Policy p ON c.Insurable_Object_Identifier = p.Policy_Identifier
+LEFT JOIN 
+    Loss_Payment lp ON c.Claim_Identifier = (SELECT Claim_Identifier FROM Claim_Amount WHERE Claim_Amount_Identifier = lp.Claim_Amount_Identifier)
+LEFT JOIN 
+    Loss_Reserve lr ON c.Claim_Identifier = (SELECT Claim_Identifier FROM Claim_Amount WHERE Claim_Amount_Identifier = lr.Claim_Amount_Identifier)
+LEFT JOIN 
+    Expense_Payment ep ON c.Claim_Identifier = (SELECT Claim_Identifier FROM Claim_Amount WHERE Claim_Amount_Identifier = ep.Claim_Amount_Identifier)
+LEFT JOIN 
+    Expense_Reserve er ON c.Claim_Identifier = (SELECT Claim_Identifier FROM Claim_Amount WHERE Claim_Amount_Identifier = er.Claim_Amount_Identifier)
+GROUP BY 
+    c.Catastrophe_Identifier, p.Policy_Number","```sql
+SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(CASE WHEN lp.Claim_Amount_Identifier IS NOT NULL THEN lp.Claim_Amount END) AS Total_Loss_Payment,
+    SUM(CASE WHEN lr.Claim_Amount_Identifier IS NOT NULL THEN lr.Claim_Amount END) AS Total_Loss_Reserve,
+    SUM(CASE WHEN ep.Claim_Amount_Identifier IS NOT NULL THEN ep.Claim_Amount END) AS Total_Expense_Payment,
+    SUM(CASE WHEN er.Claim_Amount_Identifier IS NOT NULL THEN er.Claim_Amount END) AS Total_Expense_Reserve
+FROM 
+    Claim c
+JOIN 
+    Catastrophe ca ON c.Catastrophe_Identifier = ca.Catastrophe_Identifier
+JOIN 
+    Policy p ON c.Insurable_Object_Identifier = p.Policy_Identifier
+LEFT JOIN 
+    Loss_Payment lp ON c.Claim_Identifier = (SELECT Claim_Identifier FROM Claim_Amount WHERE Claim_Amount_Identifier = lp.Claim_Amount_Identifier)
+LEFT JOIN 
+    Loss_Reserve lr ON c.Claim_Identifier = (SELECT Claim_Identifier FROM Claim_Amount WHERE Claim_Amount_Identifier = lr.Claim_Amount_Identifier)
+LEFT JOIN 
+    Expense_Payment ep ON c.Claim_Identifier = (SELECT Claim_Identifier FROM Claim_Amount WHERE Claim_Amount_Identifier = ep.Claim_Amount_Identifier)
+LEFT JOIN 
+    Expense_Reserve er ON c.Claim_Identifier = (SELECT Claim_Identifier FROM Claim_Amount WHERE Claim_Amount_Identifier = er.Claim_Amount_Identifier)
+GROUP BY 
+    c.Catastrophe_Identifier, p.Policy_Number;
+```"
+2026-12-12T12:22:58.090803,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,C_ctx8b,8b,A2,1,1,1,4461,49,0.634,False,stop,wrong,False,False,"SELECT Policy.Policy_Identifier, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier","```sql
+SELECT Policy.Policy_Identifier, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier;
+```"
+2026-12-12T12:22:58.201113,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,C_ctx8b,8b,A3,1,1,1,4460,5,0.11,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:22:58.309901,4b,qwen3:4b-8k-nothink-recommended,cf5477c9af089c977c27da5b94b4d88f6e142e6b0f9960a51fdd7bd6d9df29da,C_ctx8b,8b,A4,1,1,1,4463,5,0.107,False,stop,refusal,,,,CANNOT_ANSWER
+2026-12-12T12:23:14.651472,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,A,8b,A0,1,1,1,1623,204,4.192,False,stop,error,,,"SELECT 
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    AVG(Total_Loss) AS Average_Loss
+FROM 
+    Policy
+JOIN 
+    Claim ON Policy.Policy_Identifier = Claim.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number","```sql
+SELECT 
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    AVG(Total_Loss) AS Average_Loss
+FROM 
+    Policy
+JOIN 
+    Claim ON Policy.Policy_Identifier = Claim.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number;
+```"
+2026-12-12T12:23:19.046792,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,A,8b,A1,1,1,1,1618,234,4.393,False,stop,error,,,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(la.Claim_Amount) AS Total_Loss
+FROM 
+    Claim cl
+JOIN 
+    Claim_Amount la ON cl.Claim_Identifier = la.Claim_Identifier
+JOIN 
+    Claim_Payment cp ON la.Claim_Amount_Identifier = cp.Claim_Amount_Identifier
+JOIN 
+    Claim_Reserve cr ON la.Claim_Amount_Identifier = cr.Claim_Amount_Identifier
+JOIN 
+    Claim_Coverage cc ON cl.Claim_Identifier = cc.Claim_Identifier
+JOIN 
+    Policy_Coverage_Detail pcd ON cc.Effective_Date = pcd.Effective_Date AND cc.Policy_Coverage_Detail_Identifier = pcd.Policy_Coverage_Detail_Identifier
+JOIN 
+    Policy p ON pcd.Policy_Identifier = p.Policy_Identifier
+JOIN 
+    Catastrophe c ON cl.Catastrophe_Identifier = c.Catastrophe_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier, p.Policy_Number","```sql
+SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(la.Claim_Amount) AS Total_Loss
+FROM 
+    Claim cl
+JOIN 
+    Claim_Amount la ON cl.Claim_Identifier = la.Claim_Identifier
+JOIN 
+    Claim_Payment cp ON la.Claim_Amount_Identifier = cp.Claim_Amount_Identifier
+JOIN 
+    Claim_Reserve cr ON la.Claim_Amount_Identifier = cr.Claim_Amount_Identifier
+JOIN 
+    Claim_Coverage cc ON cl.Claim_Identifier = cc.Claim_Identifier
+JOIN 
+    Policy_Coverage_Detail pcd ON cc.Effective_Date = pcd.Effective_Date AND cc.Policy_Coverage_Detail_Identifier = pcd.Policy_Coverage_Detail_Identifier
+JOIN 
+    Policy p ON pcd.Policy_Identifier = p.Policy_Identifier
+JOIN 
+    Catastrophe c ON cl.Catastrophe_Identifier = c.Catastrophe_Identifier
+GROUP BY 
+    c.Catastrophe_Identifier, p.Policy_Number;
+```"
+2026-12-12T12:23:20.284230,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,A,8b,A2,1,1,1,1600,65,1.233,False,stop,wrong,False,False,"SELECT Policy.Policy_Identifier, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'Policyholder'","```sql
+SELECT Policy.Policy_Identifier, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'Policyholder';
+```"
+2026-12-12T12:23:21.110869,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,A,8b,A3,1,1,1,1599,45,0.82,False,stop,wrong,False,False,"SELECT COUNT(DISTINCT Claim.Company_Claim_Number) AS Total_Claims_By_Policy_Number
+FROM Claim
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier","```sql
+SELECT COUNT(DISTINCT Claim.Company_Claim_Number) AS Total_Claims_By_Policy_Number
+FROM Claim
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier;
+```"
+2026-12-12T12:23:22.216585,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,A,8b,A4,1,1,1,1602,60,1.104,False,stop,wrong,False,False,"SELECT 
+    AVG(JULIANDAY(Claim_Close_Date) - JULIANDAY(Claim_Reported_Date)) AS Average_Settlement_Time
+FROM 
+    Claim
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier","```sql
+SELECT 
+    AVG(JULIANDAY(Claim_Close_Date) - JULIANDAY(Claim_Reported_Date)) AS Average_Settlement_Time
+FROM 
+    Claim
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier;
+```"
+2026-12-12T12:23:27.483463,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,B,8b,A0,1,1,1,2950,237,5.262,False,stop,error,,,"SELECT 
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    ROUND(AVG((Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount)), 2) AS Average_Loss
+FROM 
+    Policy
+JOIN 
+    Claim ON Policy.Policy_Identifier = Claim.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number","```sql
+SELECT 
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    ROUND(AVG((Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount)), 2) AS Average_Loss
+FROM 
+    Policy
+JOIN 
+    Claim ON Policy.Policy_Identifier = Claim.Insurable_Object_Identifier
+JOIN 
+    Claim_Amount ON Claim.Claim_Identifier = Claim_Amount.Claim_Identifier
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+JOIN 
+    Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+JOIN 
+    Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier
+GROUP BY 
+    Policy.Policy_Number;
+```"
+2026-12-12T12:23:31.030029,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,B,8b,A1,1,1,1,2945,183,3.544,False,stop,wrong,False,False,"SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(cla.Claim_Amount) AS Total_Loss
+FROM Claim_Amount cla
+JOIN Loss_Payment lp ON cla.Claim_Amount_Identifier = lp.Claim_Amount_Identifier
+JOIN Claim cl ON cla.Claim_Identifier = cl.Claim_Identifier
+JOIN Claim_Coverage cc ON cl.Claim_Identifier = cc.Claim_Identifier
+JOIN Policy_Coverage_Detail pcd ON cc.Policy_Coverage_Detail_Identifier = pcd.Policy_Coverage_Detail_Identifier
+JOIN Policy p ON pcd.Policy_Identifier = p.Policy_Identifier
+JOIN Catastrophe c ON cl.Catastrophe_Identifier = c.Catastrophe_Identifier
+GROUP BY c.Catastrophe_Identifier, p.Policy_Number","```sql
+SELECT 
+    c.Catastrophe_Identifier,
+    p.Policy_Number,
+    SUM(cla.Claim_Amount) AS Total_Loss
+FROM Claim_Amount cla
+JOIN Loss_Payment lp ON cla.Claim_Amount_Identifier = lp.Claim_Amount_Identifier
+JOIN Claim cl ON cla.Claim_Identifier = cl.Claim_Identifier
+JOIN Claim_Coverage cc ON cl.Claim_Identifier = cc.Claim_Identifier
+JOIN Policy_Coverage_Detail pcd ON cc.Policy_Coverage_Detail_Identifier = pcd.Policy_Coverage_Detail_Identifier
+JOIN Policy p ON pcd.Policy_Identifier = p.Policy_Identifier
+JOIN Catastrophe c ON cl.Catastrophe_Identifier = c.Catastrophe_Identifier
+GROUP BY c.Catastrophe_Identifier, p.Policy_Number;
+```"
+2026-12-12T12:23:32.253476,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,B,8b,A2,1,1,1,2927,64,1.219,False,stop,wrong,False,False,"SELECT Policy.Policy_Identifier, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'PH'","```sql
+SELECT Policy.Policy_Identifier, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'PH';
+```"
+2026-12-12T12:23:33.006495,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,B,8b,A3,1,1,1,2926,39,0.751,False,stop,wrong,False,False,"SELECT COUNT(DISTINCT Company_Claim_Number) AS Claim_Count
+FROM Claim
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier","```sql
+SELECT COUNT(DISTINCT Company_Claim_Number) AS Claim_Count
+FROM Claim
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier;
+```"
+2026-12-12T12:23:34.475639,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,B,8b,A4,1,1,1,2929,76,1.467,False,stop,error,,,"SELECT 
+    Policy.Policy_Number,
+    AVG(JULIANDAY(Claim.Close_Date) - JULIANDAY(Claim.Open_Date)) AS Average_Settlement_Time_Days
+FROM 
+    Claim
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+GROUP BY 
+    Policy.Policy_Number","```sql
+SELECT 
+    Policy.Policy_Number,
+    AVG(JULIANDAY(Claim.Close_Date) - JULIANDAY(Claim.Open_Date)) AS Average_Settlement_Time_Days
+FROM 
+    Claim
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+GROUP BY 
+    Policy.Policy_Number;
+```"
+2026-12-12T12:23:41.267274,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,C,8b,A0,1,1,1,4484,282,6.787,False,stop,error,,,"SELECT 
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    AVG(total_loss) AS Average_Loss
+FROM 
+    Policy
+JOIN 
+    Claim ON Policy.Policy_Identifier = (SELECT Policy_Identifier FROM Claim_Coverage WHERE Claim_Identifier = Claim.Claim_Identifier LIMIT 1)
+JOIN 
+    (SELECT 
+        Claim_Amount.Claim_Identifier,
+        (Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS total_loss
+     FROM 
+        Claim_Amount
+     JOIN 
+        Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+     JOIN 
+        Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+     JOIN 
+        Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+     JOIN 
+        Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier) AS claim_losses
+ON 
+    Claim.Claim_Identifier = claim_losses.Claim_Identifier
+GROUP BY 
+    Policy.Policy_Number","```sql
+SELECT 
+    Policy.Policy_Number,
+    COUNT(DISTINCT Claim.Claim_Identifier) AS Number_of_Claims,
+    AVG(total_loss) AS Average_Loss
+FROM 
+    Policy
+JOIN 
+    Claim ON Policy.Policy_Identifier = (SELECT Policy_Identifier FROM Claim_Coverage WHERE Claim_Identifier = Claim.Claim_Identifier LIMIT 1)
+JOIN 
+    (SELECT 
+        Claim_Amount.Claim_Identifier,
+        (Loss_Payment.Claim_Amount + Loss_Reserve.Claim_Amount + Expense_Payment.Claim_Amount + Expense_Reserve.Claim_Amount) AS total_loss
+     FROM 
+        Claim_Amount
+     JOIN 
+        Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+     JOIN 
+        Loss_Reserve ON Claim_Amount.Claim_Amount_Identifier = Loss_Reserve.Claim_Amount_Identifier
+     JOIN 
+        Expense_Payment ON Claim_Amount.Claim_Amount_Identifier = Expense_Payment.Claim_Amount_Identifier
+     JOIN 
+        Expense_Reserve ON Claim_Amount.Claim_Amount_Identifier = Expense_Reserve.Claim_Amount_Identifier) AS claim_losses
+ON 
+    Claim.Claim_Identifier = claim_losses.Claim_Identifier
+GROUP BY 
+    Policy.Policy_Number;
+```"
+2026-12-12T12:23:44.559826,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,C,8b,A1,1,1,1,4479,157,3.29,False,stop,wrong,False,False,"SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number,
+    SUM(Claim_Amount.Claim_Amount) AS Total_Loss
+FROM 
+    Claim_Amount
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Claim ON Claim_Amount.Claim_Identifier = Claim.Claim_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+GROUP BY 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number","```sql
+SELECT 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number,
+    SUM(Claim_Amount.Claim_Amount) AS Total_Loss
+FROM 
+    Claim_Amount
+JOIN 
+    Loss_Payment ON Claim_Amount.Claim_Amount_Identifier = Loss_Payment.Claim_Amount_Identifier
+JOIN 
+    Claim ON Claim_Amount.Claim_Identifier = Claim.Claim_Identifier
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+JOIN 
+    Catastrophe ON Claim.Catastrophe_Identifier = Catastrophe.Catastrophe_Identifier
+GROUP BY 
+    Catastrophe.Catastrophe_Identifier,
+    Policy.Policy_Number;
+```"
+2026-12-12T12:23:45.907070,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,C,8b,A2,1,1,1,4461,64,1.343,False,stop,wrong,False,False,"SELECT Policy.Policy_Identifier, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'PH'","```sql
+SELECT Policy.Policy_Identifier, Agreement_Party_Role.Party_Identifier
+FROM Policy
+JOIN Agreement_Party_Role ON Policy.Policy_Identifier = Agreement_Party_Role.Agreement_Identifier
+WHERE Agreement_Party_Role.Party_Role_Code = 'PH';
+```"
+2026-12-12T12:23:46.652220,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,C,8b,A3,1,1,1,4460,36,0.742,False,stop,wrong,False,False,"SELECT COUNT(DISTINCT Claim.Claim_Identifier)
+FROM Claim
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier","```sql
+SELECT COUNT(DISTINCT Claim.Claim_Identifier)
+FROM Claim
+JOIN Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier;
+```"
+2026-12-12T12:23:48.192539,8b,qwen3:8b-8k-nothink-recommended,3df174f5c2da0fea641a06d644b602112e642db08f0e4bde12c5f38e5b2420e6,C,8b,A4,1,1,1,4463,76,1.539,False,stop,error,,,"SELECT 
+    Policy.Policy_Number,
+    AVG(JULIANDAY(Claim.Close_Date) - JULIANDAY(Claim.Open_Date)) AS Average_Settlement_Time_Days
+FROM 
+    Claim
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+GROUP BY 
+    Policy.Policy_Number","```sql
+SELECT 
+    Policy.Policy_Number,
+    AVG(JULIANDAY(Claim.Close_Date) - JULIANDAY(Claim.Open_Date)) AS Average_Settlement_Time_Days
+FROM 
+    Claim
+JOIN 
+    Policy ON Claim.Insurable_Object_Identifier = Policy.Policy_Identifier
+GROUP BY 
+    Policy.Policy_Number;
+```"
